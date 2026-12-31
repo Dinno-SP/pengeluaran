@@ -95,6 +95,8 @@
       background: var(--bg);
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
       position: relative;
+      overflow-x: clip;
+      touch-action: pan-y;
     }
 
     /* Header */
@@ -225,16 +227,34 @@
 
     .tab-view {
       display: none;
-      animation: fadeIn 0.2s ease;
+      animation: fadeIn 0.18s ease;
     }
 
     .tab-view.active {
       display: block;
     }
 
+    .tab-view.slide-in-right {
+      animation: slideInFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-view.slide-in-left {
+      animation: slideInFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInFromRight {
+      from { opacity: 0.35; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInFromLeft {
+      from { opacity: 0.35; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     /* Month Switcher */
@@ -395,7 +415,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Smart Insights Card (2 kolom, tanpa Rata-rata per Hari) */
+    /* Smart Insights Card */
     .insight-card {
       background: var(--surface);
       border-radius: 16px;
@@ -1271,6 +1291,7 @@
       color: var(--calc-expr-text);
       min-height: 22px;
       word-break: break-all;
+      font-variant-numeric: tabular-nums;
     }
 
     .calc-result {
@@ -1582,7 +1603,7 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
     <!-- HEADER -->
     <header class="app-header">
       <div class="brand">
@@ -1642,7 +1663,7 @@
           </div>
         </div>
 
-        <!-- Ringkasan Cerdas (tanpa Rata-rata / Hari) -->
+        <!-- Ringkasan Cerdas -->
         <div class="insight-card" id="insightCard"></div>
 
         <div class="section-head">
@@ -1845,7 +1866,7 @@
 
             <button type="button" class="calc-btn" data-val="0">0</button>
             <button type="button" class="calc-btn" data-val="00">00</button>
-            <button type="button" class="calc-btn" data-val=".">.</button>
+            <button type="button" class="calc-btn" data-val=".">,</button>
             <button type="button" class="calc-btn eq" data-action="equals">=</button>
           </div>
           <button type="button" class="btn-use-calc" id="btnUseCalc">Gunakan Hasil ke Nominal Pengeluaran</button>
@@ -1960,7 +1981,7 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT TRANSAKSI (Juga pakai Drop-Up) -->
+  <!-- MODAL EDIT TRANSAKSI (Drop-Up) -->
   <div class="modal-backdrop" id="txEditModal">
     <div class="modal-sheet overflow-visible">
       <div class="modal-head">
@@ -2025,6 +2046,7 @@
       const STORAGE_KEY = 'pengeluaran_app_data_v1';
       const THEME_KEY = 'pengeluaran_theme_v1';
       const DAILY_MAKAN_LIMIT = 50000;
+      const TAB_ORDER = ['home', 'history', 'calc'];
       const MONTH_NAMES = [
         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
         'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
@@ -2377,6 +2399,75 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
+      // === PINDAH TAB + FITUR SLIDE (SWIPE) ===
+      function switchTab(nextTab, direction = null) {
+        if (nextTab === activeTab) return;
+        closeAllDropups();
+        activeTab = nextTab;
+        document.querySelectorAll('.nav-item').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === activeTab);
+        });
+        document.querySelectorAll('.tab-view').forEach((v) => {
+          v.classList.remove('active', 'slide-in-left', 'slide-in-right');
+          if (v.id === `tab-${activeTab}`) {
+            v.classList.add('active');
+            if (direction === 'left') v.classList.add('slide-in-right');
+            if (direction === 'right') v.classList.add('slide-in-left');
+          }
+        });
+        renderMonthBar();
+        if (activeTab === 'history') renderHistory();
+        window.scrollTo(0, 0);
+      }
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartTime = 0;
+      let touchTracking = false;
+
+      const appShell = document.getElementById('appShell');
+
+      appShell.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        if (document.querySelector('.modal-backdrop.open')) return;
+        if (document.querySelector('.dropup-wrap.open')) return;
+        if (e.target.closest('input, textarea, select')) return;
+
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartTime = Date.now();
+        touchTracking = true;
+      }, { passive: true });
+
+      appShell.addEventListener('touchcancel', () => {
+        touchTracking = false;
+      }, { passive: true });
+
+      appShell.addEventListener('touchend', (e) => {
+        if (!touchTracking || e.changedTouches.length !== 1) return;
+        touchTracking = false;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const elapsed = Date.now() - touchStartTime;
+
+        // Pastikan geseran dominan horizontal agar tidak bentrok dengan scroll vertikal
+        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.35 || elapsed > 800) {
+          return;
+        }
+
+        const curIdx = TAB_ORDER.indexOf(activeTab);
+        if (dx < 0) {
+          // Slide kanan ke kiri -> tab berikutnya (di tab terakhir otomatis balik ke tab awal)
+          const nextIdx = (curIdx + 1) % TAB_ORDER.length;
+          switchTab(TAB_ORDER[nextIdx], 'left');
+        } else {
+          // Slide kiri ke kanan -> tab sebelumnya (di tab awal otomatis balik ke tab terakhir)
+          const prevIdx = (curIdx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
+          switchTab(TAB_ORDER[prevIdx], 'right');
+        }
+      }, { passive: true });
+
       // === SISTEM DROP-UP GLOBAL ===
       function closeAllDropups(exceptId = null) {
         document.querySelectorAll('.dropup-wrap.open').forEach((w) => {
@@ -2573,7 +2664,7 @@
         document.getElementById('heroSalary').textContent = formatRp(st.salary);
         document.getElementById('heroSpent').textContent = formatRp(st.totalSpent);
 
-        // Ringkasan Cerdas (tanpa Rata-rata / Hari)
+        // Ringkasan Cerdas
         const insightEl = document.getElementById('insightCard');
         const totalForBar = st.totalSpent > 0 ? st.totalSpent : 1;
         const segments = [
@@ -2802,7 +2893,6 @@
 
         const searchQ = document.getElementById('historySearch').value.trim().toLowerCase();
 
-        // Kumpulkan transaksi sesuai mode tanggal (mendukung lintas bulan jika rentang/tanggal dipilih di bulan lain)
         let sourceMonths = [currentMonthKey];
         if (histDateMode === 'single' && histSingleDate) {
           sourceMonths = [histSingleDate.slice(0, 7)];
@@ -2852,7 +2942,6 @@
           return true;
         });
 
-        // Sort sesuai pilihan
         filtered.sort((a, b) => {
           if (histSortOrder === 'date_asc') {
             if (a.date !== b.date) return a.date.localeCompare(b.date);
@@ -2866,7 +2955,6 @@
             if (a.amount !== b.amount) return a.amount - b.amount;
             return b.date.localeCompare(a.date);
           }
-          // default date_desc
           if (b.date !== a.date) return b.date.localeCompare(a.date);
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
@@ -2883,7 +2971,6 @@
           return;
         }
 
-        // Jika sort nominal, tampilkan sebagai 1 daftar terurut agar urutan nominal jelas; jika sort tanggal, kelompokkan per tanggal
         if (histSortOrder === 'amt_desc' || histSortOrder === 'amt_asc') {
           container.innerHTML = `
             <div class="history-items">
@@ -3023,15 +3110,14 @@
 
       // === EVENT LISTENERS ===
 
-      // Switch Tabs
+      // Switch Tabs via Bottom Nav
       document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.addEventListener('click', () => {
-          closeAllDropups();
-          activeTab = btn.dataset.tab;
-          document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b === btn));
-          document.querySelectorAll('.tab-view').forEach((v) => v.classList.toggle('active', v.id === `tab-${activeTab}`));
-          renderMonthBar();
-          if (activeTab === 'history') renderHistory();
+          const targetTab = btn.dataset.tab;
+          const curIdx = TAB_ORDER.indexOf(activeTab);
+          const nextIdx = TAB_ORDER.indexOf(targetTab);
+          const dir = nextIdx > curIdx ? 'left' : (nextIdx < curIdx ? 'right' : null);
+          switchTab(targetTab, dir);
         });
       });
 
@@ -3526,10 +3612,35 @@
         showToast('Laporan CSV diunduh');
       });
 
-      // === KALKULATOR NORMAL ===
+      // === KALKULATOR NORMAL (Format Ribuan Titik & Desimal Koma) ===
       let calcExpression = '';
       let calcLastResult = null;
       let justEvaluated = false;
+
+      function formatCalcNumberToken(numStr) {
+        if (!numStr) return '';
+        const hasDot = numStr.includes('.');
+        const [intPart, decPart = ''] = numStr.split('.');
+        const formattedInt = intPart ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : (hasDot ? '0' : '');
+        return hasDot ? `${formattedInt},${decPart}` : formattedInt;
+      }
+
+      function formatCalcExpression(expr) {
+        if (!expr) return '';
+        return expr.replace(/\d+(?:\.\d*)?|\.\d+/g, (match) => formatCalcNumberToken(match));
+      }
+
+      function formatCalcDisplay(val) {
+        if (Number.isNaN(val) || !Number.isFinite(val)) return 'Error';
+        const sign = val < 0 ? '-' : '';
+        const absStr = String(Math.abs(val));
+        if (absStr.includes('e') || absStr.includes('E')) {
+          return sign + absStr.replace('.', ',');
+        }
+        const [intPart, decPart] = absStr.split('.');
+        const intFmt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return decPart !== undefined ? `${sign}${intFmt},${decPart}` : `${sign}${intFmt}`;
+      }
 
       function safeEvaluate(expr) {
         const normalized = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/%/g, '/100');
@@ -3578,23 +3689,29 @@
         return Math.round(res * 1e9) / 1e9;
       }
 
-      function formatCalcDisplay(val) {
-        if (Number.isNaN(val) || !Number.isFinite(val)) return 'Error';
-        const parts = String(val).split('.');
-        const intFmt = Number(parts[0]).toLocaleString('id-ID');
-        return parts.length > 1 ? `${intFmt},${parts[1]}` : intFmt;
-      }
-
       function updateCalcUI() {
-        document.getElementById('calcExpr').textContent = calcExpression || '';
+        const exprEl = document.getElementById('calcExpr');
         const dispEl = document.getElementById('calcDisplay');
         if (!calcExpression) {
+          exprEl.textContent = '';
           dispEl.textContent = '0';
           return;
         }
-        dispEl.textContent = (justEvaluated && calcLastResult !== null)
-          ? formatCalcDisplay(calcLastResult)
-          : calcExpression;
+
+        const formattedExpr = formatCalcExpression(calcExpression);
+        if (justEvaluated && calcLastResult !== null) {
+          exprEl.textContent = `${formattedExpr} =`;
+          dispEl.textContent = formatCalcDisplay(calcLastResult);
+        } else {
+          dispEl.textContent = formattedExpr;
+          // Tampilkan pratinjau hasil di baris atas jika ada operator
+          if (/[+\-×÷%]/.test(calcExpression.slice(1))) {
+            const preview = safeEvaluate(calcExpression);
+            exprEl.textContent = Number.isFinite(preview) ? `= ${formatCalcDisplay(preview)}` : '';
+          } else {
+            exprEl.textContent = '';
+          }
+        }
       }
 
       document.getElementById('calcGrid').addEventListener('click', (e) => {
@@ -3615,6 +3732,7 @@
         if (action === 'back') {
           if (justEvaluated) {
             calcExpression = '';
+            calcLastResult = null;
             justEvaluated = false;
           } else {
             calcExpression = calcExpression.slice(0, -1);
@@ -3633,10 +3751,14 @@
 
         if (val) {
           if (justEvaluated) {
-            if (ops.includes(val) && calcLastResult !== null && Number.isFinite(calcLastResult)) {
+            if ((ops.includes(val) || val === '%') && calcLastResult !== null && Number.isFinite(calcLastResult)) {
               calcExpression = String(calcLastResult) + val;
+            } else if (val === '.') {
+              calcExpression = '0.';
+            } else if (val === '00') {
+              calcExpression = '0';
             } else {
-              calcExpression = val === '.' ? '0.' : val;
+              calcExpression = val;
             }
             justEvaluated = false;
             updateCalcUI();
@@ -3644,11 +3766,37 @@
           }
 
           const lastChar = calcExpression.slice(-1);
+          const lastSegment = calcExpression.split(/[+\-×÷%]/).pop();
+
           if (ops.includes(val)) {
             if (!calcExpression && val !== '-') return;
-            calcExpression = ops.includes(lastChar) ? calcExpression.slice(0, -1) + val : calcExpression + val;
+            if (ops.includes(lastChar)) {
+              calcExpression = calcExpression.slice(0, -1) + val;
+            } else {
+              calcExpression += val;
+            }
+          } else if (val === '%') {
+            if (!calcExpression || ops.includes(lastChar) || lastChar === '%') return;
+            calcExpression += '%';
+          } else if (val === '.') {
+            if (lastSegment.includes('.')) return;
+            calcExpression += lastSegment === '' ? '0.' : '.';
+          } else if (val === '00') {
+            if (lastSegment === '' || lastSegment === '0') {
+              if (lastSegment === '') calcExpression += '0';
+              else return;
+            } else {
+              calcExpression += '00';
+            }
+          } else if (val === '0') {
+            if (lastSegment === '0') return;
+            calcExpression += '0';
           } else {
-            calcExpression += val;
+            if (lastSegment === '0') {
+              calcExpression = calcExpression.slice(0, -1) + val;
+            } else {
+              calcExpression += val;
+            }
           }
           updateCalcUI();
         }
@@ -3662,7 +3810,7 @@
         }
         const rounded = Math.round(val);
         document.getElementById('txAmount').value = formatInputDigits(rounded);
-        document.querySelector('.nav-item[data-tab="home"]').click();
+        switchTab('home', 'right');
         updateLiveMakanWarning();
         document.getElementById('txNote').focus();
         showToast(`${formatRp(rounded)} dimasukkan ke nominal`);
