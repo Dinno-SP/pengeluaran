@@ -38,6 +38,7 @@
       --toast-bg: #0F172A;
       --toast-text: #FFFFFF;
       --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --dropup-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16);
       --radius: 20px;
       --radius-sm: 12px;
     }
@@ -68,6 +69,7 @@
       --toast-bg: #F8FAFC;
       --toast-text: #0F172A;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --dropup-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
     }
 
     * {
@@ -171,7 +173,7 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .btn-icon-circle:active {
@@ -336,12 +338,28 @@
       font-size: 1.72rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin: 2px 0 12px;
+      margin: 2px 0 8px;
       font-variant-numeric: tabular-nums;
     }
 
     .hero-balance.negative {
       color: #FECACA;
+    }
+
+    .hero-carry-badge {
+      display: none;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .hero-carry-badge.show {
+      display: block;
     }
 
     .hero-pill {
@@ -353,6 +371,7 @@
       padding: 6px 11px;
       border-radius: 999px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .hero-stats {
@@ -376,7 +395,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Smart Insights Card */
+    /* Smart Insights Card (2 kolom, tanpa Rata-rata per Hari) */
     .insight-card {
       background: var(--surface);
       border-radius: 16px;
@@ -388,28 +407,28 @@
 
     .insight-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
       text-align: center;
     }
 
     .insight-box {
       background: var(--surface-soft);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 9px 8px;
       border: 1px solid var(--border-soft);
     }
 
     .insight-box span {
       display: block;
-      font-size: 0.67rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .insight-box strong {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 800;
       margin-top: 2px;
       color: var(--text);
@@ -480,8 +499,9 @@
 
     .cat-name-wrap {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 9px;
+      min-width: 0;
     }
 
     .cat-dot {
@@ -489,11 +509,13 @@
       height: 12px;
       border-radius: 50%;
       flex-shrink: 0;
+      margin-top: 4px;
     }
 
     .cat-name {
       font-size: 0.96rem;
       font-weight: 800;
+      word-break: break-word;
     }
 
     .cat-meta {
@@ -503,6 +525,7 @@
 
     .cat-remaining {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .cat-remaining strong {
@@ -587,6 +610,7 @@
       padding: 16px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
+      overflow: visible;
     }
 
     .form-grid {
@@ -608,8 +632,7 @@
       margin-bottom: 5px;
     }
 
-    .field input,
-    .field select {
+    .field input {
       width: 100%;
       padding: 11px 12px;
       border-radius: var(--radius-sm);
@@ -622,10 +645,247 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .field input:focus,
-    .field select:focus {
+    .field input:focus {
       border-color: var(--primary);
       background: var(--surface);
+    }
+
+    /* === CUSTOM DROP-UP COMPONENT === */
+    .dropup-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .dropup-trigger {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropup-wrap.open .dropup-trigger {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .dropup-trigger-text {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .dropup-trigger-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dropup-chevron {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+    }
+
+    .dropup-wrap.open .dropup-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .dropup-menu {
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 0;
+      min-width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--dropup-shadow);
+      z-index: 45;
+      display: none;
+      padding: 6px;
+      animation: dropUpIn 0.15s ease;
+    }
+
+    .dropup-menu.align-right {
+      left: auto;
+      right: 0;
+    }
+
+    .dropup-wrap.open > .dropup-menu {
+      display: block;
+    }
+
+    @keyframes dropUpIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dropup-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: grid;
+      gap: 3px;
+    }
+
+    .dropup-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .dropup-opt:active,
+    .dropup-opt:hover {
+      background: var(--surface-soft);
+    }
+
+    .dropup-opt.selected {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Drop-Up Calendar */
+    .dropup-cal {
+      width: 268px;
+      max-width: calc(100vw - 32px);
+      padding: 10px;
+    }
+
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 6px;
+    }
+
+    .cal-head strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cal-nav-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-day {
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .cal-day:hover {
+      background: var(--surface-soft);
+    }
+
+    .cal-day.today {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .cal-day.in-range {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .cal-day.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .cal-day.empty {
+      pointer-events: none;
+    }
+
+    .cal-foot {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cal-today-btn {
+      border: none;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cal-close-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      cursor: pointer;
     }
 
     .input-prefix-wrap {
@@ -743,29 +1003,28 @@
     }
 
     /* History Tab */
-    .filter-scroll {
+    .filter-wrap {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 7px;
       margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .filter-scroll::-webkit-scrollbar {
-      display: none;
     }
 
     .filter-chip {
-      flex-shrink: 0;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      text-align: left;
+      line-height: 1.25;
+      max-width: 100%;
     }
 
     .filter-chip.active {
@@ -777,7 +1036,7 @@
     .history-toolbar {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .history-toolbar input {
@@ -793,6 +1052,66 @@
 
     .history-toolbar input:focus {
       border-color: var(--primary);
+    }
+
+    /* Sort & Filter Tanggal Histori (Drop-Up) */
+    .history-sort-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: grid;
+      gap: 9px;
+      overflow: visible;
+    }
+
+    .sort-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sort-field-label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .sort-date-area {
+      display: none;
+      padding-top: 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sort-date-area.show {
+      display: block;
+    }
+
+    .sort-single-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .sort-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding-top: 4px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .sort-summary-bar strong {
+      color: var(--text);
     }
 
     .history-group {
@@ -820,7 +1139,7 @@
 
     .tx-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
@@ -838,34 +1157,39 @@
 
     .tx-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 5px 7px;
       margin-bottom: 2px;
     }
 
     .tx-badge {
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: 3px 8px;
+      border-radius: 8px;
       color: #fff;
-      flex-shrink: 0;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+      max-width: 100%;
     }
 
     .tx-note {
       font-size: 0.89rem;
       font-weight: 700;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.3;
     }
 
     .tx-overflow-warn {
       font-size: 0.72rem;
       color: var(--danger);
       font-weight: 700;
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .tx-right {
@@ -1082,6 +1406,10 @@
       animation: slideUp 0.22s ease;
     }
 
+    .modal-sheet.overflow-visible {
+      overflow: visible;
+    }
+
     @keyframes slideUp {
       from { transform: translateY(30px); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
@@ -1140,6 +1468,7 @@
     .summary-mini-row {
       display: flex;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .color-picker {
@@ -1183,6 +1512,7 @@
     .custom-cat-info strong {
       display: block;
       font-size: 0.85rem;
+      word-break: break-word;
     }
 
     .custom-cat-info span {
@@ -1193,6 +1523,7 @@
     .custom-cat-btns {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn-mini {
@@ -1298,9 +1629,10 @@
             </div>
             <button class="hero-pill" id="btnQuickSalary" type="button">Atur Gaji</button>
           </div>
+          <div class="hero-carry-badge" id="heroCarryBadge"></div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span>Gaji Bulan Ini</span>
+              <span id="heroSalaryLabel">Gaji Bulan Ini</span>
               <strong id="heroSalary">Rp 0</strong>
             </div>
             <div class="hero-stat">
@@ -1310,12 +1642,12 @@
           </div>
         </div>
 
-        <!-- Ringkasan Cerdas -->
+        <!-- Ringkasan Cerdas (tanpa Rata-rata / Hari) -->
         <div class="insight-card" id="insightCard"></div>
 
         <div class="section-head">
           <h2>Kategori Anggaran</h2>
-          <span>Diambil dari gaji bulanan</span>
+          <span>Diambil dari dana bulanan</span>
         </div>
         <div class="category-list" id="categoryList"></div>
 
@@ -1325,13 +1657,37 @@
         </div>
         <form class="card form-grid" id="expenseForm">
           <div class="form-row-2">
+            <!-- DROP-UP KATEGORI -->
             <div class="field">
-              <label for="txCategory">Kategori</label>
-              <select id="txCategory" required></select>
+              <label>Kategori</label>
+              <div class="dropup-wrap" id="txCatDropup">
+                <button type="button" class="dropup-trigger" id="txCatTrigger">
+                  <span class="dropup-trigger-text">
+                    <span class="cat-dot" id="txCatDot" style="margin-top:0; width:10px; height:10px; background:#059669"></span>
+                    <span class="dropup-trigger-label" id="txCatLabel">Makan</span>
+                  </span>
+                  <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="dropup-menu">
+                  <div class="dropup-list" id="txCatList"></div>
+                </div>
+              </div>
+              <input type="hidden" id="txCategory" value="makan" />
             </div>
+
+            <!-- DROP-UP TANGGAL -->
             <div class="field">
-              <label for="txDate">Tanggal</label>
-              <input type="date" id="txDate" required />
+              <label>Tanggal</label>
+              <div class="dropup-wrap" id="txDateDropup">
+                <button type="button" class="dropup-trigger" id="txDateTrigger">
+                  <span class="dropup-trigger-text">
+                    <span class="dropup-trigger-label" id="txDateLabel">-</span>
+                  </span>
+                  <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="dropup-menu dropup-cal align-right" id="txDateCalMenu"></div>
+              </div>
+              <input type="hidden" id="txDate" value="" />
             </div>
           </div>
 
@@ -1342,11 +1698,13 @@
               <input type="text" id="txAmount" inputmode="numeric" placeholder="0" autocomplete="off" required />
             </div>
             <div class="quick-chips" id="quickAmountRow">
+              <button type="button" class="quick-chip" data-add="1000">+1rb</button>
+              <button type="button" class="quick-chip" data-add="2000">+2rb</button>
               <button type="button" class="quick-chip" data-add="5000">+5rb</button>
               <button type="button" class="quick-chip" data-add="10000">+10rb</button>
-              <button type="button" class="quick-chip" data-add="15000">+15rb</button>
               <button type="button" class="quick-chip" data-add="20000">+20rb</button>
               <button type="button" class="quick-chip" data-add="50000">+50rb</button>
+              <button type="button" class="quick-chip" data-add="100000">+100rb</button>
               <button type="button" class="quick-chip reset" data-add="0">Reset</button>
             </div>
           </div>
@@ -1364,11 +1722,96 @@
 
       <!-- TAB 2: HISTORI -->
       <section class="tab-view" id="tab-history">
-        <div class="filter-scroll" id="historyFilters"></div>
+        <div class="filter-wrap" id="historyFilters"></div>
         <div class="history-toolbar">
           <input type="search" id="historySearch" placeholder="Cari keterangan..." />
           <button type="button" class="btn-danger-outline" id="btnClearMonth">Hapus Semua</button>
         </div>
+
+        <!-- SORT & FILTER TANGGAL (DROP-UP) -->
+        <div class="history-sort-card">
+          <div class="sort-row-2">
+            <div>
+              <span class="sort-field-label">Filter Tanggal</span>
+              <div class="dropup-wrap" id="histDateModeDropup">
+                <button type="button" class="dropup-trigger" id="histDateModeTrigger">
+                  <span class="dropup-trigger-text">
+                    <span class="dropup-trigger-label" id="histDateModeLabel">Semua Tanggal</span>
+                  </span>
+                  <svg class="dropup-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="dropup-menu">
+                  <div class="dropup-list" id="histDateModeList"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <span class="sort-field-label">Urutkan</span>
+              <div class="dropup-wrap" id="histSortOrderDropup">
+                <button type="button" class="dropup-trigger" id="histSortOrderTrigger">
+                  <span class="dropup-trigger-text">
+                    <span class="dropup-trigger-label" id="histSortOrderLabel">Terbaru</span>
+                  </span>
+                  <svg class="dropup-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="dropup-menu align-right">
+                  <div class="dropup-list" id="histSortOrderList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Area Pilih 1 Tanggal -->
+          <div class="sort-date-area" id="histSingleDateArea">
+            <span class="sort-field-label">Pilih Tanggal</span>
+            <div class="sort-single-row">
+              <div class="dropup-wrap" id="histSingleDropup" style="flex:1;">
+                <button type="button" class="dropup-trigger" id="histSingleTrigger">
+                  <span class="dropup-trigger-text">
+                    <span class="dropup-trigger-label" id="histSingleLabel">-</span>
+                  </span>
+                  <svg class="dropup-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="dropup-menu dropup-cal" id="histSingleCalMenu"></div>
+              </div>
+              <button type="button" class="btn-mini" id="btnResetDateFilter" style="height:40px;">Reset</button>
+            </div>
+          </div>
+
+          <!-- Area Pilih Rentang Tanggal (Dari - Sampai) -->
+          <div class="sort-date-area" id="histRangeDateArea">
+            <div class="sort-row-2">
+              <div>
+                <span class="sort-field-label">Dari Tanggal</span>
+                <div class="dropup-wrap" id="histRangeStartDropup">
+                  <button type="button" class="dropup-trigger" id="histRangeStartTrigger">
+                    <span class="dropup-trigger-text">
+                      <span class="dropup-trigger-label" id="histRangeStartLabel">-</span>
+                    </span>
+                    <svg class="dropup-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                  </button>
+                  <div class="dropup-menu dropup-cal" id="histRangeStartCalMenu"></div>
+                </div>
+              </div>
+              <div>
+                <span class="sort-field-label">Sampai Tanggal</span>
+                <div class="dropup-wrap" id="histRangeEndDropup">
+                  <button type="button" class="dropup-trigger" id="histRangeEndTrigger">
+                    <span class="dropup-trigger-text">
+                      <span class="dropup-trigger-label" id="histRangeEndLabel">-</span>
+                    </span>
+                    <svg class="dropup-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                  </button>
+                  <div class="dropup-menu dropup-cal align-right" id="histRangeEndCalMenu"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sort-summary-bar" id="histSummaryBar"></div>
+        </div>
+
         <div id="historyContainer"></div>
       </section>
 
@@ -1477,7 +1920,7 @@
             <input type="text" id="newCatName" placeholder="Contoh: Transport, Kos, Tabungan" required />
           </div>
           <div class="field">
-            <label for="newCatBudget">Isi Saldo Kategori (diambil dari Gaji)</label>
+            <label for="newCatBudget">Isi Saldo Kategori (diambil dari Dana Bulanan)</label>
             <div class="input-prefix-wrap">
               <span class="input-prefix">Rp</span>
               <input type="text" id="newCatBudget" inputmode="numeric" placeholder="0" autocomplete="off" required />
@@ -1517,23 +1960,46 @@
     </div>
   </div>
 
-  <!-- MODAL EDIT TRANSAKSI -->
+  <!-- MODAL EDIT TRANSAKSI (Juga pakai Drop-Up) -->
   <div class="modal-backdrop" id="txEditModal">
-    <div class="modal-sheet">
+    <div class="modal-sheet overflow-visible">
       <div class="modal-head">
         <h3>Edit Catatan Pengeluaran</h3>
         <button type="button" class="btn-close" id="btnCloseTxEdit">&times;</button>
       </div>
       <form class="form-grid" id="txEditForm">
         <input type="hidden" id="editTxId" />
+        <input type="hidden" id="editTxOrigMonth" />
         <div class="form-row-2">
           <div class="field">
-            <label for="editTxCategory">Kategori</label>
-            <select id="editTxCategory" required></select>
+            <label>Kategori</label>
+            <div class="dropup-wrap" id="editTxCatDropup">
+              <button type="button" class="dropup-trigger" id="editTxCatTrigger">
+                <span class="dropup-trigger-text">
+                  <span class="cat-dot" id="editTxCatDot" style="margin-top:0; width:10px; height:10px; background:#059669"></span>
+                  <span class="dropup-trigger-label" id="editTxCatLabel">Makan</span>
+                </span>
+                <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
+              <div class="dropup-menu">
+                <div class="dropup-list" id="editTxCatList"></div>
+              </div>
+            </div>
+            <input type="hidden" id="editTxCategory" value="makan" />
           </div>
+
           <div class="field">
-            <label for="editTxDate">Tanggal</label>
-            <input type="date" id="editTxDate" required />
+            <label>Tanggal</label>
+            <div class="dropup-wrap" id="editTxDateDropup">
+              <button type="button" class="dropup-trigger" id="editTxDateTrigger">
+                <span class="dropup-trigger-text">
+                  <span class="dropup-trigger-label" id="editTxDateLabel">-</span>
+                </span>
+                <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
+              <div class="dropup-menu dropup-cal align-right" id="editTxDateCalMenu"></div>
+            </div>
+            <input type="hidden" id="editTxDate" value="" />
           </div>
         </div>
         <div class="field">
@@ -1567,7 +2033,7 @@
       const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 
-      // === WAKTU REAL-TIME WIB (Asia/Jakarta) ===
+      // === WAKTU REAL-TIME WIB ===
       function getWibParts(date = new Date()) {
         try {
           const formatter = new Intl.DateTimeFormat('en-CA', {
@@ -1599,7 +2065,6 @@
             timeStr: `${hour}:${parts.minute}:${parts.second}`
           };
         } catch (e) {
-          // Fallback manual UTC+7 jika browser lawas
           const utcMs = date.getTime() + date.getTimezoneOffset() * 60000;
           const wib = new Date(utcMs + 7 * 3600000);
           const y = wib.getFullYear();
@@ -1627,6 +2092,12 @@
       function parseMonthKey(key) {
         const [y, m] = key.split('-').map(Number);
         return { year: y, monthIndex: m - 1 };
+      }
+
+      function nextMonthKey(key) {
+        const { year, monthIndex } = parseMonthKey(key);
+        const dt = new Date(year, monthIndex + 1, 1);
+        return getMonthKey(dt.getFullYear(), dt.getMonth());
       }
 
       function formatMonthLabel(key) {
@@ -1670,6 +2141,12 @@
         return `${DAY_NAMES[dt.getDay()]}, ${d} ${MONTH_NAMES[m - 1]} ${y}`;
       }
 
+      function formatShortDateId(dateStr) {
+        if (!dateStr) return '-';
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return `${d} ${MONTH_SHORT[m - 1]} ${y}`;
+      }
+
       // === THEME (Default Light) ===
       const MOON_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       const SUN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
@@ -1682,23 +2159,26 @@
         document.getElementById('metaThemeColor').setAttribute('content', finalTheme === 'dark' ? '#0B1220' : '#059669');
       }
 
-      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
-      applyTheme(savedTheme);
+      applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
       document.getElementById('btnThemeToggle').addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? 'light' : 'dark';
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
         showToast(next === 'dark' ? 'Mode Gelap aktif' : 'Mode Terang aktif');
       });
 
-      // === STATE (Selalu otomatis ke bulan aktif saat ini) ===
+      // === STATE ===
       let initWib = getWibParts();
       let todayStr = initWib.dateStr;
       let activeWibMonthKey = initWib.monthKey;
       let currentMonthKey = initWib.monthKey;
       let activeTab = 'home';
       let historyFilter = 'all';
+      let histDateMode = 'all'; // 'all' | 'single' | 'range'
+      let histSortOrder = 'date_desc'; // 'date_desc' | 'date_asc' | 'amt_desc' | 'amt_asc'
+      let histSingleDate = todayStr;
+      let histRangeStart = `${currentMonthKey}-01`;
+      let histRangeEnd = todayStr;
       let selectedColor = '#2563EB';
       let appData = loadData();
 
@@ -1728,44 +2208,47 @@
         return appData.months[monthKey];
       }
 
-      // === JAM REAL-TIME WIB + DETEKSI PINDAH BULAN OTOMATIS ===
-      function tickWibClock() {
-        const wib = getWibParts();
-        const dateEl = document.getElementById('todayDateText');
-        dateEl.innerHTML = `${DAY_SHORT[wib.dayIndex]}, ${wib.day} ${MONTH_SHORT[wib.month - 1]} ${wib.year} &bull; <span class="wib-clock">${wib.timeStr} WIB</span>`;
+      // === ROLLOVER SISA UANG BULAN SEBELUMNYA ===
+      function getCarryOverForMonth(targetMonthKey) {
+        const activeKeys = Object.keys(appData.months)
+          .filter((k) => {
+            const m = appData.months[k];
+            return m && ((Number(m.salary) || 0) > 0 || (m.transactions && m.transactions.length > 0));
+          })
+          .sort();
 
-        // Jika hari atau bulan berganti saat aplikasi masih terbuka / baru dibuka kembali dari background
-        if (wib.dateStr !== todayStr || wib.monthKey !== activeWibMonthKey) {
-          const monthRolledOver = wib.monthKey !== activeWibMonthKey;
-          todayStr = wib.dateStr;
-          activeWibMonthKey = wib.monthKey;
+        if (activeKeys.length === 0) return 0;
+        const earliest = activeKeys[0];
+        if (targetMonthKey <= earliest) return 0;
 
-          if (monthRolledOver) {
-            currentMonthKey = wib.monthKey;
-            document.getElementById('txDate').value = todayStr;
-            renderAll();
-            showToast(`Bulan baru! Pindah ke ${formatMonthLabel(currentMonthKey)}`);
-          } else {
-            if (currentMonthKey === activeWibMonthKey) {
-              document.getElementById('txDate').value = todayStr;
-            }
-            renderAll();
-          }
+        let cur = earliest;
+        let carry = 0;
+        let guard = 0;
+
+        while (cur < targetMonthKey && guard < 1200) {
+          const m = appData.months[cur];
+          const sal = m ? (Number(m.salary) || 0) : 0;
+          const spent = m && m.transactions
+            ? m.transactions.reduce((s, t) => s + (Number(t.amount) || 0), 0)
+            : 0;
+          const rem = (sal + carry) - spent;
+          carry = rem > 0 ? rem : 0;
+          cur = nextMonthKey(cur);
+          guard++;
         }
+        return carry;
       }
-
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) tickWibClock();
-      });
-      window.addEventListener('focus', tickWibClock);
 
       // === KALKULASI ANGGARAN & BATAS MAKAN 50RB/HARI ===
       function computeMonthStats(monthKey = currentMonthKey) {
         const data = getMonthData(monthKey);
         const days = getDaysInMonth(monthKey);
+        const carryOver = getCarryOverForMonth(monthKey);
+        const totalAvailable = (Number(data.salary) || 0) + carryOver;
+
         const makanAllocation = DAILY_MAKAN_LIMIT * days;
         const customTotalAllocation = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
-        const umumAllocation = data.salary - makanAllocation - customTotalAllocation;
+        const umumAllocation = totalAvailable - makanAllocation - customTotalAllocation;
 
         const sortedTx = [...data.transactions].sort((a, b) => {
           if (a.date !== b.date) return a.date.localeCompare(b.date);
@@ -1811,7 +2294,7 @@
         });
 
         const totalSpent = data.transactions.reduce((s, tx) => s + (Number(tx.amount) || 0), 0);
-        const totalRemaining = data.salary - totalSpent;
+        const totalRemaining = totalAvailable - totalSpent;
         const makanRemaining = makanAllocation - makanChargedToMakan;
         const umumTotalDeducted = umumDirectSpent + makanOverflowToUmum;
         const umumRemaining = umumAllocation - umumTotalDeducted;
@@ -1821,15 +2304,15 @@
         const todayMakanSpent = refToday ? (dailyMakanTotals[refToday] || 0) : 0;
         const todayMakanOverflow = Math.max(0, todayMakanSpent - DAILY_MAKAN_LIMIT);
 
-        // Statistik rata-rata & sisa hari
         const currentDayNum = isCurrentWibMonth ? Number(todayStr.slice(8, 10)) : days;
-        const avgPerDay = currentDayNum > 0 ? totalSpent / currentDayNum : 0;
         const daysLeft = isCurrentWibMonth ? Math.max(1, days - currentDayNum + 1) : 0;
         const safeUmumDaily = daysLeft > 0 ? Math.max(0, umumRemaining / daysLeft) : 0;
 
         return {
           days,
-          salary: data.salary,
+          salary: Number(data.salary) || 0,
+          carryOver,
+          totalAvailable,
           makanAllocation,
           customTotalAllocation,
           umumAllocation,
@@ -1848,11 +2331,41 @@
           todayMakanSpent,
           todayMakanOverflow,
           isCurrentWibMonth,
-          avgPerDay,
           daysLeft,
           safeUmumDaily
         };
       }
+
+      // === JAM REAL-TIME WIB + DETEKSI PINDAH BULAN ===
+      function tickWibClock() {
+        const wib = getWibParts();
+        const dateEl = document.getElementById('todayDateText');
+        dateEl.innerHTML = `${DAY_SHORT[wib.dayIndex]}, ${wib.day} ${MONTH_SHORT[wib.month - 1]} ${wib.year} &bull; <span class="wib-clock">${wib.timeStr} WIB</span>`;
+
+        if (wib.dateStr !== todayStr || wib.monthKey !== activeWibMonthKey) {
+          const monthRolledOver = wib.monthKey !== activeWibMonthKey;
+          todayStr = wib.dateStr;
+          activeWibMonthKey = wib.monthKey;
+
+          if (monthRolledOver) {
+            currentMonthKey = wib.monthKey;
+            setTxDateValue(todayStr);
+            syncHistoryDateDefaults();
+            renderAll();
+            showToast(`Bulan baru! Pindah ke ${formatMonthLabel(currentMonthKey)}`);
+          } else {
+            if (currentMonthKey === activeWibMonthKey) {
+              setTxDateValue(todayStr);
+            }
+            renderAll();
+          }
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) tickWibClock();
+      });
+      window.addEventListener('focus', tickWibClock);
 
       // Toast
       let toastTimer;
@@ -1864,7 +2377,174 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
       }
 
-      // Render Month Bar
+      // === SISTEM DROP-UP GLOBAL ===
+      function closeAllDropups(exceptId = null) {
+        document.querySelectorAll('.dropup-wrap.open').forEach((w) => {
+          if (w.id !== exceptId) w.classList.remove('open');
+        });
+      }
+
+      function toggleDropup(wrapId, onBeforeOpen = null) {
+        const wrap = document.getElementById(wrapId);
+        const willOpen = !wrap.classList.contains('open');
+        closeAllDropups(willOpen ? wrapId : null);
+        if (willOpen) {
+          if (onBeforeOpen) onBeforeOpen();
+          wrap.classList.add('open');
+        } else {
+          wrap.classList.remove('open');
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropup-wrap')) {
+          closeAllDropups();
+        }
+      });
+
+      // === DROP-UP KALENDER REUSABLE ===
+      const calViewState = {};
+
+      function buildCalendarDropup(menuId, selectedDateStr, onSelect, rangeInfo = null) {
+        const menuEl = document.getElementById(menuId);
+        const refDate = selectedDateStr || todayStr;
+        if (!calViewState[menuId]) {
+          const [y, m] = refDate.split('-').map(Number);
+          calViewState[menuId] = { year: y, monthIndex: m - 1 };
+        }
+
+        const renderCal = () => {
+          const { year, monthIndex } = calViewState[menuId];
+          const firstDayIdx = new Date(year, monthIndex, 1).getDay();
+          const totalDays = new Date(year, monthIndex + 1, 0).getDate();
+
+          let daysHtml = '';
+          for (let i = 0; i < firstDayIdx; i++) {
+            daysHtml += `<span class="cal-day empty"></span>`;
+          }
+          for (let d = 1; d <= totalDays; d++) {
+            const ds = `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            const classes = ['cal-day'];
+            if (ds === todayStr) classes.push('today');
+            if (rangeInfo && rangeInfo.start && rangeInfo.end && ds > rangeInfo.start && ds < rangeInfo.end) {
+              classes.push('in-range');
+            }
+            if (ds === selectedDateStr) classes.push('selected');
+            daysHtml += `<button type="button" class="${classes.join(' ')}" data-cal-date="${ds}">${d}</button>`;
+          }
+
+          menuEl.innerHTML = `
+            <div class="cal-head">
+              <button type="button" class="cal-nav-btn" data-cal-nav="-1">&#8249;</button>
+              <strong>${MONTH_NAMES[monthIndex]} ${year}</strong>
+              <button type="button" class="cal-nav-btn" data-cal-nav="1">&#8250;</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+            </div>
+            <div class="cal-days">${daysHtml}</div>
+            <div class="cal-foot">
+              <button type="button" class="cal-today-btn" data-cal-today="1">Hari Ini</button>
+              <button type="button" class="cal-close-btn" data-cal-close="1">Tutup</button>
+            </div>
+          `;
+        };
+
+        renderCal();
+
+        menuEl.onclick = (e) => {
+          e.stopPropagation();
+          const nav = e.target.closest('[data-cal-nav]');
+          if (nav) {
+            const delta = Number(nav.dataset.calNav);
+            const dt = new Date(calViewState[menuId].year, calViewState[menuId].monthIndex + delta, 1);
+            calViewState[menuId] = { year: dt.getFullYear(), monthIndex: dt.getMonth() };
+            renderCal();
+            return;
+          }
+          const dayBtn = e.target.closest('[data-cal-date]');
+          if (dayBtn) {
+            onSelect(dayBtn.dataset.calDate);
+            closeAllDropups();
+            return;
+          }
+          if (e.target.closest('[data-cal-today]')) {
+            const [y, m] = todayStr.split('-').map(Number);
+            calViewState[menuId] = { year: y, monthIndex: m - 1 };
+            onSelect(todayStr);
+            closeAllDropups();
+            return;
+          }
+          if (e.target.closest('[data-cal-close]')) {
+            closeAllDropups();
+          }
+        };
+      }
+
+      // === KATEGORI HELPERS ===
+      function getCategoryListForMonth(monthKey = currentMonthKey) {
+        const data = getMonthData(monthKey);
+        return [
+          { id: 'makan', name: 'Makan', color: '#059669' },
+          { id: 'umum', name: 'Umum', color: '#0284C7' },
+          ...data.customCategories.map((c) => ({
+            id: c.id,
+            name: c.name,
+            color: c.color || '#7C3AED'
+          }))
+        ];
+      }
+
+      function renderCategoryDropup(listElId, hiddenId, dotId, labelId, monthKey, onChange) {
+        const cats = getCategoryListForMonth(monthKey);
+        const hiddenEl = document.getElementById(hiddenId);
+        let currentVal = hiddenEl.value;
+        if (!cats.some((c) => c.id === currentVal)) {
+          currentVal = 'makan';
+          hiddenEl.value = currentVal;
+        }
+        const activeCat = cats.find((c) => c.id === currentVal) || cats[0];
+        document.getElementById(dotId).style.background = activeCat.color;
+        document.getElementById(labelId).textContent = activeCat.name;
+
+        const listEl = document.getElementById(listElId);
+        listEl.innerHTML = cats.map((c) => `
+          <button type="button" class="dropup-opt ${c.id === currentVal ? 'selected' : ''}" data-cat-val="${escapeHtml(c.id)}">
+            <span class="cat-dot" style="margin-top:0; width:10px; height:10px; background:${escapeHtml(c.color)}"></span>
+            <span>${escapeHtml(c.name)}</span>
+          </button>
+        `).join('');
+
+        listEl.onclick = (e) => {
+          const opt = e.target.closest('[data-cat-val]');
+          if (!opt) return;
+          hiddenEl.value = opt.dataset.catVal;
+          renderCategoryDropup(listElId, hiddenId, dotId, labelId, monthKey, onChange);
+          closeAllDropups();
+          if (onChange) onChange(hiddenEl.value);
+        };
+      }
+
+      function setTxDateValue(dateStr) {
+        document.getElementById('txDate').value = dateStr;
+        document.getElementById('txDateLabel').textContent = formatShortDateId(dateStr);
+        const [y, m] = dateStr.split('-').map(Number);
+        calViewState['txDateCalMenu'] = { year: y, monthIndex: m - 1 };
+        updateLiveMakanWarning();
+      }
+
+      function syncHistoryDateDefaults() {
+        const days = getDaysInMonth(currentMonthKey);
+        histRangeStart = `${currentMonthKey}-01`;
+        histRangeEnd = currentMonthKey === activeWibMonthKey
+          ? todayStr
+          : `${currentMonthKey}-${String(days).padStart(2, '0')}`;
+        histSingleDate = currentMonthKey === activeWibMonthKey
+          ? todayStr
+          : `${currentMonthKey}-01`;
+      }
+
+      // === RENDER MONTH BAR ===
       function renderMonthBar() {
         const days = getDaysInMonth(currentMonthKey);
         document.getElementById('monthTitle').textContent = formatMonthLabel(currentMonthKey);
@@ -1873,7 +2553,7 @@
         document.getElementById('monthBar').style.display = activeTab === 'calc' ? 'none' : 'flex';
       }
 
-      // Render Beranda
+      // === RENDER BERANDA ===
       function renderHome() {
         const data = getMonthData();
         const st = computeMonthStats();
@@ -1881,10 +2561,19 @@
         const heroRem = document.getElementById('heroRemaining');
         heroRem.textContent = formatRp(st.totalRemaining);
         heroRem.classList.toggle('negative', st.totalRemaining < 0);
+
+        const carryBadge = document.getElementById('heroCarryBadge');
+        if (st.carryOver > 0) {
+          carryBadge.innerHTML = `+ Sisa bulan lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong>`;
+          carryBadge.classList.add('show');
+        } else {
+          carryBadge.classList.remove('show');
+        }
+
         document.getElementById('heroSalary').textContent = formatRp(st.salary);
         document.getElementById('heroSpent').textContent = formatRp(st.totalSpent);
 
-        // Ringkasan Cerdas
+        // Ringkasan Cerdas (tanpa Rata-rata / Hari)
         const insightEl = document.getElementById('insightCard');
         const totalForBar = st.totalSpent > 0 ? st.totalSpent : 1;
         const segments = [
@@ -1896,15 +2585,11 @@
         insightEl.innerHTML = `
           <div class="insight-grid">
             <div class="insight-box">
-              <span>Rata-rata / Hari</span>
-              <strong>${formatRp(st.avgPerDay)}</strong>
-            </div>
-            <div class="insight-box">
-              <span>${st.isCurrentWibMonth ? 'Sisa Hari' : 'Total Hari'}</span>
+              <span>${st.isCurrentWibMonth ? 'Sisa Hari Bulan Ini' : 'Total Hari'}</span>
               <strong>${st.isCurrentWibMonth ? `${st.daysLeft} hari` : `${st.days} hari`}</strong>
             </div>
             <div class="insight-box">
-              <span>Aman Umum / Hr</span>
+              <span>Batas Aman Umum / Hari</span>
               <strong class="${st.umumRemaining < 0 ? 'text-danger' : ''}">${st.isCurrentWibMonth ? formatRp(st.safeUmumDaily) : '-'}</strong>
             </div>
           </div>
@@ -1974,7 +2659,7 @@
                 <span class="cat-dot" style="background:#0284C7"></span>
                 <div>
                   <div class="cat-name">Umum</div>
-                  <div class="cat-meta">Alokasi sisa gaji: ${formatRp(st.umumAllocation)}</div>
+                  <div class="cat-meta">Alokasi sisa dana: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa bulan lalu)' : ''}</div>
                 </div>
               </div>
               <div class="cat-remaining">
@@ -2021,31 +2706,20 @@
 
         listEl.innerHTML = html;
 
-        // Dropdown kategori form
-        populateCategorySelect(document.getElementById('txCategory'), data.customCategories);
+        // Render Drop-Up Kategori Form
+        renderCategoryDropup('txCatList', 'txCategory', 'txCatDot', 'txCatLabel', currentMonthKey, () => {
+          updateLiveMakanWarning();
+        });
 
-        // Tanggal input default sesuai bulan aktif
-        const txDateEl = document.getElementById('txDate');
-        if (!txDateEl.value || !txDateEl.value.startsWith(currentMonthKey)) {
-          txDateEl.value = currentMonthKey === activeWibMonthKey ? todayStr : `${currentMonthKey}-01`;
+        // Default Tanggal Form sesuai bulan aktif
+        const curDateVal = document.getElementById('txDate').value;
+        if (!curDateVal || !curDateVal.startsWith(currentMonthKey)) {
+          setTxDateValue(currentMonthKey === activeWibMonthKey ? todayStr : `${currentMonthKey}-01`);
+        } else {
+          document.getElementById('txDateLabel').textContent = formatShortDateId(curDateVal);
         }
 
         updateLiveMakanWarning();
-      }
-
-      function populateCategorySelect(selectEl, customCategories, forceValue = null) {
-        const prevVal = forceValue !== null ? forceValue : selectEl.value;
-        let opts = `
-          <option value="makan">Makan (Batas 50rb/hari)</option>
-          <option value="umum">Umum</option>
-        `;
-        customCategories.forEach((c) => {
-          opts += `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`;
-        });
-        selectEl.innerHTML = opts;
-        if ([...selectEl.options].some((o) => o.value === prevVal)) {
-          selectEl.value = prevVal;
-        }
       }
 
       function updateLiveMakanWarning() {
@@ -2075,11 +2749,44 @@
         }
       }
 
-      // Render Histori
-      function renderHistory() {
-        const data = getMonthData();
-        const st = computeMonthStats();
+      // === RENDER HISTORI + SORT DROP-UP ===
+      const DATE_MODES = [
+        { id: 'all', label: 'Semua Tanggal' },
+        { id: 'single', label: 'Pilih Tanggal' },
+        { id: 'range', label: 'Rentang Tanggal' }
+      ];
 
+      const SORT_ORDERS = [
+        { id: 'date_desc', label: 'Terbaru' },
+        { id: 'date_asc', label: 'Terlama' },
+        { id: 'amt_desc', label: 'Nominal Terbesar' },
+        { id: 'amt_asc', label: 'Nominal Terkecil' }
+      ];
+
+      function renderHistorySortControls() {
+        const modeObj = DATE_MODES.find((m) => m.id === histDateMode) || DATE_MODES[0];
+        document.getElementById('histDateModeLabel').textContent = modeObj.label;
+        document.getElementById('histDateModeList').innerHTML = DATE_MODES.map((m) => `
+          <button type="button" class="dropup-opt ${m.id === histDateMode ? 'selected' : ''}" data-date-mode="${m.id}">${m.label}</button>
+        `).join('');
+
+        const orderObj = SORT_ORDERS.find((o) => o.id === histSortOrder) || SORT_ORDERS[0];
+        document.getElementById('histSortOrderLabel').textContent = orderObj.label;
+        document.getElementById('histSortOrderList').innerHTML = SORT_ORDERS.map((o) => `
+          <button type="button" class="dropup-opt ${o.id === histSortOrder ? 'selected' : ''}" data-sort-order="${o.id}">${o.label}</button>
+        `).join('');
+
+        document.getElementById('histSingleDateArea').classList.toggle('show', histDateMode === 'single');
+        document.getElementById('histRangeDateArea').classList.toggle('show', histDateMode === 'range');
+        document.getElementById('histSingleLabel').textContent = formatShortDateId(histSingleDate);
+        document.getElementById('histRangeStartLabel').textContent = formatShortDateId(histRangeStart);
+        document.getElementById('histRangeEndLabel').textContent = formatShortDateId(histRangeEnd);
+      }
+
+      function renderHistory() {
+        renderHistorySortControls();
+
+        const data = getMonthData();
         const filterWrap = document.getElementById('historyFilters');
         const filterItems = [
           { id: 'all', name: 'Semua' },
@@ -2095,28 +2802,94 @@
 
         const searchQ = document.getElementById('historySearch').value.trim().toLowerCase();
 
-        const catMap = {
-          makan: { name: 'Makan', color: '#059669' },
-          umum: { name: 'Umum', color: '#0284C7' }
-        };
-        data.customCategories.forEach((c) => {
-          catMap[c.id] = { name: c.name, color: c.color || '#7C3AED' };
+        // Kumpulkan transaksi sesuai mode tanggal (mendukung lintas bulan jika rentang/tanggal dipilih di bulan lain)
+        let sourceMonths = [currentMonthKey];
+        if (histDateMode === 'single' && histSingleDate) {
+          sourceMonths = [histSingleDate.slice(0, 7)];
+        } else if (histDateMode === 'range' && histRangeStart && histRangeEnd) {
+          const sKey = histRangeStart.slice(0, 7);
+          const eKey = histRangeEnd.slice(0, 7);
+          sourceMonths = [];
+          let cur = sKey;
+          let guard = 0;
+          while (cur <= eKey && guard < 120) {
+            sourceMonths.push(cur);
+            cur = nextMonthKey(cur);
+            guard++;
+          }
+        }
+
+        const statsByMonth = {};
+        const catMapByMonth = {};
+        let pool = [];
+
+        sourceMonths.forEach((mk) => {
+          const mData = appData.months[mk];
+          if (!mData) return;
+          statsByMonth[mk] = computeMonthStats(mk);
+          const cmap = {
+            makan: { name: 'Makan', color: '#059669' },
+            umum: { name: 'Umum', color: '#0284C7' }
+          };
+          (mData.customCategories || []).forEach((c) => {
+            cmap[c.id] = { name: c.name, color: c.color || '#7C3AED' };
+          });
+          catMapByMonth[mk] = cmap;
+
+          (mData.transactions || []).forEach((tx) => {
+            pool.push({ ...tx, _monthKey: mk });
+          });
         });
 
-        const filtered = data.transactions
-          .filter((tx) => {
-            if (historyFilter !== 'all' && tx.categoryId !== historyFilter) return false;
-            if (searchQ && !tx.note.toLowerCase().includes(searchQ)) return false;
-            return true;
-          })
-          .sort((a, b) => {
-            if (b.date !== a.date) return b.date.localeCompare(a.date);
-            return (b.createdAt || 0) - (a.createdAt || 0);
-          });
+        const filtered = pool.filter((tx) => {
+          if (historyFilter !== 'all' && tx.categoryId !== historyFilter) return false;
+          if (searchQ && !tx.note.toLowerCase().includes(searchQ)) return false;
+          if (histDateMode === 'single' && histSingleDate && tx.date !== histSingleDate) return false;
+          if (histDateMode === 'range') {
+            if (histRangeStart && tx.date < histRangeStart) return false;
+            if (histRangeEnd && tx.date > histRangeEnd) return false;
+          }
+          return true;
+        });
+
+        // Sort sesuai pilihan
+        filtered.sort((a, b) => {
+          if (histSortOrder === 'date_asc') {
+            if (a.date !== b.date) return a.date.localeCompare(b.date);
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          }
+          if (histSortOrder === 'amt_desc') {
+            if (b.amount !== a.amount) return b.amount - a.amount;
+            return b.date.localeCompare(a.date);
+          }
+          if (histSortOrder === 'amt_asc') {
+            if (a.amount !== b.amount) return a.amount - b.amount;
+            return b.date.localeCompare(a.date);
+          }
+          // default date_desc
+          if (b.date !== a.date) return b.date.localeCompare(a.date);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+
+        const filteredSum = filtered.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+        document.getElementById('histSummaryBar').innerHTML = `
+          <span>Menampilkan ${filtered.length} transaksi</span>
+          <strong>Total: ${formatRp(filteredSum)}</strong>
+        `;
 
         const container = document.getElementById('historyContainer');
         if (filtered.length === 0) {
           container.innerHTML = `<div class="empty-state">Belum ada catatan pengeluaran untuk filter ini.</div>`;
+          return;
+        }
+
+        // Jika sort nominal, tampilkan sebagai 1 daftar terurut agar urutan nominal jelas; jika sort tanggal, kelompokkan per tanggal
+        if (histSortOrder === 'amt_desc' || histSortOrder === 'amt_asc') {
+          container.innerHTML = `
+            <div class="history-items">
+              ${filtered.map((tx) => renderTxRowHtml(tx, statsByMonth[tx._monthKey], catMapByMonth[tx._monthKey], true)).join('')}
+            </div>
+          `;
           return;
         }
 
@@ -2126,11 +2899,17 @@
           groups[tx.date].push(tx);
         });
 
+        const sortedDates = Object.keys(groups).sort((a, b) =>
+          histSortOrder === 'date_asc' ? a.localeCompare(b) : b.localeCompare(a)
+        );
+
         let html = '';
-        Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach((dateStr) => {
+        sortedDates.forEach((dateStr) => {
           const items = groups[dateStr];
           const daySum = items.reduce((s, t) => s + (Number(t.amount) || 0), 0);
-          const dayMakan = st.dailyMakanTotals[dateStr] || 0;
+          const mk = dateStr.slice(0, 7);
+          const st = statsByMonth[mk];
+          const dayMakan = st ? (st.dailyMakanTotals[dateStr] || 0) : 0;
           const overDay = dayMakan > DAILY_MAKAN_LIMIT;
 
           html += `
@@ -2140,42 +2919,7 @@
                 <span>-${formatRp(daySum)}</span>
               </div>
               <div class="history-items">
-                ${items.map((tx) => {
-                  const catInfo = catMap[tx.categoryId] || { name: tx.categoryName || 'Kategori Dihapus', color: '#64748B' };
-                  const detail = st.txDetails[tx.id] || { overflowToUmum: 0 };
-                  return `
-                    <div class="tx-item">
-                      <div class="tx-left">
-                        <div class="tx-top">
-                          <span class="tx-badge" style="background:${escapeHtml(catInfo.color)}">${escapeHtml(catInfo.name)}</span>
-                          <span class="tx-note">${escapeHtml(tx.note)}</span>
-                        </div>
-                        ${detail.overflowToUmum > 0 ? `
-                          <div class="tx-overflow-warn">
-                            &#9888; Lewat batas 50rb/hari &bull; ${formatRp(detail.overflowToUmum)} dipotong dari Umum
-                          </div>
-                        ` : ''}
-                      </div>
-                      <div class="tx-right">
-                        <span class="tx-amount">-${formatRp(tx.amount)}</span>
-                        <button type="button" class="btn-tx-act edit" data-edit-tx="${escapeHtml(tx.id)}" title="Edit">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 20h9"></path>
-                            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                          </svg>
-                        </button>
-                        <button type="button" class="btn-tx-act del" data-del-tx="${escapeHtml(tx.id)}" title="Hapus">
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="3 6 5 6 21 6"></polyline>
-                            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-                            <path d="M10 11v6"></path>
-                            <path d="M14 11v6"></path>
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
+                ${items.map((tx) => renderTxRowHtml(tx, st, catMapByMonth[mk], false)).join('')}
               </div>
             </div>
           `;
@@ -2184,7 +2928,45 @@
         container.innerHTML = html;
       }
 
-      // Render Modal Edit
+      function renderTxRowHtml(tx, st, catMap, showDateSub) {
+        const catInfo = (catMap && catMap[tx.categoryId]) || { name: tx.categoryName || 'Kategori Dihapus', color: '#64748B' };
+        const detail = (st && st.txDetails[tx.id]) || { overflowToUmum: 0 };
+        return `
+          <div class="tx-item">
+            <div class="tx-left">
+              <div class="tx-top">
+                <span class="tx-badge" style="background:${escapeHtml(catInfo.color)}">${escapeHtml(catInfo.name)}</span>
+                <span class="tx-note">${escapeHtml(tx.note)}</span>
+              </div>
+              ${showDateSub ? `<div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${formatFullDateId(tx.date)}</div>` : ''}
+              ${detail.overflowToUmum > 0 ? `
+                <div class="tx-overflow-warn">
+                  &#9888; Lewat batas 50rb/hari &bull; ${formatRp(detail.overflowToUmum)} dipotong dari Umum
+                </div>
+              ` : ''}
+            </div>
+            <div class="tx-right">
+              <span class="tx-amount">-${formatRp(tx.amount)}</span>
+              <button type="button" class="btn-tx-act edit" data-edit-tx="${escapeHtml(tx.id)}" data-tx-month="${escapeHtml(tx._monthKey)}" title="Edit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+              <button type="button" class="btn-tx-act del" data-del-tx="${escapeHtml(tx.id)}" data-tx-month="${escapeHtml(tx._monthKey)}" title="Hapus">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // === RENDER MODAL EDIT ===
       function renderEditModal() {
         const data = getMonthData();
         document.getElementById('editMonthName').textContent = formatMonthLabel(currentMonthKey);
@@ -2198,7 +2980,7 @@
           managerEl.innerHTML = data.customCategories.map((c) => `
             <div class="custom-cat-row">
               <div class="custom-cat-info">
-                <span class="cat-dot" style="background:${escapeHtml(c.color || '#7C3AED')}"></span>
+                <span class="cat-dot" style="margin-top:0; background:${escapeHtml(c.color || '#7C3AED')}"></span>
                 <div>
                   <strong>${escapeHtml(c.name)}</strong>
                   <span>Saldo: ${formatRp(c.budget)}</span>
@@ -2216,11 +2998,14 @@
       function updateEditPreview(salaryPreview) {
         const data = getMonthData();
         const days = getDaysInMonth(currentMonthKey);
+        const carryOver = getCarryOverForMonth(currentMonthKey);
+        const totalAvail = salaryPreview + carryOver;
         const makanAlloc = DAILY_MAKAN_LIMIT * days;
         const customAlloc = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
-        const umumAlloc = salaryPreview - makanAlloc - customAlloc;
+        const umumAlloc = totalAvail - makanAlloc - customAlloc;
 
         document.getElementById('editBudgetPreview').innerHTML = `
+          ${carryOver > 0 ? `<div class="summary-mini-row"><span>Sisa Bulan Sebelumnya (+)</span><strong style="color:var(--primary)">${formatRp(carryOver)}</strong></div>` : ''}
           <div class="summary-mini-row"><span>Kategori Makan (50rb &times; ${days} hr)</span><strong>${formatRp(makanAlloc)}</strong></div>
           <div class="summary-mini-row"><span>Total Kategori Tambahan</span><strong>${formatRp(customAlloc)}</strong></div>
           <div class="summary-mini-row">
@@ -2237,8 +3022,11 @@
       }
 
       // === EVENT LISTENERS ===
+
+      // Switch Tabs
       document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.addEventListener('click', () => {
+          closeAllDropups();
           activeTab = btn.dataset.tab;
           document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b === btn));
           document.querySelectorAll('.tab-view').forEach((v) => v.classList.toggle('active', v.id === `tab-${activeTab}`));
@@ -2247,17 +3035,110 @@
         });
       });
 
+      // Prev / Next Month
       function shiftMonth(delta) {
+        closeAllDropups();
         const { year, monthIndex } = parseMonthKey(currentMonthKey);
         const dt = new Date(year, monthIndex + delta, 1);
         currentMonthKey = getMonthKey(dt.getFullYear(), dt.getMonth());
+        syncHistoryDateDefaults();
         renderAll();
       }
       document.getElementById('btnPrevMonth').addEventListener('click', () => shiftMonth(-1));
       document.getElementById('btnNextMonth').addEventListener('click', () => shiftMonth(1));
       document.getElementById('btnJumpCurrentMonth').addEventListener('click', () => {
+        closeAllDropups();
         currentMonthKey = activeWibMonthKey;
+        syncHistoryDateDefaults();
         renderAll();
+      });
+
+      // Trigger Drop-Ups Form Pengeluaran
+      document.getElementById('txCatTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('txCatDropup');
+      });
+
+      document.getElementById('txDateTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('txDateDropup', () => {
+          const curVal = document.getElementById('txDate').value || todayStr;
+          const [y, m] = curVal.split('-').map(Number);
+          calViewState['txDateCalMenu'] = { year: y, monthIndex: m - 1 };
+          buildCalendarDropup('txDateCalMenu', curVal, (picked) => {
+            setTxDateValue(picked);
+          });
+        });
+      });
+
+      // Trigger Drop-Ups Histori Sort & Filter Tanggal
+      document.getElementById('histDateModeTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('histDateModeDropup');
+      });
+
+      document.getElementById('histDateModeList').addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-date-mode]');
+        if (!opt) return;
+        histDateMode = opt.dataset.dateMode;
+        closeAllDropups();
+        renderHistory();
+      });
+
+      document.getElementById('histSortOrderTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('histSortOrderDropup');
+      });
+
+      document.getElementById('histSortOrderList').addEventListener('click', (e) => {
+        const opt = e.target.closest('[data-sort-order]');
+        if (!opt) return;
+        histSortOrder = opt.dataset.sortOrder;
+        closeAllDropups();
+        renderHistory();
+      });
+
+      document.getElementById('histSingleTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('histSingleDropup', () => {
+          const [y, m] = histSingleDate.split('-').map(Number);
+          calViewState['histSingleCalMenu'] = { year: y, monthIndex: m - 1 };
+          buildCalendarDropup('histSingleCalMenu', histSingleDate, (picked) => {
+            histSingleDate = picked;
+            renderHistory();
+          });
+        });
+      });
+
+      document.getElementById('btnResetDateFilter').addEventListener('click', () => {
+        histDateMode = 'all';
+        renderHistory();
+      });
+
+      document.getElementById('histRangeStartTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('histRangeStartDropup', () => {
+          const [y, m] = histRangeStart.split('-').map(Number);
+          calViewState['histRangeStartCalMenu'] = { year: y, monthIndex: m - 1 };
+          buildCalendarDropup('histRangeStartCalMenu', histRangeStart, (picked) => {
+            histRangeStart = picked;
+            if (histRangeEnd && histRangeStart > histRangeEnd) histRangeEnd = histRangeStart;
+            renderHistory();
+          }, { start: histRangeStart, end: histRangeEnd });
+        });
+      });
+
+      document.getElementById('histRangeEndTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('histRangeEndDropup', () => {
+          const [y, m] = histRangeEnd.split('-').map(Number);
+          calViewState['histRangeEndCalMenu'] = { year: y, monthIndex: m - 1 };
+          buildCalendarDropup('histRangeEndCalMenu', histRangeEnd, (picked) => {
+            histRangeEnd = picked;
+            if (histRangeStart && histRangeEnd < histRangeStart) histRangeStart = histRangeEnd;
+            renderHistory();
+          }, { start: histRangeStart, end: histRangeEnd });
+        });
       });
 
       // Format angka otomatis
@@ -2270,7 +3151,7 @@
         });
       });
 
-      // Quick amount chips
+      // Nominal Cepat
       document.getElementById('quickAmountRow').addEventListener('click', (e) => {
         const chip = e.target.closest('.quick-chip');
         if (!chip) return;
@@ -2284,9 +3165,6 @@
         }
         updateLiveMakanWarning();
       });
-
-      document.getElementById('txCategory').addEventListener('change', updateLiveMakanWarning);
-      document.getElementById('txDate').addEventListener('change', updateLiveMakanWarning);
 
       // Submit Pengeluaran Baru
       document.getElementById('expenseForm').addEventListener('submit', (e) => {
@@ -2323,7 +3201,7 @@
         showToast('Pengeluaran tersimpan');
       });
 
-      // Histori: Filter, Search, Edit & Hapus
+      // Histori: Filter Kategori, Search, Edit & Hapus
       document.getElementById('historyFilters').addEventListener('click', (e) => {
         const chip = e.target.closest('.filter-chip');
         if (!chip) return;
@@ -2337,11 +3215,12 @@
       document.getElementById('historyContainer').addEventListener('click', (e) => {
         const delBtn = e.target.closest('[data-del-tx]');
         const editBtn = e.target.closest('[data-edit-tx]');
-        const data = getMonthData();
 
         if (delBtn) {
           const id = delBtn.dataset.delTx;
-          data.transactions = data.transactions.filter((t) => t.id !== id);
+          const mk = delBtn.dataset.txMonth || currentMonthKey;
+          const mData = getMonthData(mk);
+          mData.transactions = mData.transactions.filter((t) => t.id !== id);
           saveData();
           renderAll();
           showToast('Catatan dihapus');
@@ -2349,25 +3228,58 @@
         }
 
         if (editBtn) {
-          const tx = data.transactions.find((t) => t.id === editBtn.dataset.editTx);
+          const id = editBtn.dataset.editTx;
+          const mk = editBtn.dataset.txMonth || currentMonthKey;
+          const mData = getMonthData(mk);
+          const tx = mData.transactions.find((t) => t.id === id);
           if (!tx) return;
+
           document.getElementById('editTxId').value = tx.id;
-          populateCategorySelect(document.getElementById('editTxCategory'), data.customCategories, tx.categoryId);
+          document.getElementById('editTxOrigMonth').value = mk;
+          document.getElementById('editTxCategory').value = tx.categoryId;
+          renderCategoryDropup('editTxCatList', 'editTxCategory', 'editTxCatDot', 'editTxCatLabel', mk);
+
           document.getElementById('editTxDate').value = tx.date;
+          document.getElementById('editTxDateLabel').textContent = formatShortDateId(tx.date);
           document.getElementById('editTxAmount').value = formatInputDigits(tx.amount);
           document.getElementById('editTxNote').value = tx.note;
           txEditModal.classList.add('open');
         }
       });
 
-      document.getElementById('btnCloseTxEdit').addEventListener('click', () => txEditModal.classList.remove('open'));
+      document.getElementById('editTxCatTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('editTxCatDropup');
+      });
+
+      document.getElementById('editTxDateTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('editTxDateDropup', () => {
+          const curVal = document.getElementById('editTxDate').value || todayStr;
+          const [y, m] = curVal.split('-').map(Number);
+          calViewState['editTxDateCalMenu'] = { year: y, monthIndex: m - 1 };
+          buildCalendarDropup('editTxDateCalMenu', curVal, (picked) => {
+            document.getElementById('editTxDate').value = picked;
+            document.getElementById('editTxDateLabel').textContent = formatShortDateId(picked);
+          });
+        });
+      });
+
+      document.getElementById('btnCloseTxEdit').addEventListener('click', () => {
+        closeAllDropups();
+        txEditModal.classList.remove('open');
+      });
       txEditModal.addEventListener('click', (e) => {
-        if (e.target === txEditModal) txEditModal.classList.remove('open');
+        if (e.target === txEditModal) {
+          closeAllDropups();
+          txEditModal.classList.remove('open');
+        }
       });
 
       document.getElementById('txEditForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('editTxId').value;
+        const origMonth = document.getElementById('editTxOrigMonth').value || currentMonthKey;
         const newCatId = document.getElementById('editTxCategory').value;
         const newDate = document.getElementById('editTxDate').value;
         const newAmt = parseInputDigits(document.getElementById('editTxAmount').value);
@@ -2378,13 +3290,15 @@
           return;
         }
 
-        const oldMonthData = getMonthData(currentMonthKey);
+        const oldMonthData = getMonthData(origMonth);
         const idx = oldMonthData.transactions.findIndex((t) => t.id === id);
         if (idx === -1) return;
 
         const targetMonth = newDate.slice(0, 7);
         const targetData = getMonthData(targetMonth);
-        const catObj = targetData.customCategories.find((c) => c.id === newCatId);
+        const catObj = targetData.customCategories.find((c) => c.id === newCatId)
+          || oldMonthData.customCategories.find((c) => c.id === newCatId);
+
         const updatedTx = {
           ...oldMonthData.transactions[idx],
           date: newDate,
@@ -2394,7 +3308,7 @@
           note: newNote
         };
 
-        if (targetMonth === currentMonthKey) {
+        if (targetMonth === origMonth) {
           oldMonthData.transactions[idx] = updatedTx;
         } else {
           oldMonthData.transactions.splice(idx, 1);
@@ -2403,6 +3317,7 @@
         }
 
         saveData();
+        closeAllDropups();
         txEditModal.classList.remove('open');
         renderAll();
         showToast('Catatan diperbarui');
@@ -2425,6 +3340,7 @@
       // Modal Edit Open/Close
       const editModal = document.getElementById('editModal');
       function openEditModal() {
+        closeAllDropups();
         renderEditModal();
         editModal.classList.add('open');
       }
@@ -2776,7 +3692,9 @@
         });
       }
 
-      // Mulai jam WIB & render awal
+      // Inisialisasi awal
+      setTxDateValue(todayStr);
+      syncHistoryDateDefaults();
       tickWibClock();
       setInterval(tickWibClock, 1000);
       renderAll();
