@@ -332,6 +332,48 @@
       margin-top: 2px;
     }
 
+    /* Tombol X Tutup Notif Keterangan */
+    .btn-dismiss-x {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: none;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      opacity: 0.8;
+      transition: opacity 0.12s ease, transform 0.1s ease;
+    }
+
+    .btn-dismiss-x:active {
+      transform: scale(0.9);
+      opacity: 1;
+    }
+
+    :root[data-theme="dark"] .btn-dismiss-x {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-card .btn-dismiss-x {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .notice-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.38;
+    }
+
     /* Hero Summary Card */
     .hero-card {
       background: linear-gradient(135deg, #059669 0%, #047857 58%, #065F46 100%);
@@ -369,10 +411,13 @@
 
     .hero-carry-badge {
       display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 7px 9px 7px 10px;
       font-size: 0.74rem;
       font-weight: 600;
       margin-bottom: 10px;
@@ -380,7 +425,7 @@
     }
 
     .hero-carry-badge.show {
-      display: block;
+      display: flex;
     }
 
     .hero-pill {
@@ -604,24 +649,55 @@
 
     .alert-red-text {
       color: var(--danger);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      margin-top: 6px;
+      margin-top: 8px;
       display: flex;
       align-items: flex-start;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
       line-height: 1.35;
+      background: var(--danger-bg);
+      padding: 7px 8px 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--danger-border);
+    }
+
+    .daily-box .alert-red-text {
+      background: transparent;
+      border: none;
+      padding: 4px 0 0;
+      margin-top: 6px;
     }
 
     .overflow-note {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 0.75rem;
       color: var(--danger);
       font-weight: 600;
       background: var(--danger-bg);
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 7px 8px 7px 10px;
+      border-radius: 10px;
       border: 1px solid var(--danger-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .transfer-note {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      background: var(--primary-light);
+      padding: 7px 8px 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     /* Card Form */
@@ -961,10 +1037,13 @@
 
     .live-warning {
       display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
       background: var(--danger-bg);
       border: 1.5px solid var(--danger-border);
       color: var(--danger);
-      padding: 10px 12px;
+      padding: 9px 9px 9px 11px;
       border-radius: 12px;
       font-size: 0.79rem;
       font-weight: 700;
@@ -972,7 +1051,7 @@
     }
 
     .live-warning.show {
-      display: block;
+      display: flex;
     }
 
     .btn-primary {
@@ -1591,7 +1670,7 @@
       transform: translateX(-50%) translateY(-10px);
       background: var(--toast-bg);
       color: var(--toast-text);
-      padding: 10px 16px;
+      padding: 9px 10px 9px 15px;
       border-radius: 999px;
       font-size: 0.81rem;
       font-weight: 700;
@@ -1599,13 +1678,33 @@
       pointer-events: none;
       transition: all 0.22s ease;
       z-index: 60;
-      white-space: nowrap;
+      max-width: calc(100vw - 24px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .toast.show {
       opacity: 1;
+      pointer-events: auto;
       transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-close {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(128, 128, 128, 0.24);
+      color: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -2047,12 +2146,16 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast">
+    <span id="toastText"></span>
+    <button type="button" class="toast-close" id="btnCloseToast" aria-label="Tutup notifikasi">&times;</button>
+  </div>
 
   <script>
     (() => {
       const STORAGE_KEY = 'pengeluaran_app_data_v1';
       const THEME_KEY = 'pengeluaran_theme_v1';
+      const DISMISSED_KEY = 'pengeluaran_dismissed_notices_v1';
       const DAILY_MAKAN_LIMIT = 50000;
       const TAB_ORDER = ['home', 'history', 'calc'];
       const MONTH_NAMES = [
@@ -2064,8 +2167,6 @@
       const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 
       // === HELPER PERIODE GAJIAN AKHIR BULAN ===
-      // Gajian pagi setiap tanggal akhir bulan -> tanggal akhir bulan digabung ke bulan depannya.
-      // Contoh: Periode 2027-01 (Januari 2027) = 31 Des 2026 s/d 30 Jan 2027 (31 hari).
       function getMonthKey(year, monthIndex) {
         return `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
       }
@@ -2090,6 +2191,15 @@
       function getDaysInMonth(monthKey) {
         const { year, monthIndex } = parseMonthKey(monthKey);
         return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      function addDaysDateStr(dateStr, delta) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d + delta));
+        const yy = dt.getUTCFullYear();
+        const mm = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const dd = String(dt.getUTCDate()).padStart(2, '0');
+        return `${yy}-${mm}-${dd}`;
       }
 
       function getPeriodKeyForDate(dateStr) {
@@ -2222,6 +2332,29 @@
         return `${d} ${MONTH_SHORT[m - 1]} ${y}`;
       }
 
+      // === SISTEM TUTUP NOTIF KETERANGAN (TOMBOL X) ===
+      let dismissedNotices = loadDismissedNotices();
+      let liveWarnDismissedSig = null;
+
+      function loadDismissedNotices() {
+        try {
+          const raw = localStorage.getItem(DISMISSED_KEY);
+          if (raw) return JSON.parse(raw) || {};
+        } catch (e) {}
+        return {};
+      }
+
+      function isNoticeDismissed(id, signature) {
+        return dismissedNotices[id] === String(signature);
+      }
+
+      function dismissNotice(id, signature) {
+        dismissedNotices[id] = String(signature);
+        try {
+          localStorage.setItem(DISMISSED_KEY, JSON.stringify(dismissedNotices));
+        } catch (e) {}
+      }
+
       // === THEME (Default Light) ===
       const MOON_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       const SUN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
@@ -2249,8 +2382,8 @@
       let currentMonthKey = initWib.periodKey;
       let activeTab = 'home';
       let historyFilter = 'all';
-      let histDateMode = 'all'; // 'all' | 'single' | 'range'
-      let histSortOrder = 'date_desc'; // 'date_desc' | 'date_asc' | 'amt_desc' | 'amt_asc'
+      let histDateMode = 'all';
+      let histSortOrder = 'date_desc';
       let histSingleDate = todayStr;
       let histRangeStart = getPeriodBounds(currentMonthKey).startDate;
       let histRangeEnd = todayStr;
@@ -2283,7 +2416,6 @@
         return appData.months[monthKey];
       }
 
-      // Pastikan semua transaksi tanggal akhir bulan otomatis berada di periode bulan depannya
       function migrateTransactionsToPaydayPeriods() {
         let changed = false;
         const keys = Object.keys(appData.months);
@@ -2343,7 +2475,7 @@
         return carry;
       }
 
-      // === KALKULASI ANGGARAN & BATAS MAKAN 50RB/HARI ===
+      // === KALKULASI ANGGARAN, BATAS MAKAN & SISA HARIAN MAKAN -> UMUM ===
       function computeMonthStats(monthKey = currentMonthKey) {
         const data = getMonthData(monthKey);
         const { startDate, endDate, totalDays: days } = getPeriodBounds(monthKey);
@@ -2352,7 +2484,7 @@
 
         const makanAllocation = DAILY_MAKAN_LIMIT * days;
         const customTotalAllocation = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
-        const umumAllocation = totalAvailable - makanAllocation - customTotalAllocation;
+        const umumBaseAllocation = totalAvailable - makanAllocation - customTotalAllocation;
 
         const sortedTx = [...data.transactions].sort((a, b) => {
           if (a.date !== b.date) return a.date.localeCompare(b.date);
@@ -2397,9 +2529,31 @@
           }
         });
 
+        // Hitung sisa jatah Makan per hari yang sudah lewat (< todayStr WIB) -> otomatis pindah ke Umum
+        let makanUnusedToUmum = 0;
+        let makanUnusedDaysCount = 0;
+        if (startDate < todayStr) {
+          const lastClosedDate = endDate < todayStr ? endDate : addDaysDateStr(todayStr, -1);
+          let cursor = startDate;
+          let guard = 0;
+          while (cursor <= lastClosedDate && guard < 40) {
+            const spentOnDay = dailyMakanTotals[cursor] || 0;
+            if (spentOnDay < DAILY_MAKAN_LIMIT) {
+              makanUnusedToUmum += (DAILY_MAKAN_LIMIT - spentOnDay);
+              makanUnusedDaysCount++;
+            }
+            cursor = addDaysDateStr(cursor, 1);
+            guard++;
+          }
+        }
+
         const totalSpent = data.transactions.reduce((s, tx) => s + (Number(tx.amount) || 0), 0);
         const totalRemaining = totalAvailable - totalSpent;
-        const makanRemaining = makanAllocation - makanChargedToMakan;
+
+        const makanEffectiveAllocation = makanAllocation - makanUnusedToUmum;
+        const makanRemaining = makanEffectiveAllocation - makanChargedToMakan;
+
+        const umumAllocation = umumBaseAllocation + makanUnusedToUmum;
         const umumTotalDeducted = umumDirectSpent + makanOverflowToUmum;
         const umumRemaining = umumAllocation - umumTotalDeducted;
 
@@ -2419,7 +2573,11 @@
           carryOver,
           totalAvailable,
           makanAllocation,
+          makanEffectiveAllocation,
+          makanUnusedToUmum,
+          makanUnusedDaysCount,
           customTotalAllocation,
+          umumBaseAllocation,
           umumAllocation,
           makanChargedToMakan,
           makanOverflowToUmum,
@@ -2441,7 +2599,7 @@
         };
       }
 
-      // === JAM REAL-TIME WIB + DETEKSI PINDAH PERIODE (TANGGAL AKHIR BULAN) ===
+      // === JAM REAL-TIME WIB + DETEKSI PINDAH HARI / PERIODE ===
       function tickWibClock() {
         const wib = getWibParts();
         const dateEl = document.getElementById('todayDateText');
@@ -2472,15 +2630,20 @@
       });
       window.addEventListener('focus', tickWibClock);
 
-      // Toast
+      // Toast dengan tombol X
       let toastTimer;
+      function hideToast() {
+        clearTimeout(toastTimer);
+        document.getElementById('toast').classList.remove('show');
+      }
       function showToast(msg) {
+        document.getElementById('toastText').textContent = msg;
         const el = document.getElementById('toast');
-        el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+        toastTimer = setTimeout(hideToast, 2600);
       }
+      document.getElementById('btnCloseToast').addEventListener('click', hideToast);
 
       // === PINDAH TAB + FITUR SLIDE (SWIPE) ===
       function switchTab(nextTab, direction = null) {
@@ -2548,6 +2711,28 @@
         }
       }, { passive: true });
 
+      // Global click handler untuk tombol X tutup notif keterangan
+      document.addEventListener('click', (e) => {
+        const dismissBtn = e.target.closest('[data-dismiss-id]');
+        if (dismissBtn) {
+          e.stopPropagation();
+          const id = dismissBtn.dataset.dismissId;
+          const sig = dismissBtn.dataset.dismissSig || '1';
+          if (id === 'live_makan_warn') {
+            liveWarnDismissedSig = sig;
+            document.getElementById('liveMakanWarning').classList.remove('show');
+          } else {
+            dismissNotice(id, sig);
+            renderHome();
+          }
+          return;
+        }
+
+        if (!e.target.closest('.dropup-wrap')) {
+          closeAllDropups();
+        }
+      });
+
       // === SISTEM DROP-UP GLOBAL ===
       function closeAllDropups(exceptId = null) {
         document.querySelectorAll('.dropup-wrap.open').forEach((w) => {
@@ -2566,12 +2751,6 @@
           wrap.classList.remove('open');
         }
       }
-
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.dropup-wrap')) {
-          closeAllDropups();
-        }
-      });
 
       // === DROP-UP KALENDER REUSABLE ===
       const calViewState = {};
@@ -2730,8 +2909,15 @@
         heroRem.classList.toggle('negative', st.totalRemaining < 0);
 
         const carryBadge = document.getElementById('heroCarryBadge');
-        if (st.carryOver > 0) {
-          carryBadge.innerHTML = `+ Sisa periode lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong>`;
+        const carryNoticeId = `hero_carry_${currentMonthKey}`;
+        const carryNoticeSig = `${st.carryOver}_${st.totalAvailable}`;
+        if (st.carryOver > 0 && !isNoticeDismissed(carryNoticeId, carryNoticeSig)) {
+          carryBadge.innerHTML = `
+            <span class="notice-body">
+              <span>+ Sisa periode lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong></span>
+            </span>
+            <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(carryNoticeId)}" data-dismiss-sig="${escapeHtml(carryNoticeSig)}" aria-label="Tutup keterangan">&times;</button>
+          `;
           carryBadge.classList.add('show');
         } else {
           carryBadge.classList.remove('show');
@@ -2767,9 +2953,23 @@
 
         // Kartu Kategori
         const listEl = document.getElementById('categoryList');
-        const makanPct = st.makanAllocation > 0 ? Math.min(100, (st.makanChargedToMakan / st.makanAllocation) * 100) : 0;
+        const makanPct = st.makanEffectiveAllocation > 0
+          ? Math.min(100, (st.makanChargedToMakan / st.makanEffectiveAllocation) * 100)
+          : (st.makanChargedToMakan > 0 ? 100 : 0);
         const todayPct = Math.min(100, (st.todayMakanSpent / DAILY_MAKAN_LIMIT) * 100);
         const isTodayOver = st.todayMakanOverflow > 0;
+
+        const todayOverId = `makan_today_over_${todayStr}`;
+        const todayOverSig = `${st.todayMakanOverflow}`;
+        const showTodayOverNote = isTodayOver && !isNoticeDismissed(todayOverId, todayOverSig);
+
+        const monthOverId = `makan_month_over_${currentMonthKey}`;
+        const monthOverSig = `${st.makanOverflowToUmum}`;
+        const showMonthOverNote = st.makanOverflowToUmum > 0 && !isNoticeDismissed(monthOverId, monthOverSig);
+
+        const makanTransferId = `makan_unused_out_${currentMonthKey}`;
+        const makanTransferSig = `${st.makanUnusedToUmum}_${todayStr}`;
+        const showMakanTransferNote = st.makanUnusedToUmum > 0 && !isNoticeDismissed(makanTransferId, makanTransferSig);
 
         let html = `
           <div class="cat-card ${isTodayOver || st.makanOverflowToUmum > 0 ? 'over-limit' : ''}">
@@ -2798,18 +2998,33 @@
                 <div class="progress-track" style="margin:4px 0 0; height:6px;">
                   <div class="progress-fill" style="width:${todayPct}%; background:${isTodayOver ? '#DC2626' : '#10B981'}"></div>
                 </div>
-                ${isTodayOver ? `
+                ${showTodayOverNote ? `
                   <div class="alert-red-text">
-                    <span>&#9888;</span>
-                    <span>Melewati batas harian Rp 50.000! Kelebihan ${formatRp(st.todayMakanOverflow)} dipotong dari saldo kategori Umum.</span>
+                    <span class="notice-body">
+                      <span>&#9888;</span>
+                      <span>Melewati batas harian Rp 50.000! Kelebihan ${formatRp(st.todayMakanOverflow)} dipotong dari saldo kategori Umum.</span>
+                    </span>
+                    <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(todayOverId)}" data-dismiss-sig="${escapeHtml(todayOverSig)}" aria-label="Tutup keterangan">&times;</button>
                   </div>
                 ` : ''}
               </div>
             ` : ''}
-            ${st.makanOverflowToUmum > 0 ? `
+            ${showMakanTransferNote ? `
+              <div class="transfer-note">
+                <span class="notice-body">
+                  <span>&#8618;</span>
+                  <span>Sisa jatah Makan (${st.makanUnusedDaysCount} hari lewat) sebesar <strong>${formatRp(st.makanUnusedToUmum)}</strong> otomatis masuk ke saldo Umum.</span>
+                </span>
+                <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(makanTransferId)}" data-dismiss-sig="${escapeHtml(makanTransferSig)}" aria-label="Tutup keterangan">&times;</button>
+              </div>
+            ` : ''}
+            ${showMonthOverNote ? `
               <div class="alert-red-text">
-                <span>&#9888;</span>
-                <span>Total kelebihan makan periode ini: ${formatRp(st.makanOverflowToUmum)} (otomatis dipotong dari Umum).</span>
+                <span class="notice-body">
+                  <span>&#9888;</span>
+                  <span>Total kelebihan makan periode ini: ${formatRp(st.makanOverflowToUmum)} (otomatis dipotong dari Umum).</span>
+                </span>
+                <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(monthOverId)}" data-dismiss-sig="${escapeHtml(monthOverSig)}" aria-label="Tutup keterangan">&times;</button>
               </div>
             ` : ''}
           </div>
@@ -2819,6 +3034,14 @@
           ? Math.min(100, Math.max(0, (st.umumTotalDeducted / st.umumAllocation) * 100))
           : (st.umumTotalDeducted > 0 ? 100 : 0);
 
+        const umumGainId = `umum_makan_in_${currentMonthKey}`;
+        const umumGainSig = `${st.makanUnusedToUmum}_${todayStr}`;
+        const showUmumGainNote = st.makanUnusedToUmum > 0 && !isNoticeDismissed(umumGainId, umumGainSig);
+
+        const umumCutId = `umum_makan_cut_${currentMonthKey}`;
+        const umumCutSig = `${st.makanOverflowToUmum}`;
+        const showUmumCutNote = st.makanOverflowToUmum > 0 && !isNoticeDismissed(umumCutId, umumCutSig);
+
         html += `
           <div class="cat-card ${st.umumRemaining < 0 ? 'over-limit' : ''}">
             <div class="cat-header">
@@ -2826,7 +3049,7 @@
                 <span class="cat-dot" style="background:#0284C7"></span>
                 <div>
                   <div class="cat-name">Umum</div>
-                  <div class="cat-meta">Alokasi sisa dana: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa periode lalu)' : ''}</div>
+                  <div class="cat-meta">Alokasi aktif: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa periode lalu)' : ''}</div>
                 </div>
               </div>
               <div class="cat-remaining">
@@ -2837,9 +3060,22 @@
             <div class="progress-track">
               <div class="progress-fill" style="width:${umumPct}%; background:${st.umumRemaining < 0 ? '#DC2626' : '#0284C7'}"></div>
             </div>
-            ${st.makanOverflowToUmum > 0 ? `
+            ${showUmumGainNote ? `
+              <div class="transfer-note">
+                <span class="notice-body">
+                  <span>+</span>
+                  <span>Tambahan dari sisa jatah Makan hari sebelumnya: <strong>+${formatRp(st.makanUnusedToUmum)}</strong></span>
+                </span>
+                <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(umumGainId)}" data-dismiss-sig="${escapeHtml(umumGainSig)}" aria-label="Tutup keterangan">&times;</button>
+              </div>
+            ` : ''}
+            ${showUmumCutNote ? `
               <div class="overflow-note">
-                Termasuk potongan lebih batas Makan: -${formatRp(st.makanOverflowToUmum)}
+                <span class="notice-body">
+                  <span>&#9888;</span>
+                  <span>Termasuk potongan lebih batas Makan: <strong>-${formatRp(st.makanOverflowToUmum)}</strong></span>
+                </span>
+                <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(umumCutId)}" data-dismiss-sig="${escapeHtml(umumCutSig)}" aria-label="Tutup keterangan">&times;</button>
               </div>
             ` : ''}
           </div>
@@ -2906,10 +3142,21 @@
         const projectedTotal = existingOnDate + amount;
 
         if (projectedTotal > DAILY_MAKAN_LIMIT) {
+          const sig = `${dateVal}_${amount}_${existingOnDate}`;
+          if (liveWarnDismissedSig === sig) {
+            warnEl.classList.remove('show');
+            return;
+          }
           const prevOver = Math.max(0, existingOnDate - DAILY_MAKAN_LIMIT);
           const newOver = projectedTotal - DAILY_MAKAN_LIMIT;
           const cutFromUmum = newOver - prevOver;
-          warnEl.innerHTML = `&#9888; Melewati batas harian Makan (${formatRp(DAILY_MAKAN_LIMIT)})! Total makan tanggal ini menjadi ${formatRp(projectedTotal)}. Sebesar <u>${formatRp(cutFromUmum)}</u> akan dipotong dari saldo kategori Umum.`;
+          warnEl.innerHTML = `
+            <span class="notice-body">
+              <span>&#9888;</span>
+              <span>Melewati batas harian Makan (${formatRp(DAILY_MAKAN_LIMIT)})! Total makan tanggal ini menjadi ${formatRp(projectedTotal)}. Sebesar <u>${formatRp(cutFromUmum)}</u> akan dipotong dari saldo kategori Umum.</span>
+            </span>
+            <button type="button" class="btn-dismiss-x" data-dismiss-id="live_makan_warn" data-dismiss-sig="${escapeHtml(sig)}" aria-label="Tutup peringatan">&times;</button>
+          `;
           warnEl.classList.add('show');
         } else {
           warnEl.classList.remove('show');
@@ -3161,19 +3408,21 @@
 
       function updateEditPreview(salaryPreview) {
         const data = getMonthData();
-        const { totalDays: days } = getPeriodBounds(currentMonthKey);
-        const carryOver = getCarryOverForMonth(currentMonthKey);
+        const st = computeMonthStats(currentMonthKey);
+        const days = st.days;
+        const carryOver = st.carryOver;
         const totalAvail = salaryPreview + carryOver;
         const makanAlloc = DAILY_MAKAN_LIMIT * days;
         const customAlloc = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
-        const umumAlloc = totalAvail - makanAlloc - customAlloc;
+        const umumAlloc = totalAvail - makanAlloc - customAlloc + st.makanUnusedToUmum;
 
         document.getElementById('editBudgetPreview').innerHTML = `
           ${carryOver > 0 ? `<div class="summary-mini-row"><span>Sisa Periode Sebelumnya (+)</span><strong style="color:var(--primary)">${formatRp(carryOver)}</strong></div>` : ''}
           <div class="summary-mini-row"><span>Kategori Makan (50rb &times; ${days} hr)</span><strong>${formatRp(makanAlloc)}</strong></div>
+          ${st.makanUnusedToUmum > 0 ? `<div class="summary-mini-row"><span>Sisa Makan Harian ke Umum (+)</span><strong style="color:var(--primary)">+${formatRp(st.makanUnusedToUmum)}</strong></div>` : ''}
           <div class="summary-mini-row"><span>Total Kategori Tambahan</span><strong>${formatRp(customAlloc)}</strong></div>
           <div class="summary-mini-row">
-            <span>Otomatis ke Kategori Umum</span>
+            <span>Alokasi Kategori Umum</span>
             <strong class="${umumAlloc < 0 ? 'text-danger' : ''}">${formatRp(umumAlloc)}</strong>
           </div>
         `;
@@ -3186,8 +3435,6 @@
       }
 
       // === EVENT LISTENERS ===
-
-      // Switch Tabs via Bottom Nav
       document.querySelectorAll('.nav-item').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetTab = btn.dataset.tab;
@@ -3198,7 +3445,6 @@
         });
       });
 
-      // Prev / Next Period
       function shiftMonth(delta) {
         closeAllDropups();
         const { year, monthIndex } = parseMonthKey(currentMonthKey);
@@ -3359,6 +3605,7 @@
 
         saveData();
         currentMonthKey = targetPeriod;
+        liveWarnDismissedSig = null;
         document.getElementById('txAmount').value = '';
         document.getElementById('txNote').value = '';
         renderAll();
