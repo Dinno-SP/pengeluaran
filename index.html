@@ -301,6 +301,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .month-label strong {
@@ -328,7 +329,7 @@
       display: block;
       font-size: 0.72rem;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     /* Hero Summary Card */
@@ -1473,8 +1474,14 @@
     .edit-section h4 {
       font-size: 0.87rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
       color: var(--text);
+    }
+
+    .edit-period-sub {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
     }
 
     .summary-mini {
@@ -1629,15 +1636,15 @@
     <main class="main-content">
       <!-- MONTH BAR -->
       <div class="month-bar" id="monthBar">
-        <button class="month-btn" id="btnPrevMonth" type="button" aria-label="Bulan sebelumnya">&#8249;</button>
+        <button class="month-btn" id="btnPrevMonth" type="button" aria-label="Periode sebelumnya">&#8249;</button>
         <div class="month-label">
           <div class="month-title-row">
             <strong id="monthTitle">-</strong>
-            <button type="button" class="btn-jump-today" id="btnJumpCurrentMonth">Bulan Ini</button>
+            <button type="button" class="btn-jump-today" id="btnJumpCurrentMonth">Periode Ini</button>
           </div>
           <span id="monthDaysInfo">-</span>
         </div>
-        <button class="month-btn" id="btnNextMonth" type="button" aria-label="Bulan berikutnya">&#8250;</button>
+        <button class="month-btn" id="btnNextMonth" type="button" aria-label="Periode berikutnya">&#8250;</button>
       </div>
 
       <!-- TAB 1: BERANDA -->
@@ -1645,7 +1652,7 @@
         <div class="hero-card">
           <div class="hero-top">
             <div>
-              <div class="hero-subtitle">Sisa Saldo Bulan Ini</div>
+              <div class="hero-subtitle">Sisa Saldo Periode Ini</div>
               <div class="hero-balance" id="heroRemaining">Rp 0</div>
             </div>
             <button class="hero-pill" id="btnQuickSalary" type="button">Atur Gaji</button>
@@ -1653,7 +1660,7 @@
           <div class="hero-carry-badge" id="heroCarryBadge"></div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span id="heroSalaryLabel">Gaji Bulan Ini</span>
+              <span id="heroSalaryLabel">Gaji Periode Ini</span>
               <strong id="heroSalary">Rp 0</strong>
             </div>
             <div class="hero-stat">
@@ -1668,7 +1675,7 @@
 
         <div class="section-head">
           <h2>Kategori Anggaran</h2>
-          <span>Diambil dari dana bulanan</span>
+          <span>Diambil dari dana periode ini</span>
         </div>
         <div class="category-list" id="categoryList"></div>
 
@@ -1915,19 +1922,20 @@
         <button type="button" class="btn-close" id="btnCloseEdit">&times;</button>
       </div>
 
-      <!-- Gaji Bulan Ini -->
+      <!-- Gaji Periode Ini -->
       <div class="edit-section">
-        <h4>Gaji Bulan <span id="editMonthName"></span></h4>
+        <h4>Gaji Periode <span id="editMonthName"></span></h4>
+        <div class="edit-period-sub" id="editPeriodRange"></div>
         <div class="form-grid">
           <div class="field">
-            <label for="inputSalary">Nominal Gaji Bulan Ini</label>
+            <label for="inputSalary">Nominal Gaji Periode Ini</label>
             <div class="input-prefix-wrap">
               <span class="input-prefix">Rp</span>
               <input type="text" id="inputSalary" inputmode="numeric" placeholder="0" autocomplete="off" />
             </div>
           </div>
           <button type="button" class="btn-primary" id="btnSaveSalary">Simpan Nominal Gaji</button>
-          <button type="button" class="btn-secondary" id="btnCopyPrevMonth">Salin Gaji &amp; Kategori dari Bulan Lalu</button>
+          <button type="button" class="btn-secondary" id="btnCopyPrevMonth">Salin Gaji &amp; Kategori dari Periode Lalu</button>
         </div>
         <div class="summary-mini" id="editBudgetPreview"></div>
       </div>
@@ -1941,7 +1949,7 @@
             <input type="text" id="newCatName" placeholder="Contoh: Transport, Kos, Tabungan" required />
           </div>
           <div class="field">
-            <label for="newCatBudget">Isi Saldo Kategori (diambil dari Dana Bulanan)</label>
+            <label for="newCatBudget">Isi Saldo Kategori (diambil dari Dana Periode)</label>
             <div class="input-prefix-wrap">
               <span class="input-prefix">Rp</span>
               <input type="text" id="newCatBudget" inputmode="numeric" placeholder="0" autocomplete="off" required />
@@ -1963,18 +1971,18 @@
 
       <!-- Daftar Kategori Tambahan -->
       <div class="edit-section">
-        <h4>Kategori Tambahan Bulan Ini</h4>
+        <h4>Kategori Tambahan Periode Ini</h4>
         <div id="customCatManager"></div>
       </div>
 
       <!-- Backup & Export -->
       <div class="edit-section">
         <h4>Backup &amp; Export Data</h4>
-        <p class="backup-note">Simpan cadangan file ke memori HP agar data offline aman, atau export bulan ini ke Excel (CSV).</p>
+        <p class="backup-note">Simpan cadangan file ke memori HP agar data offline aman, atau export periode ini ke Excel (CSV).</p>
         <div class="backup-grid">
           <button type="button" class="btn-secondary" id="btnExportJson">Backup JSON</button>
           <button type="button" class="btn-secondary" id="btnImportJson">Restore JSON</button>
-          <button type="button" class="btn-secondary" id="btnExportCsv" style="grid-column: span 2;">Export Bulan Ini (CSV / Excel)</button>
+          <button type="button" class="btn-secondary" id="btnExportCsv" style="grid-column: span 2;">Export Periode Ini (CSV / Excel)</button>
         </div>
         <input type="file" id="inputImportJson" accept="application/json,.json" hidden />
       </div>
@@ -2055,6 +2063,74 @@
       const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
       const DAY_SHORT = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 
+      // === HELPER PERIODE GAJIAN AKHIR BULAN ===
+      // Gajian pagi setiap tanggal akhir bulan -> tanggal akhir bulan digabung ke bulan depannya.
+      // Contoh: Periode 2027-01 (Januari 2027) = 31 Des 2026 s/d 30 Jan 2027 (31 hari).
+      function getMonthKey(year, monthIndex) {
+        return `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
+      }
+
+      function parseMonthKey(key) {
+        const [y, m] = key.split('-').map(Number);
+        return { year: y, monthIndex: m - 1 };
+      }
+
+      function nextMonthKey(key) {
+        const { year, monthIndex } = parseMonthKey(key);
+        const dt = new Date(year, monthIndex + 1, 1);
+        return getMonthKey(dt.getFullYear(), dt.getMonth());
+      }
+
+      function prevMonthKey(key) {
+        const { year, monthIndex } = parseMonthKey(key);
+        const dt = new Date(year, monthIndex - 1, 1);
+        return getMonthKey(dt.getFullYear(), dt.getMonth());
+      }
+
+      function getDaysInMonth(monthKey) {
+        const { year, monthIndex } = parseMonthKey(monthKey);
+        return new Date(year, monthIndex + 1, 0).getDate();
+      }
+
+      function getPeriodKeyForDate(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const lastDayOfMonth = new Date(y, m, 0).getDate();
+        const calKey = `${y}-${String(m).padStart(2, '0')}`;
+        return d === lastDayOfMonth ? nextMonthKey(calKey) : calKey;
+      }
+
+      function getPeriodBounds(periodKey) {
+        const prevKey = prevMonthKey(periodKey);
+        const prevLastDay = getDaysInMonth(prevKey);
+        const startDate = `${prevKey}-${String(prevLastDay).padStart(2, '0')}`;
+        const curDays = getDaysInMonth(periodKey);
+        const endDate = `${periodKey}-${String(curDays - 1).padStart(2, '0')}`;
+        return { startDate, endDate, totalDays: curDays };
+      }
+
+      function diffDaysInclusive(startStr, endStr) {
+        const [y1, m1, d1] = startStr.split('-').map(Number);
+        const [y2, m2, d2] = endStr.split('-').map(Number);
+        const t1 = Date.UTC(y1, m1 - 1, d1);
+        const t2 = Date.UTC(y2, m2 - 1, d2);
+        return Math.round((t2 - t1) / 86400000) + 1;
+      }
+
+      function formatMonthLabel(key) {
+        const { year, monthIndex } = parseMonthKey(key);
+        return `${MONTH_NAMES[monthIndex]} ${year}`;
+      }
+
+      function formatPeriodRange(periodKey) {
+        const { startDate, endDate } = getPeriodBounds(periodKey);
+        const [y1, m1, d1] = startDate.split('-').map(Number);
+        const [y2, m2, d2] = endDate.split('-').map(Number);
+        if (y1 === y2) {
+          return `${d1} ${MONTH_SHORT[m1 - 1]} – ${d2} ${MONTH_SHORT[m2 - 1]} ${y2}`;
+        }
+        return `${d1} ${MONTH_SHORT[m1 - 1]} ${y1} – ${d2} ${MONTH_SHORT[m2 - 1]} ${y2}`;
+      }
+
       // === WAKTU REAL-TIME WIB ===
       function getWibParts(date = new Date()) {
         try {
@@ -2077,13 +2153,14 @@
           const month = Number(parts.month);
           const day = Number(parts.day);
           const dayIndex = new Date(year, month - 1, day).getDay();
+          const dateStr = `${parts.year}-${parts.month}-${parts.day}`;
           return {
             year,
             month,
             day,
             dayIndex,
-            dateStr: `${parts.year}-${parts.month}-${parts.day}`,
-            monthKey: `${parts.year}-${parts.month}`,
+            dateStr,
+            periodKey: getPeriodKeyForDate(dateStr),
             timeStr: `${hour}:${parts.minute}:${parts.second}`
           };
         } catch (e) {
@@ -2095,41 +2172,17 @@
           const hh = String(wib.getHours()).padStart(2, '0');
           const mm = String(wib.getMinutes()).padStart(2, '0');
           const ss = String(wib.getSeconds()).padStart(2, '0');
+          const dateStr = `${y}-${m}-${d}`;
           return {
             year: y,
             month: wib.getMonth() + 1,
             day: wib.getDate(),
             dayIndex: wib.getDay(),
-            dateStr: `${y}-${m}-${d}`,
-            monthKey: `${y}-${m}`,
+            dateStr,
+            periodKey: getPeriodKeyForDate(dateStr),
             timeStr: `${hh}:${mm}:${ss}`
           };
         }
-      }
-
-      function getMonthKey(year, monthIndex) {
-        return `${year}-${String(monthIndex + 1).padStart(2, '0')}`;
-      }
-
-      function parseMonthKey(key) {
-        const [y, m] = key.split('-').map(Number);
-        return { year: y, monthIndex: m - 1 };
-      }
-
-      function nextMonthKey(key) {
-        const { year, monthIndex } = parseMonthKey(key);
-        const dt = new Date(year, monthIndex + 1, 1);
-        return getMonthKey(dt.getFullYear(), dt.getMonth());
-      }
-
-      function formatMonthLabel(key) {
-        const { year, monthIndex } = parseMonthKey(key);
-        return `${MONTH_NAMES[monthIndex]} ${year}`;
-      }
-
-      function getDaysInMonth(monthKey) {
-        const { year, monthIndex } = parseMonthKey(monthKey);
-        return new Date(year, monthIndex + 1, 0).getDate();
       }
 
       function formatRp(num) {
@@ -2192,14 +2245,14 @@
       // === STATE ===
       let initWib = getWibParts();
       let todayStr = initWib.dateStr;
-      let activeWibMonthKey = initWib.monthKey;
-      let currentMonthKey = initWib.monthKey;
+      let activeWibPeriodKey = initWib.periodKey;
+      let currentMonthKey = initWib.periodKey;
       let activeTab = 'home';
       let historyFilter = 'all';
       let histDateMode = 'all'; // 'all' | 'single' | 'range'
       let histSortOrder = 'date_desc'; // 'date_desc' | 'date_asc' | 'amt_desc' | 'amt_asc'
       let histSingleDate = todayStr;
-      let histRangeStart = `${currentMonthKey}-01`;
+      let histRangeStart = getPeriodBounds(currentMonthKey).startDate;
       let histRangeEnd = todayStr;
       let selectedColor = '#2563EB';
       let appData = loadData();
@@ -2230,7 +2283,36 @@
         return appData.months[monthKey];
       }
 
-      // === ROLLOVER SISA UANG BULAN SEBELUMNYA ===
+      // Pastikan semua transaksi tanggal akhir bulan otomatis berada di periode bulan depannya
+      function migrateTransactionsToPaydayPeriods() {
+        let changed = false;
+        const keys = Object.keys(appData.months);
+        keys.forEach((mk) => {
+          const mData = appData.months[mk];
+          if (!mData || !Array.isArray(mData.transactions)) return;
+          const stay = [];
+          mData.transactions.forEach((tx) => {
+            if (!tx || !tx.date) {
+              stay.push(tx);
+              return;
+            }
+            const correctPeriod = getPeriodKeyForDate(tx.date);
+            if (correctPeriod !== mk) {
+              const target = getMonthData(correctPeriod);
+              target.transactions.push(tx);
+              changed = true;
+            } else {
+              stay.push(tx);
+            }
+          });
+          mData.transactions = stay;
+        });
+        if (changed) saveData();
+      }
+
+      migrateTransactionsToPaydayPeriods();
+
+      // === ROLLOVER SISA UANG PERIODE SEBELUMNYA ===
       function getCarryOverForMonth(targetMonthKey) {
         const activeKeys = Object.keys(appData.months)
           .filter((k) => {
@@ -2264,7 +2346,7 @@
       // === KALKULASI ANGGARAN & BATAS MAKAN 50RB/HARI ===
       function computeMonthStats(monthKey = currentMonthKey) {
         const data = getMonthData(monthKey);
-        const days = getDaysInMonth(monthKey);
+        const { startDate, endDate, totalDays: days } = getPeriodBounds(monthKey);
         const carryOver = getCarryOverForMonth(monthKey);
         const totalAvailable = (Number(data.salary) || 0) + carryOver;
 
@@ -2321,17 +2403,18 @@
         const umumTotalDeducted = umumDirectSpent + makanOverflowToUmum;
         const umumRemaining = umumAllocation - umumTotalDeducted;
 
-        const isCurrentWibMonth = monthKey === activeWibMonthKey;
-        const refToday = isCurrentWibMonth ? todayStr : null;
+        const isCurrentWibPeriod = monthKey === activeWibPeriodKey;
+        const refToday = isCurrentWibPeriod ? todayStr : null;
         const todayMakanSpent = refToday ? (dailyMakanTotals[refToday] || 0) : 0;
         const todayMakanOverflow = Math.max(0, todayMakanSpent - DAILY_MAKAN_LIMIT);
 
-        const currentDayNum = isCurrentWibMonth ? Number(todayStr.slice(8, 10)) : days;
-        const daysLeft = isCurrentWibMonth ? Math.max(1, days - currentDayNum + 1) : 0;
+        const daysLeft = isCurrentWibPeriod ? Math.max(1, diffDaysInclusive(todayStr, endDate)) : 0;
         const safeUmumDaily = daysLeft > 0 ? Math.max(0, umumRemaining / daysLeft) : 0;
 
         return {
           days,
+          startDate,
+          endDate,
           salary: Number(data.salary) || 0,
           carryOver,
           totalAvailable,
@@ -2352,31 +2435,31 @@
           refToday,
           todayMakanSpent,
           todayMakanOverflow,
-          isCurrentWibMonth,
+          isCurrentWibPeriod,
           daysLeft,
           safeUmumDaily
         };
       }
 
-      // === JAM REAL-TIME WIB + DETEKSI PINDAH BULAN ===
+      // === JAM REAL-TIME WIB + DETEKSI PINDAH PERIODE (TANGGAL AKHIR BULAN) ===
       function tickWibClock() {
         const wib = getWibParts();
         const dateEl = document.getElementById('todayDateText');
         dateEl.innerHTML = `${DAY_SHORT[wib.dayIndex]}, ${wib.day} ${MONTH_SHORT[wib.month - 1]} ${wib.year} &bull; <span class="wib-clock">${wib.timeStr} WIB</span>`;
 
-        if (wib.dateStr !== todayStr || wib.monthKey !== activeWibMonthKey) {
-          const monthRolledOver = wib.monthKey !== activeWibMonthKey;
+        if (wib.dateStr !== todayStr || wib.periodKey !== activeWibPeriodKey) {
+          const periodRolledOver = wib.periodKey !== activeWibPeriodKey;
           todayStr = wib.dateStr;
-          activeWibMonthKey = wib.monthKey;
+          activeWibPeriodKey = wib.periodKey;
 
-          if (monthRolledOver) {
-            currentMonthKey = wib.monthKey;
+          if (periodRolledOver) {
+            currentMonthKey = wib.periodKey;
             setTxDateValue(todayStr);
             syncHistoryDateDefaults();
             renderAll();
-            showToast(`Bulan baru! Pindah ke ${formatMonthLabel(currentMonthKey)}`);
+            showToast(`Periode baru! Pindah ke ${formatMonthLabel(currentMonthKey)}`);
           } else {
-            if (currentMonthKey === activeWibMonthKey) {
+            if (currentMonthKey === activeWibPeriodKey) {
               setTxDateValue(todayStr);
             }
             renderAll();
@@ -2451,18 +2534,15 @@
         const dy = e.changedTouches[0].clientY - touchStartY;
         const elapsed = Date.now() - touchStartTime;
 
-        // Pastikan geseran dominan horizontal agar tidak bentrok dengan scroll vertikal
         if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.35 || elapsed > 800) {
           return;
         }
 
         const curIdx = TAB_ORDER.indexOf(activeTab);
         if (dx < 0) {
-          // Slide kanan ke kiri -> tab berikutnya (di tab terakhir otomatis balik ke tab awal)
           const nextIdx = (curIdx + 1) % TAB_ORDER.length;
           switchTab(TAB_ORDER[nextIdx], 'left');
         } else {
-          // Slide kiri ke kanan -> tab sebelumnya (di tab awal otomatis balik ke tab terakhir)
           const prevIdx = (curIdx - 1 + TAB_ORDER.length) % TAB_ORDER.length;
           switchTab(TAB_ORDER[prevIdx], 'right');
         }
@@ -2625,22 +2705,18 @@
       }
 
       function syncHistoryDateDefaults() {
-        const days = getDaysInMonth(currentMonthKey);
-        histRangeStart = `${currentMonthKey}-01`;
-        histRangeEnd = currentMonthKey === activeWibMonthKey
-          ? todayStr
-          : `${currentMonthKey}-${String(days).padStart(2, '0')}`;
-        histSingleDate = currentMonthKey === activeWibMonthKey
-          ? todayStr
-          : `${currentMonthKey}-01`;
+        const { startDate, endDate } = getPeriodBounds(currentMonthKey);
+        histRangeStart = startDate;
+        histRangeEnd = currentMonthKey === activeWibPeriodKey ? todayStr : endDate;
+        histSingleDate = currentMonthKey === activeWibPeriodKey ? todayStr : startDate;
       }
 
       // === RENDER MONTH BAR ===
       function renderMonthBar() {
-        const days = getDaysInMonth(currentMonthKey);
+        const { totalDays } = getPeriodBounds(currentMonthKey);
         document.getElementById('monthTitle').textContent = formatMonthLabel(currentMonthKey);
-        document.getElementById('monthDaysInfo').textContent = `${days} hari • Batas makan ${formatRp(DAILY_MAKAN_LIMIT)}/hari`;
-        document.getElementById('btnJumpCurrentMonth').classList.toggle('show', currentMonthKey !== activeWibMonthKey);
+        document.getElementById('monthDaysInfo').textContent = `${formatPeriodRange(currentMonthKey)} • ${totalDays} hari`;
+        document.getElementById('btnJumpCurrentMonth').classList.toggle('show', currentMonthKey !== activeWibPeriodKey);
         document.getElementById('monthBar').style.display = activeTab === 'calc' ? 'none' : 'flex';
       }
 
@@ -2655,7 +2731,7 @@
 
         const carryBadge = document.getElementById('heroCarryBadge');
         if (st.carryOver > 0) {
-          carryBadge.innerHTML = `+ Sisa bulan lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong>`;
+          carryBadge.innerHTML = `+ Sisa periode lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong>`;
           carryBadge.classList.add('show');
         } else {
           carryBadge.classList.remove('show');
@@ -2676,12 +2752,12 @@
         insightEl.innerHTML = `
           <div class="insight-grid">
             <div class="insight-box">
-              <span>${st.isCurrentWibMonth ? 'Sisa Hari Bulan Ini' : 'Total Hari'}</span>
-              <strong>${st.isCurrentWibMonth ? `${st.daysLeft} hari` : `${st.days} hari`}</strong>
+              <span>${st.isCurrentWibPeriod ? 'Sisa Hari Periode Ini' : 'Total Hari Periode'}</span>
+              <strong>${st.isCurrentWibPeriod ? `${st.daysLeft} hari` : `${st.days} hari`}</strong>
             </div>
             <div class="insight-box">
               <span>Batas Aman Umum / Hari</span>
-              <strong class="${st.umumRemaining < 0 ? 'text-danger' : ''}">${st.isCurrentWibMonth ? formatRp(st.safeUmumDaily) : '-'}</strong>
+              <strong class="${st.umumRemaining < 0 ? 'text-danger' : ''}">${st.isCurrentWibPeriod ? formatRp(st.safeUmumDaily) : '-'}</strong>
             </div>
           </div>
           <div class="stacked-bar" title="Proporsi pengeluaran per kategori">
@@ -2733,7 +2809,7 @@
             ${st.makanOverflowToUmum > 0 ? `
               <div class="alert-red-text">
                 <span>&#9888;</span>
-                <span>Total kelebihan makan bulan ini: ${formatRp(st.makanOverflowToUmum)} (otomatis dipotong dari Umum).</span>
+                <span>Total kelebihan makan periode ini: ${formatRp(st.makanOverflowToUmum)} (otomatis dipotong dari Umum).</span>
               </div>
             ` : ''}
           </div>
@@ -2750,7 +2826,7 @@
                 <span class="cat-dot" style="background:#0284C7"></span>
                 <div>
                   <div class="cat-name">Umum</div>
-                  <div class="cat-meta">Alokasi sisa dana: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa bulan lalu)' : ''}</div>
+                  <div class="cat-meta">Alokasi sisa dana: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa periode lalu)' : ''}</div>
                 </div>
               </div>
               <div class="cat-remaining">
@@ -2802,10 +2878,10 @@
           updateLiveMakanWarning();
         });
 
-        // Default Tanggal Form sesuai bulan aktif
+        // Default Tanggal Form sesuai periode aktif
         const curDateVal = document.getElementById('txDate').value;
-        if (!curDateVal || !curDateVal.startsWith(currentMonthKey)) {
-          setTxDateValue(currentMonthKey === activeWibMonthKey ? todayStr : `${currentMonthKey}-01`);
+        if (!curDateVal || getPeriodKeyForDate(curDateVal) !== currentMonthKey) {
+          setTxDateValue(currentMonthKey === activeWibPeriodKey ? todayStr : st.startDate);
         } else {
           document.getElementById('txDateLabel').textContent = formatShortDateId(curDateVal);
         }
@@ -2824,8 +2900,8 @@
           return;
         }
 
-        const targetMonth = dateVal.slice(0, 7);
-        const st = computeMonthStats(targetMonth);
+        const targetPeriod = getPeriodKeyForDate(dateVal);
+        const st = computeMonthStats(targetPeriod);
         const existingOnDate = st.dailyMakanTotals[dateVal] || 0;
         const projectedTotal = existingOnDate + amount;
 
@@ -2895,10 +2971,10 @@
 
         let sourceMonths = [currentMonthKey];
         if (histDateMode === 'single' && histSingleDate) {
-          sourceMonths = [histSingleDate.slice(0, 7)];
+          sourceMonths = [getPeriodKeyForDate(histSingleDate)];
         } else if (histDateMode === 'range' && histRangeStart && histRangeEnd) {
-          const sKey = histRangeStart.slice(0, 7);
-          const eKey = histRangeEnd.slice(0, 7);
+          const sKey = getPeriodKeyForDate(histRangeStart);
+          const eKey = getPeriodKeyForDate(histRangeEnd);
           sourceMonths = [];
           let cur = sKey;
           let guard = 0;
@@ -2994,7 +3070,7 @@
         sortedDates.forEach((dateStr) => {
           const items = groups[dateStr];
           const daySum = items.reduce((s, t) => s + (Number(t.amount) || 0), 0);
-          const mk = dateStr.slice(0, 7);
+          const mk = getPeriodKeyForDate(dateStr);
           const st = statsByMonth[mk];
           const dayMakan = st ? (st.dailyMakanTotals[dateStr] || 0) : 0;
           const overDay = dayMakan > DAILY_MAKAN_LIMIT;
@@ -3057,6 +3133,7 @@
       function renderEditModal() {
         const data = getMonthData();
         document.getElementById('editMonthName').textContent = formatMonthLabel(currentMonthKey);
+        document.getElementById('editPeriodRange').textContent = `Rentang: ${formatPeriodRange(currentMonthKey)} (gajian akhir bulan)`;
         document.getElementById('inputSalary').value = data.salary ? formatInputDigits(data.salary) : '';
         updateEditPreview(data.salary);
 
@@ -3084,7 +3161,7 @@
 
       function updateEditPreview(salaryPreview) {
         const data = getMonthData();
-        const days = getDaysInMonth(currentMonthKey);
+        const { totalDays: days } = getPeriodBounds(currentMonthKey);
         const carryOver = getCarryOverForMonth(currentMonthKey);
         const totalAvail = salaryPreview + carryOver;
         const makanAlloc = DAILY_MAKAN_LIMIT * days;
@@ -3092,7 +3169,7 @@
         const umumAlloc = totalAvail - makanAlloc - customAlloc;
 
         document.getElementById('editBudgetPreview').innerHTML = `
-          ${carryOver > 0 ? `<div class="summary-mini-row"><span>Sisa Bulan Sebelumnya (+)</span><strong style="color:var(--primary)">${formatRp(carryOver)}</strong></div>` : ''}
+          ${carryOver > 0 ? `<div class="summary-mini-row"><span>Sisa Periode Sebelumnya (+)</span><strong style="color:var(--primary)">${formatRp(carryOver)}</strong></div>` : ''}
           <div class="summary-mini-row"><span>Kategori Makan (50rb &times; ${days} hr)</span><strong>${formatRp(makanAlloc)}</strong></div>
           <div class="summary-mini-row"><span>Total Kategori Tambahan</span><strong>${formatRp(customAlloc)}</strong></div>
           <div class="summary-mini-row">
@@ -3121,7 +3198,7 @@
         });
       });
 
-      // Prev / Next Month
+      // Prev / Next Period
       function shiftMonth(delta) {
         closeAllDropups();
         const { year, monthIndex } = parseMonthKey(currentMonthKey);
@@ -3134,7 +3211,7 @@
       document.getElementById('btnNextMonth').addEventListener('click', () => shiftMonth(1));
       document.getElementById('btnJumpCurrentMonth').addEventListener('click', () => {
         closeAllDropups();
-        currentMonthKey = activeWibMonthKey;
+        currentMonthKey = activeWibPeriodKey;
         syncHistoryDateDefaults();
         renderAll();
       });
@@ -3265,9 +3342,10 @@
           return;
         }
 
-        const targetMonth = dateVal.slice(0, 7);
-        const mData = getMonthData(targetMonth);
-        const catObj = mData.customCategories.find((c) => c.id === categoryId);
+        const targetPeriod = getPeriodKeyForDate(dateVal);
+        const mData = getMonthData(targetPeriod);
+        const catObj = mData.customCategories.find((c) => c.id === categoryId)
+          || getMonthData(currentMonthKey).customCategories.find((c) => c.id === categoryId);
 
         mData.transactions.push({
           id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -3280,7 +3358,7 @@
         });
 
         saveData();
-        currentMonthKey = targetMonth;
+        currentMonthKey = targetPeriod;
         document.getElementById('txAmount').value = '';
         document.getElementById('txNote').value = '';
         renderAll();
@@ -3380,8 +3458,8 @@
         const idx = oldMonthData.transactions.findIndex((t) => t.id === id);
         if (idx === -1) return;
 
-        const targetMonth = newDate.slice(0, 7);
-        const targetData = getMonthData(targetMonth);
+        const targetPeriod = getPeriodKeyForDate(newDate);
+        const targetData = getMonthData(targetPeriod);
         const catObj = targetData.customCategories.find((c) => c.id === newCatId)
           || oldMonthData.customCategories.find((c) => c.id === newCatId);
 
@@ -3394,12 +3472,12 @@
           note: newNote
         };
 
-        if (targetMonth === origMonth) {
+        if (targetPeriod === origMonth) {
           oldMonthData.transactions[idx] = updatedTx;
         } else {
           oldMonthData.transactions.splice(idx, 1);
           targetData.transactions.push(updatedTx);
-          currentMonthKey = targetMonth;
+          currentMonthKey = targetPeriod;
         }
 
         saveData();
@@ -3412,14 +3490,14 @@
       document.getElementById('btnClearMonth').addEventListener('click', () => {
         const data = getMonthData();
         if (data.transactions.length === 0) {
-          showToast('Histori bulan ini sudah kosong');
+          showToast('Histori periode ini sudah kosong');
           return;
         }
-        if (confirm(`Hapus semua histori pengeluaran di bulan ${formatMonthLabel(currentMonthKey)}?`)) {
+        if (confirm(`Hapus semua histori pengeluaran di periode ${formatMonthLabel(currentMonthKey)}?`)) {
           data.transactions = [];
           saveData();
           renderAll();
-          showToast('Semua histori bulan ini dihapus');
+          showToast('Semua histori periode ini dihapus');
         }
       });
 
@@ -3449,14 +3527,12 @@
         saveData();
         renderAll();
         renderEditModal();
-        showToast('Gaji bulan ini diperbarui');
+        showToast('Gaji periode ini diperbarui');
       });
 
-      // Salin Gaji & Kategori Bulan Lalu
+      // Salin Gaji & Kategori Periode Lalu
       document.getElementById('btnCopyPrevMonth').addEventListener('click', () => {
-        const { year, monthIndex } = parseMonthKey(currentMonthKey);
-        const prevDt = new Date(year, monthIndex - 1, 1);
-        const prevKey = getMonthKey(prevDt.getFullYear(), prevDt.getMonth());
+        const prevKey = prevMonthKey(currentMonthKey);
         const prevData = appData.months[prevKey];
 
         if (!prevData || (!prevData.salary && (!prevData.customCategories || prevData.customCategories.length === 0))) {
@@ -3578,6 +3654,7 @@
             if (!parsed || typeof parsed.months !== 'object') throw new Error('Invalid');
             if (confirm('Timpa data saat ini dengan data dari file backup?')) {
               appData = parsed;
+              migrateTransactionsToPaydayPeriods();
               saveData();
               renderAll();
               renderEditModal();
@@ -3595,7 +3672,7 @@
         const data = getMonthData();
         const st = computeMonthStats();
         if (data.transactions.length === 0) {
-          showToast('Belum ada transaksi di bulan ini');
+          showToast('Belum ada transaksi di periode ini');
           return;
         }
         const rows = [['Tanggal', 'Kategori', 'Keterangan', 'Nominal', 'Potong Dari Umum (Lebih Batas Makan)']];
@@ -3704,7 +3781,6 @@
           dispEl.textContent = formatCalcDisplay(calcLastResult);
         } else {
           dispEl.textContent = formattedExpr;
-          // Tampilkan pratinjau hasil di baris atas jika ada operator
           if (/[+\-×÷%]/.test(calcExpression.slice(1))) {
             const preview = safeEvaluate(calcExpression);
             exprEl.textContent = Number.isFinite(preview) ? `= ${formatCalcDisplay(preview)}` : '';
