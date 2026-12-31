@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pengeluaran-offline-v2';
+const CACHE_NAME = 'pengeluaran-offline-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -27,7 +27,6 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
-  // Network-first untuk dokumen HTML agar update GitHub Pages cepat masuk, fallback ke cache saat offline
   if (event.request.mode === 'navigate' || event.request.url.endsWith('index.html')) {
     event.respondWith(
       fetch(event.request)
