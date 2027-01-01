@@ -789,6 +789,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
     }
 
     .dropup-chevron {
@@ -983,6 +984,60 @@
       font-weight: 700;
       padding: 4px 8px;
       cursor: pointer;
+    }
+
+    /* Drop-Up Time Picker */
+    .dropup-time {
+      width: 224px;
+      max-width: calc(100vw - 32px);
+      padding: 10px;
+    }
+
+    .time-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .time-col-head {
+      text-align: center;
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .time-col-list {
+      max-height: 176px;
+      overflow-y: auto;
+      display: grid;
+      gap: 3px;
+      padding-right: 2px;
+    }
+
+    .time-opt {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .time-opt:hover {
+      background: var(--surface-soft);
+    }
+
+    .time-opt.selected {
+      background: var(--primary);
+      color: #FFFFFF;
     }
 
     .input-prefix-wrap {
@@ -1260,7 +1315,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 5px 7px;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .tx-badge {
@@ -1283,6 +1338,24 @@
       word-break: break-word;
       overflow-wrap: anywhere;
       line-height: 1.3;
+    }
+
+    .tx-time-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .tx-time-meta svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      opacity: 0.85;
     }
 
     .tx-overflow-warn {
@@ -1783,25 +1856,25 @@
           <span>Otomatis tersimpan offline</span>
         </div>
         <form class="card form-grid" id="expenseForm">
-          <div class="form-row-2">
-            <!-- DROP-UP KATEGORI -->
-            <div class="field">
-              <label>Kategori</label>
-              <div class="dropup-wrap" id="txCatDropup">
-                <button type="button" class="dropup-trigger" id="txCatTrigger">
-                  <span class="dropup-trigger-text">
-                    <span class="cat-dot" id="txCatDot" style="margin-top:0; width:10px; height:10px; background:#059669"></span>
-                    <span class="dropup-trigger-label" id="txCatLabel">Makan</span>
-                  </span>
-                  <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-                </button>
-                <div class="dropup-menu">
-                  <div class="dropup-list" id="txCatList"></div>
-                </div>
+          <!-- DROP-UP KATEGORI -->
+          <div class="field">
+            <label>Kategori</label>
+            <div class="dropup-wrap" id="txCatDropup">
+              <button type="button" class="dropup-trigger" id="txCatTrigger">
+                <span class="dropup-trigger-text">
+                  <span class="cat-dot" id="txCatDot" style="margin-top:0; width:10px; height:10px; background:#059669"></span>
+                  <span class="dropup-trigger-label" id="txCatLabel">Makan</span>
+                </span>
+                <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
+              <div class="dropup-menu">
+                <div class="dropup-list" id="txCatList"></div>
               </div>
-              <input type="hidden" id="txCategory" value="makan" />
             </div>
+            <input type="hidden" id="txCategory" value="makan" />
+          </div>
 
+          <div class="form-row-2">
             <!-- DROP-UP TANGGAL -->
             <div class="field">
               <label>Tanggal</label>
@@ -1812,9 +1885,23 @@
                   </span>
                   <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
                 </button>
-                <div class="dropup-menu dropup-cal align-right" id="txDateCalMenu"></div>
+                <div class="dropup-menu dropup-cal" id="txDateCalMenu"></div>
               </div>
               <input type="hidden" id="txDate" value="" />
+            </div>
+
+            <!-- DROP-UP JAM (WIB) -->
+            <div class="field">
+              <label>Jam (WIB)</label>
+              <div class="dropup-wrap" id="txTimeDropup">
+                <button type="button" class="dropup-trigger" id="txTimeTrigger">
+                  <span class="dropup-trigger-text">
+                    <span class="dropup-trigger-label" id="txTimeLabel">Sekarang</span>
+                  </span>
+                  <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </button>
+                <div class="dropup-menu dropup-time align-right" id="txTimeMenu"></div>
+              </div>
             </div>
           </div>
 
@@ -2098,24 +2185,24 @@
       <form class="form-grid" id="txEditForm">
         <input type="hidden" id="editTxId" />
         <input type="hidden" id="editTxOrigMonth" />
-        <div class="form-row-2">
-          <div class="field">
-            <label>Kategori</label>
-            <div class="dropup-wrap" id="editTxCatDropup">
-              <button type="button" class="dropup-trigger" id="editTxCatTrigger">
-                <span class="dropup-trigger-text">
-                  <span class="cat-dot" id="editTxCatDot" style="margin-top:0; width:10px; height:10px; background:#059669"></span>
-                  <span class="dropup-trigger-label" id="editTxCatLabel">Makan</span>
-                </span>
-                <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-              </button>
-              <div class="dropup-menu">
-                <div class="dropup-list" id="editTxCatList"></div>
-              </div>
+        <div class="field">
+          <label>Kategori</label>
+          <div class="dropup-wrap" id="editTxCatDropup">
+            <button type="button" class="dropup-trigger" id="editTxCatTrigger">
+              <span class="dropup-trigger-text">
+                <span class="cat-dot" id="editTxCatDot" style="margin-top:0; width:10px; height:10px; background:#059669"></span>
+                <span class="dropup-trigger-label" id="editTxCatLabel">Makan</span>
+              </span>
+              <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <div class="dropup-menu">
+              <div class="dropup-list" id="editTxCatList"></div>
             </div>
-            <input type="hidden" id="editTxCategory" value="makan" />
           </div>
+          <input type="hidden" id="editTxCategory" value="makan" />
+        </div>
 
+        <div class="form-row-2">
           <div class="field">
             <label>Tanggal</label>
             <div class="dropup-wrap" id="editTxDateDropup">
@@ -2125,9 +2212,23 @@
                 </span>
                 <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
               </button>
-              <div class="dropup-menu dropup-cal align-right" id="editTxDateCalMenu"></div>
+              <div class="dropup-menu dropup-cal" id="editTxDateCalMenu"></div>
             </div>
             <input type="hidden" id="editTxDate" value="" />
+          </div>
+
+          <div class="field">
+            <label>Jam (WIB)</label>
+            <div class="dropup-wrap" id="editTxTimeDropup">
+              <button type="button" class="dropup-trigger" id="editTxTimeTrigger">
+                <span class="dropup-trigger-text">
+                  <span class="dropup-trigger-label" id="editTxTimeLabel">-</span>
+                </span>
+                <svg class="dropup-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </button>
+              <div class="dropup-menu dropup-time align-right" id="editTxTimeMenu"></div>
+            </div>
+            <input type="hidden" id="editTxTime" value="" />
           </div>
         </div>
         <div class="field">
@@ -2271,6 +2372,7 @@
             dayIndex,
             dateStr,
             periodKey: getPeriodKeyForDate(dateStr),
+            hhmm: `${hour}:${parts.minute}`,
             timeStr: `${hour}:${parts.minute}:${parts.second}`
           };
         } catch (e) {
@@ -2290,9 +2392,24 @@
             dayIndex: wib.getDay(),
             dateStr,
             periodKey: getPeriodKeyForDate(dateStr),
+            hhmm: `${hh}:${mm}`,
             timeStr: `${hh}:${mm}:${ss}`
           };
         }
+      }
+
+      // Ambil jam transaksi (mendukung transaksi lama dari createdAt)
+      function getTxTime(tx) {
+        if (tx && typeof tx.time === 'string' && /^\d{2}:\d{2}$/.test(tx.time)) {
+          return tx.time;
+        }
+        if (tx && tx.createdAt) {
+          const dt = new Date(tx.createdAt);
+          if (!Number.isNaN(dt.getTime())) {
+            return getWibParts(dt).hhmm;
+          }
+        }
+        return '';
       }
 
       function formatRp(num) {
@@ -2358,6 +2475,7 @@
       // === THEME (Default Light) ===
       const MOON_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       const SUN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      const CLOCK_SMALL_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>`;
 
       function applyTheme(theme) {
         const finalTheme = theme === 'dark' ? 'dark' : 'light';
@@ -2380,6 +2498,7 @@
       let todayStr = initWib.dateStr;
       let activeWibPeriodKey = initWib.periodKey;
       let currentMonthKey = initWib.periodKey;
+      let txTimeManual = null; // null = otomatis jam WIB saat ini
       let activeTab = 'home';
       let historyFilter = 'all';
       let histDateMode = 'all';
@@ -2488,6 +2607,9 @@
 
         const sortedTx = [...data.transactions].sort((a, b) => {
           if (a.date !== b.date) return a.date.localeCompare(b.date);
+          const ta = getTxTime(a);
+          const tb = getTxTime(b);
+          if (ta !== tb) return ta.localeCompare(tb);
           return (a.createdAt || 0) - (b.createdAt || 0);
         });
 
@@ -2599,11 +2721,18 @@
         };
       }
 
+      function updateTxTimeLabel(wibNow = getWibParts()) {
+        const labelEl = document.getElementById('txTimeLabel');
+        if (!labelEl) return;
+        labelEl.textContent = txTimeManual ? `${txTimeManual} WIB` : `Auto (${wibNow.hhmm})`;
+      }
+
       // === JAM REAL-TIME WIB + DETEKSI PINDAH HARI / PERIODE ===
       function tickWibClock() {
         const wib = getWibParts();
         const dateEl = document.getElementById('todayDateText');
         dateEl.innerHTML = `${DAY_SHORT[wib.dayIndex]}, ${wib.day} ${MONTH_SHORT[wib.month - 1]} ${wib.year} &bull; <span class="wib-clock">${wib.timeStr} WIB</span>`;
+        updateTxTimeLabel(wib);
 
         if (wib.dateStr !== todayStr || wib.periodKey !== activeWibPeriodKey) {
           const periodRolledOver = wib.periodKey !== activeWibPeriodKey;
@@ -2711,7 +2840,7 @@
         }
       }, { passive: true });
 
-      // Global click handler untuk tombol X tutup notif keterangan
+      // Global click handler untuk tombol X tutup notif & tutup drop-up
       document.addEventListener('click', (e) => {
         const dismissBtn = e.target.closest('[data-dismiss-id]');
         if (dismissBtn) {
@@ -2826,6 +2955,82 @@
             return;
           }
           if (e.target.closest('[data-cal-close]')) {
+            closeAllDropups();
+          }
+        };
+      }
+
+      // === DROP-UP TIME PICKER REUSABLE (JAM & MENIT WIB) ===
+      function buildTimeDropup(menuId, initialHHMM, onSelect, allowAuto = false) {
+        const menuEl = document.getElementById(menuId);
+        const fallback = getWibParts().hhmm;
+        const base = (initialHHMM && /^\d{2}:\d{2}$/.test(initialHHMM)) ? initialHHMM : fallback;
+        let [selH, selM] = base.split(':');
+
+        const renderTime = () => {
+          let hoursHtml = '';
+          for (let h = 0; h < 24; h++) {
+            const hh = String(h).padStart(2, '0');
+            hoursHtml += `<button type="button" class="time-opt ${hh === selH ? 'selected' : ''}" data-th="${hh}">${hh}</button>`;
+          }
+          let minsHtml = '';
+          for (let m = 0; m < 60; m++) {
+            const mm = String(m).padStart(2, '0');
+            minsHtml += `<button type="button" class="time-opt ${mm === selM ? 'selected' : ''}" data-tm="${mm}">${mm}</button>`;
+          }
+
+          menuEl.innerHTML = `
+            <div class="time-cols">
+              <div>
+                <div class="time-col-head">Jam</div>
+                <div class="time-col-list" data-tcol="h">${hoursHtml}</div>
+              </div>
+              <div>
+                <div class="time-col-head">Menit</div>
+                <div class="time-col-list" data-tcol="m">${minsHtml}</div>
+              </div>
+            </div>
+            <div class="cal-foot">
+              <button type="button" class="cal-today-btn" data-tnow="1">${allowAuto ? 'Auto Sekarang' : 'Sekarang'}</button>
+              <button type="button" class="cal-close-btn" data-tclose="1">Selesai</button>
+            </div>
+          `;
+
+          // Scroll ke angka yang aktif
+          const activeH = menuEl.querySelector('[data-tcol="h"] .time-opt.selected');
+          const activeM = menuEl.querySelector('[data-tcol="m"] .time-opt.selected');
+          if (activeH) activeH.scrollIntoView({ block: 'center' });
+          if (activeM) activeM.scrollIntoView({ block: 'center' });
+        };
+
+        renderTime();
+
+        menuEl.onclick = (e) => {
+          e.stopPropagation();
+          const hBtn = e.target.closest('[data-th]');
+          if (hBtn) {
+            selH = hBtn.dataset.th;
+            menuEl.querySelectorAll('[data-th]').forEach((b) => b.classList.toggle('selected', b === hBtn));
+            onSelect(`${selH}:${selM}`);
+            return;
+          }
+          const mBtn = e.target.closest('[data-tm]');
+          if (mBtn) {
+            selM = mBtn.dataset.tm;
+            menuEl.querySelectorAll('[data-tm]').forEach((b) => b.classList.toggle('selected', b === mBtn));
+            onSelect(`${selH}:${selM}`);
+            return;
+          }
+          if (e.target.closest('[data-tnow]')) {
+            if (allowAuto) {
+              onSelect(null);
+            } else {
+              onSelect(getWibParts().hhmm);
+            }
+            closeAllDropups();
+            return;
+          }
+          if (e.target.closest('[data-tclose]')) {
             closeAllDropups();
           }
         };
@@ -3122,6 +3327,7 @@
           document.getElementById('txDateLabel').textContent = formatShortDateId(curDateVal);
         }
 
+        updateTxTimeLabel();
         updateLiveMakanWarning();
       }
 
@@ -3266,19 +3472,25 @@
         });
 
         filtered.sort((a, b) => {
+          const ta = getTxTime(a);
+          const tb = getTxTime(b);
           if (histSortOrder === 'date_asc') {
             if (a.date !== b.date) return a.date.localeCompare(b.date);
+            if (ta !== tb) return ta.localeCompare(tb);
             return (a.createdAt || 0) - (b.createdAt || 0);
           }
           if (histSortOrder === 'amt_desc') {
             if (b.amount !== a.amount) return b.amount - a.amount;
-            return b.date.localeCompare(a.date);
+            if (b.date !== a.date) return b.date.localeCompare(a.date);
+            return tb.localeCompare(ta);
           }
           if (histSortOrder === 'amt_asc') {
             if (a.amount !== b.amount) return a.amount - b.amount;
-            return b.date.localeCompare(a.date);
+            if (b.date !== a.date) return b.date.localeCompare(a.date);
+            return tb.localeCompare(ta);
           }
           if (b.date !== a.date) return b.date.localeCompare(a.date);
+          if (tb !== ta) return tb.localeCompare(ta);
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
 
@@ -3341,6 +3553,12 @@
       function renderTxRowHtml(tx, st, catMap, showDateSub) {
         const catInfo = (catMap && catMap[tx.categoryId]) || { name: tx.categoryName || 'Kategori Dihapus', color: '#64748B' };
         const detail = (st && st.txDetails[tx.id]) || { overflowToUmum: 0 };
+        const txTime = getTxTime(tx);
+        const timeText = txTime ? `${txTime} WIB` : '';
+        const metaLine = showDateSub
+          ? (timeText ? `${formatFullDateId(tx.date)} • ${timeText}` : formatFullDateId(tx.date))
+          : timeText;
+
         return `
           <div class="tx-item">
             <div class="tx-left">
@@ -3348,7 +3566,7 @@
                 <span class="tx-badge" style="background:${escapeHtml(catInfo.color)}">${escapeHtml(catInfo.name)}</span>
                 <span class="tx-note">${escapeHtml(tx.note)}</span>
               </div>
-              ${showDateSub ? `<div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">${formatFullDateId(tx.date)}</div>` : ''}
+              ${metaLine ? `<div class="tx-time-meta">${CLOCK_SMALL_SVG}<span>${escapeHtml(metaLine)}</span></div>` : ''}
               ${detail.overflowToUmum > 0 ? `
                 <div class="tx-overflow-warn">
                   &#9888; Lewat batas 50rb/hari &bull; ${formatRp(detail.overflowToUmum)} dipotong dari Umum
@@ -3480,6 +3698,16 @@
         });
       });
 
+      document.getElementById('txTimeTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('txTimeDropup', () => {
+          buildTimeDropup('txTimeMenu', txTimeManual || getWibParts().hhmm, (picked) => {
+            txTimeManual = picked;
+            updateTxTimeLabel();
+          }, true);
+        });
+      });
+
       // Trigger Drop-Ups Histori Sort & Filter Tanggal
       document.getElementById('histDateModeTrigger').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -3580,6 +3808,7 @@
         e.preventDefault();
         const categoryId = document.getElementById('txCategory').value;
         const dateVal = document.getElementById('txDate').value;
+        const timeVal = txTimeManual || getWibParts().hhmm;
         const amount = parseInputDigits(document.getElementById('txAmount').value);
         const note = document.getElementById('txNote').value.trim();
 
@@ -3596,6 +3825,7 @@
         mData.transactions.push({
           id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           date: dateVal,
+          time: timeVal,
           categoryId,
           categoryName: catObj ? catObj.name : (categoryId === 'makan' ? 'Makan' : 'Umum'),
           amount,
@@ -3606,10 +3836,11 @@
         saveData();
         currentMonthKey = targetPeriod;
         liveWarnDismissedSig = null;
+        txTimeManual = null;
         document.getElementById('txAmount').value = '';
         document.getElementById('txNote').value = '';
         renderAll();
-        showToast('Pengeluaran tersimpan');
+        showToast(`Pengeluaran tersimpan (${timeVal} WIB)`);
       });
 
       // Histori: Filter Kategori, Search, Edit & Hapus
@@ -3652,6 +3883,11 @@
 
           document.getElementById('editTxDate').value = tx.date;
           document.getElementById('editTxDateLabel').textContent = formatShortDateId(tx.date);
+
+          const curTime = getTxTime(tx) || getWibParts().hhmm;
+          document.getElementById('editTxTime').value = curTime;
+          document.getElementById('editTxTimeLabel').textContent = `${curTime} WIB`;
+
           document.getElementById('editTxAmount').value = formatInputDigits(tx.amount);
           document.getElementById('editTxNote').value = tx.note;
           txEditModal.classList.add('open');
@@ -3676,6 +3912,18 @@
         });
       });
 
+      document.getElementById('editTxTimeTrigger').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleDropup('editTxTimeDropup', () => {
+          const curVal = document.getElementById('editTxTime').value || getWibParts().hhmm;
+          buildTimeDropup('editTxTimeMenu', curVal, (picked) => {
+            const val = picked || getWibParts().hhmm;
+            document.getElementById('editTxTime').value = val;
+            document.getElementById('editTxTimeLabel').textContent = `${val} WIB`;
+          }, false);
+        });
+      });
+
       document.getElementById('btnCloseTxEdit').addEventListener('click', () => {
         closeAllDropups();
         txEditModal.classList.remove('open');
@@ -3693,6 +3941,7 @@
         const origMonth = document.getElementById('editTxOrigMonth').value || currentMonthKey;
         const newCatId = document.getElementById('editTxCategory').value;
         const newDate = document.getElementById('editTxDate').value;
+        const newTime = document.getElementById('editTxTime').value || getWibParts().hhmm;
         const newAmt = parseInputDigits(document.getElementById('editTxAmount').value);
         const newNote = document.getElementById('editTxNote').value.trim();
 
@@ -3713,6 +3962,7 @@
         const updatedTx = {
           ...oldMonthData.transactions[idx],
           date: newDate,
+          time: newTime,
           categoryId: newCatId,
           categoryName: catObj ? catObj.name : (newCatId === 'makan' ? 'Makan' : 'Umum'),
           amount: newAmt,
@@ -3922,13 +4172,16 @@
           showToast('Belum ada transaksi di periode ini');
           return;
         }
-        const rows = [['Tanggal', 'Kategori', 'Keterangan', 'Nominal', 'Potong Dari Umum (Lebih Batas Makan)']];
-        const sorted = [...data.transactions].sort((a, b) => a.date.localeCompare(b.date));
+        const rows = [['Tanggal', 'Jam (WIB)', 'Kategori', 'Keterangan', 'Nominal', 'Potong Dari Umum (Lebih Batas Makan)']];
+        const sorted = [...data.transactions].sort((a, b) => {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return getTxTime(a).localeCompare(getTxTime(b));
+        });
         sorted.forEach((tx) => {
           const detail = st.txDetails[tx.id] || { overflowToUmum: 0 };
           const safeNote = `"${String(tx.note).replace(/"/g, '""')}"`;
           const safeCat = `"${String(tx.categoryName || tx.categoryId).replace(/"/g, '""')}"`;
-          rows.push([tx.date, safeCat, safeNote, tx.amount, detail.overflowToUmum]);
+          rows.push([tx.date, getTxTime(tx), safeCat, safeNote, tx.amount, detail.overflowToUmum]);
         });
         const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
