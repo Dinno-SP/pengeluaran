@@ -195,12 +195,18 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(5, 150, 105, 0.1);
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-edit-corner.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
     }
 
     .btn-edit-corner:active {
       transform: scale(0.95);
-      background: var(--primary-light);
     }
 
     .btn-install {
@@ -218,6 +224,59 @@
 
     .btn-install.show {
       display: inline-flex;
+    }
+
+    /* Mode Edit Banner & Controls */
+    .edit-only {
+      display: none !important;
+    }
+
+    .app-shell.edit-mode .edit-only {
+      display: flex !important;
+    }
+
+    .app-shell.edit-mode .edit-only-inline {
+      display: inline-flex !important;
+    }
+
+    .app-shell.edit-mode .edit-only-grid {
+      display: grid !important;
+    }
+
+    .edit-only-inline,
+    .edit-only-grid {
+      display: none !important;
+    }
+
+    .edit-mode-banner {
+      background: var(--primary-light);
+      border: 1.5px dashed var(--primary);
+      color: var(--primary-dark);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .edit-mode-banner-text {
+      font-size: 0.77rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .btn-banner-data {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* Main Content */
@@ -428,16 +487,36 @@
       display: flex;
     }
 
+    .hero-edit-actions {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .hero-pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       color: #fff;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
+      padding: 8px 10px;
+      border-radius: 12px;
       cursor: pointer;
-      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .hero-pill.solid {
+      background: #FFFFFF;
+      color: #047857;
+      border-color: #FFFFFF;
+    }
+
+    .hero-pill:active {
+      transform: scale(0.96);
     }
 
     .hero-stats {
@@ -521,6 +600,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin: 16px 2px 10px;
     }
 
@@ -530,9 +610,21 @@
       color: var(--text);
     }
 
-    .section-head span {
+    .btn-section-edit {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 6px 11px;
+      border-radius: 999px;
       font-size: 0.74rem;
-      color: var(--text-muted);
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-section-edit:active {
+      transform: scale(0.95);
     }
 
     /* Category Cards */
@@ -578,10 +670,30 @@
       margin-top: 4px;
     }
 
+    .cat-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .cat-name {
       font-size: 0.96rem;
       font-weight: 800;
       word-break: break-word;
+    }
+
+    .btn-card-edit {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      align-items: center;
+      gap: 3px;
     }
 
     .cat-meta {
@@ -1145,6 +1257,18 @@
       border-color: var(--primary-border);
     }
 
+    .btn-danger-full {
+      width: 100%;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1.5px solid var(--danger-border);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .btn-danger-outline {
       background: var(--danger-bg);
       color: var(--danger);
@@ -1623,6 +1747,10 @@
       margin-bottom: 14px;
     }
 
+    .edit-section:last-child {
+      margin-bottom: 0;
+    }
+
     .edit-section h4 {
       font-size: 0.87rem;
       font-weight: 800;
@@ -1653,7 +1781,9 @@
 
     .color-picker {
       display: flex;
-      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
       margin-top: 4px;
     }
 
@@ -1663,11 +1793,35 @@
       border-radius: 50%;
       border: 3px solid transparent;
       cursor: pointer;
+      transition: transform 0.12s ease;
     }
 
     .color-opt.selected {
       border-color: var(--text);
-      transform: scale(1.1);
+      transform: scale(1.12);
+    }
+
+    .color-custom-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .color-custom-wrap input[type="color"] {
+      width: 22px;
+      height: 22px;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
     }
 
     .custom-cat-row {
@@ -1698,6 +1852,18 @@
     .custom-cat-info span {
       font-size: 0.74rem;
       color: var(--text-muted);
+    }
+
+    .cat-tag-default {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-left: 4px;
+      vertical-align: middle;
     }
 
     .custom-cat-btns {
@@ -1795,12 +1961,12 @@
       <div class="header-actions">
         <button class="btn-install" id="btnInstall" type="button">Install</button>
         <button class="btn-icon-circle" id="btnThemeToggle" type="button" aria-label="Ubah mode gelap atau terang" title="Ubah Mode Gelap / Terang"></button>
-        <button class="btn-edit-corner" id="btnOpenEdit" type="button">
+        <button class="btn-edit-corner" id="btnToggleEditMode" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
-          Edit
+          <span id="btnEditModeLabel">Edit</span>
         </button>
       </div>
     </header>
@@ -1821,18 +1987,36 @@
 
       <!-- TAB 1: BERANDA -->
       <section class="tab-view active" id="tab-home">
+        <!-- Banner Mode Edit -->
+        <div class="edit-mode-banner edit-only">
+          <div class="edit-mode-banner-text">Mode Edit aktif &bull; Atur gaji, tambah uang gaji, atau edit kategori.</div>
+          <button type="button" class="btn-banner-data" id="btnOpenDataModal">Backup &amp; Data</button>
+        </div>
+
         <div class="hero-card">
           <div class="hero-top">
             <div>
-              <div class="hero-subtitle">Sisa Saldo Periode Ini</div>
+              <div class="hero-subtitle">Sisa Gaji Bulan Ini</div>
               <div class="hero-balance" id="heroRemaining">Rp 0</div>
             </div>
-            <button class="hero-pill" id="btnQuickSalary" type="button">Atur Gaji</button>
           </div>
+
+          <!-- Tombol Gaji (hanya muncul saat Mode Edit) -->
+          <div class="hero-edit-actions edit-only-grid">
+            <button class="hero-pill" id="btnQuickSalary" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              Atur Gaji
+            </button>
+            <button class="hero-pill solid" id="btnAddSalary" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Tambah Uang Gaji
+            </button>
+          </div>
+
           <div class="hero-carry-badge" id="heroCarryBadge"></div>
           <div class="hero-stats">
             <div class="hero-stat">
-              <span id="heroSalaryLabel">Gaji Periode Ini</span>
+              <span id="heroSalaryLabel">Gaji Bulan Ini</span>
               <strong id="heroSalary">Rp 0</strong>
             </div>
             <div class="hero-stat">
@@ -1847,13 +2031,15 @@
 
         <div class="section-head">
           <h2>Kategori Anggaran</h2>
-          <span>Diambil dari dana periode ini</span>
+          <button type="button" class="btn-section-edit edit-only-inline" id="btnOpenCatManager">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            Edit Kategori
+          </button>
         </div>
         <div class="category-list" id="categoryList"></div>
 
         <div class="section-head">
           <h2>Catat Pengeluaran</h2>
-          <span>Otomatis tersimpan offline</span>
         </div>
         <form class="card form-grid" id="expenseForm">
           <!-- DROP-UP KATEGORI -->
@@ -2100,30 +2286,78 @@
     </nav>
   </div>
 
-  <!-- MODAL EDIT: GAJI, KATEGORI & BACKUP -->
-  <div class="modal-backdrop" id="editModal">
+  <!-- MODAL 1: ATUR GAJI BULAN INI -->
+  <div class="modal-backdrop" id="salaryModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3>Edit Gaji &amp; Kategori</h3>
-        <button type="button" class="btn-close" id="btnCloseEdit">&times;</button>
+        <h3>Atur Gaji Bulan Ini</h3>
+        <button type="button" class="btn-close" data-close-modal="salaryModal">&times;</button>
       </div>
-
-      <!-- Gaji Periode Ini -->
       <div class="edit-section">
-        <h4>Gaji Periode <span id="editMonthName"></span></h4>
-        <div class="edit-period-sub" id="editPeriodRange"></div>
+        <h4>Gaji Bulan <span id="salaryMonthName"></span></h4>
+        <div class="edit-period-sub" id="salaryPeriodRange"></div>
         <div class="form-grid">
           <div class="field">
-            <label for="inputSalary">Nominal Gaji Periode Ini</label>
+            <label for="inputSalary">Nominal Gaji Bulan Ini</label>
             <div class="input-prefix-wrap">
               <span class="input-prefix">Rp</span>
               <input type="text" id="inputSalary" inputmode="numeric" placeholder="0" autocomplete="off" />
             </div>
           </div>
-          <button type="button" class="btn-primary" id="btnSaveSalary">Simpan Nominal Gaji</button>
-          <button type="button" class="btn-secondary" id="btnCopyPrevMonth">Salin Gaji &amp; Kategori dari Periode Lalu</button>
+          <button type="button" class="btn-primary" id="btnSaveSalary">Simpan Gaji Bulan Ini</button>
+          <button type="button" class="btn-secondary" id="btnCopyPrevMonth">Salin Gaji &amp; Kategori dari Bulan Lalu</button>
         </div>
         <div class="summary-mini" id="editBudgetPreview"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: TAMBAH UANG GAJI -->
+  <div class="modal-backdrop" id="addSalaryModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Tambah Uang Gaji</h3>
+        <button type="button" class="btn-close" data-close-modal="addSalaryModal">&times;</button>
+      </div>
+      <div class="edit-section">
+        <h4>Tambahkan ke Gaji Bulan <span id="addSalaryMonthName"></span></h4>
+        <div class="edit-period-sub">Nominal akan langsung ditambahkan ke Gaji Bulan Ini tanpa mengatur ulang.</div>
+        <form class="form-grid" id="addSalaryForm">
+          <div class="field">
+            <label for="inputAddSalary">Nominal Tambahan Uang Gaji</label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="inputAddSalary" inputmode="numeric" placeholder="0" autocomplete="off" required />
+            </div>
+            <div class="quick-chips" id="quickAddSalaryRow">
+              <button type="button" class="quick-chip" data-add-sal="50000">+50rb</button>
+              <button type="button" class="quick-chip" data-add-sal="100000">+100rb</button>
+              <button type="button" class="quick-chip" data-add-sal="250000">+250rb</button>
+              <button type="button" class="quick-chip" data-add-sal="500000">+500rb</button>
+              <button type="button" class="quick-chip" data-add-sal="1000000">+1jt</button>
+              <button type="button" class="quick-chip reset" data-add-sal="0">Reset</button>
+            </div>
+          </div>
+          <div class="summary-mini" id="addSalaryPreview"></div>
+          <button type="submit" class="btn-primary">+ Tambahkan ke Gaji Bulan Ini</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: KELOLA & EDIT KATEGORI -->
+  <div class="modal-backdrop" id="catManagerModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Edit Kategori</h3>
+        <button type="button" class="btn-close" data-close-modal="catManagerModal">&times;</button>
+      </div>
+
+      <!-- Daftar Semua Kategori -->
+      <div class="edit-section">
+        <h4>Daftar Kategori (<span id="catManagerMonthName"></span>)</h4>
+        <div class="edit-period-sub">Klik tombol Edit pada kategori untuk ubah nama, nominal, warna, atau hapus.</div>
+        <div id="allCatManager"></div>
       </div>
 
       <!-- Tambah Kategori Baru -->
@@ -2135,7 +2369,7 @@
             <input type="text" id="newCatName" placeholder="Contoh: Transport, Kos, Tabungan" required />
           </div>
           <div class="field">
-            <label for="newCatBudget">Isi Saldo Kategori (diambil dari Dana Periode)</label>
+            <label for="newCatBudget">Isi Saldo Kategori</label>
             <div class="input-prefix-wrap">
               <span class="input-prefix">Rp</span>
               <input type="text" id="newCatBudget" inputmode="numeric" placeholder="0" autocomplete="off" required />
@@ -2143,44 +2377,96 @@
           </div>
           <div class="field">
             <label>Warna Kategori</label>
-            <div class="color-picker" id="colorPicker">
+            <div class="color-picker" id="newCatColorPicker">
               <button type="button" class="color-opt selected" data-color="#2563EB" style="background:#2563EB"></button>
               <button type="button" class="color-opt" data-color="#7C3AED" style="background:#7C3AED"></button>
               <button type="button" class="color-opt" data-color="#EA580C" style="background:#EA580C"></button>
               <button type="button" class="color-opt" data-color="#DB2777" style="background:#DB2777"></button>
               <button type="button" class="color-opt" data-color="#0891B2" style="background:#0891B2"></button>
+              <button type="button" class="color-opt" data-color="#CA8A04" style="background:#CA8A04"></button>
+              <button type="button" class="color-opt" data-color="#059669" style="background:#059669"></button>
+              <label class="color-custom-wrap" title="Pilih warna custom">
+                <input type="color" id="newCatCustomColor" value="#2563EB" />
+                <span>Custom</span>
+              </label>
             </div>
           </div>
           <button type="submit" class="btn-primary">+ Tambah Kategori</button>
         </form>
       </div>
+    </div>
+  </div>
 
-      <!-- Daftar Kategori Tambahan -->
-      <div class="edit-section">
-        <h4>Kategori Tambahan Periode Ini</h4>
-        <div id="customCatManager"></div>
+  <!-- MODAL 4: EDIT SATU KATEGORI (Nama, Nominal, Warna, Hapus) -->
+  <div class="modal-backdrop" id="singleCatEditModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="singleCatModalTitle">Ubah Kategori</h3>
+        <button type="button" class="btn-close" data-close-modal="singleCatEditModal">&times;</button>
       </div>
+      <form class="form-grid" id="singleCatEditForm">
+        <input type="hidden" id="editCatId" />
+        <div class="field">
+          <label for="editCatName">Nama Kategori</label>
+          <input type="text" id="editCatName" required autocomplete="off" />
+        </div>
+        <div class="field" id="editCatBudgetField">
+          <label for="editCatBudget" id="editCatBudgetLabel">Nominal Saldo Kategori</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" id="editCatBudget" inputmode="numeric" placeholder="0" autocomplete="off" />
+          </div>
+          <div class="edit-period-sub" id="editCatBudgetHint" style="margin-top:5px; margin-bottom:0;"></div>
+        </div>
+        <div class="field">
+          <label>Warna Kategori</label>
+          <div class="color-picker" id="editCatColorPicker">
+            <button type="button" class="color-opt" data-color="#059669" style="background:#059669"></button>
+            <button type="button" class="color-opt" data-color="#0284C7" style="background:#0284C7"></button>
+            <button type="button" class="color-opt" data-color="#2563EB" style="background:#2563EB"></button>
+            <button type="button" class="color-opt" data-color="#7C3AED" style="background:#7C3AED"></button>
+            <button type="button" class="color-opt" data-color="#EA580C" style="background:#EA580C"></button>
+            <button type="button" class="color-opt" data-color="#DB2777" style="background:#DB2777"></button>
+            <button type="button" class="color-opt" data-color="#0891B2" style="background:#0891B2"></button>
+            <button type="button" class="color-opt" data-color="#CA8A04" style="background:#CA8A04"></button>
+            <label class="color-custom-wrap" title="Pilih warna custom">
+              <input type="color" id="editCatCustomColor" value="#059669" />
+              <span>Custom</span>
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Simpan Perubahan Kategori</button>
+        <button type="button" class="btn-danger-full" id="btnDeleteSingleCat" style="display:none;">Hapus Kategori Ini</button>
+      </form>
+    </div>
+  </div>
 
-      <!-- Backup & Export -->
+  <!-- MODAL 5: BACKUP & EXPORT DATA -->
+  <div class="modal-backdrop" id="dataModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Backup &amp; Export Data</h3>
+        <button type="button" class="btn-close" data-close-modal="dataModal">&times;</button>
+      </div>
       <div class="edit-section">
-        <h4>Backup &amp; Export Data</h4>
-        <p class="backup-note">Simpan cadangan file ke memori HP agar data offline aman, atau export periode ini ke Excel (CSV).</p>
+        <h4>Cadangan &amp; Laporan</h4>
+        <p class="backup-note">Simpan cadangan file ke memori HP agar data offline aman, atau export bulan ini ke Excel (CSV).</p>
         <div class="backup-grid">
           <button type="button" class="btn-secondary" id="btnExportJson">Backup JSON</button>
           <button type="button" class="btn-secondary" id="btnImportJson">Restore JSON</button>
-          <button type="button" class="btn-secondary" id="btnExportCsv" style="grid-column: span 2;">Export Periode Ini (CSV / Excel)</button>
+          <button type="button" class="btn-secondary" id="btnExportCsv" style="grid-column: span 2;">Export Bulan Ini (CSV / Excel)</button>
         </div>
         <input type="file" id="inputImportJson" accept="application/json,.json" hidden />
       </div>
     </div>
   </div>
 
-  <!-- MODAL EDIT TRANSAKSI (Drop-Up) -->
+  <!-- MODAL 6: EDIT TRANSAKSI (Drop-Up) -->
   <div class="modal-backdrop" id="txEditModal">
     <div class="modal-sheet overflow-visible">
       <div class="modal-head">
         <h3>Edit Catatan Pengeluaran</h3>
-        <button type="button" class="btn-close" id="btnCloseTxEdit">&times;</button>
+        <button type="button" class="btn-close" data-close-modal="txEditModal">&times;</button>
       </div>
       <form class="form-grid" id="txEditForm">
         <input type="hidden" id="editTxId" />
@@ -2257,7 +2543,7 @@
       const STORAGE_KEY = 'pengeluaran_app_data_v1';
       const THEME_KEY = 'pengeluaran_theme_v1';
       const DISMISSED_KEY = 'pengeluaran_dismissed_notices_v1';
-      const DAILY_MAKAN_LIMIT = 50000;
+      const DEFAULT_DAILY_MAKAN_LIMIT = 50000;
       const TAB_ORDER = ['home', 'history', 'calc'];
       const MONTH_NAMES = [
         'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -2398,7 +2684,6 @@
         }
       }
 
-      // Ambil jam transaksi (mendukung transaksi lama dari createdAt)
       function getTxTime(tx) {
         if (tx && typeof tx.time === 'string' && /^\d{2}:\d{2}$/.test(tx.time)) {
           return tx.time;
@@ -2416,6 +2701,12 @@
         const n = Math.round(Number(num) || 0);
         const sign = n < 0 ? '-' : '';
         return `${sign}Rp ${Math.abs(n).toLocaleString('id-ID')}`;
+      }
+
+      function formatShortRb(num) {
+        const n = Math.round(Number(num) || 0);
+        if (n >= 1000 && n % 1000 === 0) return `${(n / 1000).toLocaleString('id-ID')}rb`;
+        return formatRp(n);
       }
 
       function formatInputDigits(val) {
@@ -2476,6 +2767,8 @@
       const MOON_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       const SUN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
       const CLOCK_SMALL_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>`;
+      const PENCIL_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
+      const CHECK_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
 
       function applyTheme(theme) {
         const finalTheme = theme === 'dark' ? 'dark' : 'light';
@@ -2498,7 +2791,8 @@
       let todayStr = initWib.dateStr;
       let activeWibPeriodKey = initWib.periodKey;
       let currentMonthKey = initWib.periodKey;
-      let txTimeManual = null; // null = otomatis jam WIB saat ini
+      let isEditMode = false;
+      let txTimeManual = null;
       let activeTab = 'home';
       let historyFilter = 'all';
       let histDateMode = 'all';
@@ -2506,7 +2800,8 @@
       let histSingleDate = todayStr;
       let histRangeStart = getPeriodBounds(currentMonthKey).startDate;
       let histRangeEnd = todayStr;
-      let selectedColor = '#2563EB';
+      let newCatSelectedColor = '#2563EB';
+      let editCatSelectedColor = '#059669';
       let appData = loadData();
 
       function loadData() {
@@ -2533,6 +2828,25 @@
           };
         }
         return appData.months[monthKey];
+      }
+
+      function getMakanConfig(monthKey = currentMonthKey) {
+        const m = getMonthData(monthKey);
+        const cfg = m.makanConfig || {};
+        return {
+          name: (cfg.name && cfg.name.trim()) ? cfg.name.trim() : 'Makan',
+          color: cfg.color || '#059669',
+          dailyLimit: (Number(cfg.dailyLimit) > 0) ? Number(cfg.dailyLimit) : DEFAULT_DAILY_MAKAN_LIMIT
+        };
+      }
+
+      function getUmumConfig(monthKey = currentMonthKey) {
+        const m = getMonthData(monthKey);
+        const cfg = m.umumConfig || {};
+        return {
+          name: (cfg.name && cfg.name.trim()) ? cfg.name.trim() : 'Umum',
+          color: cfg.color || '#0284C7'
+        };
       }
 
       function migrateTransactionsToPaydayPeriods() {
@@ -2562,6 +2876,28 @@
       }
 
       migrateTransactionsToPaydayPeriods();
+
+      // === MODE EDIT TOGGLE ===
+      const appShell = document.getElementById('appShell');
+      const btnToggleEditMode = document.getElementById('btnToggleEditMode');
+
+      function setEditMode(enabled) {
+        isEditMode = Boolean(enabled);
+        appShell.classList.toggle('edit-mode', isEditMode);
+        btnToggleEditMode.classList.toggle('active', isEditMode);
+        btnToggleEditMode.innerHTML = isEditMode
+          ? `${CHECK_ICON_SVG}<span>Selesai</span>`
+          : `${PENCIL_ICON_SVG}<span>Edit</span>`;
+        if (isEditMode && activeTab !== 'home') {
+          switchTab('home');
+        }
+      }
+
+      btnToggleEditMode.addEventListener('click', () => {
+        closeAllDropups();
+        setEditMode(!isEditMode);
+        showToast(isEditMode ? 'Mode Edit aktif' : 'Mode Edit selesai');
+      });
 
       // === ROLLOVER SISA UANG PERIODE SEBELUMNYA ===
       function getCarryOverForMonth(targetMonthKey) {
@@ -2597,11 +2933,15 @@
       // === KALKULASI ANGGARAN, BATAS MAKAN & SISA HARIAN MAKAN -> UMUM ===
       function computeMonthStats(monthKey = currentMonthKey) {
         const data = getMonthData(monthKey);
+        const makanCfg = getMakanConfig(monthKey);
+        const umumCfg = getUmumConfig(monthKey);
+        const dailyLimit = makanCfg.dailyLimit;
+
         const { startDate, endDate, totalDays: days } = getPeriodBounds(monthKey);
         const carryOver = getCarryOverForMonth(monthKey);
         const totalAvailable = (Number(data.salary) || 0) + carryOver;
 
-        const makanAllocation = DAILY_MAKAN_LIMIT * days;
+        const makanAllocation = dailyLimit * days;
         const customTotalAllocation = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
         const umumBaseAllocation = totalAvailable - makanAllocation - customTotalAllocation;
 
@@ -2628,8 +2968,8 @@
             const next = prev + amt;
             dailyMakanTotals[tx.date] = next;
 
-            const prevOver = Math.max(0, prev - DAILY_MAKAN_LIMIT);
-            const nextOver = Math.max(0, next - DAILY_MAKAN_LIMIT);
+            const prevOver = Math.max(0, prev - dailyLimit);
+            const nextOver = Math.max(0, next - dailyLimit);
             const overflowHere = nextOver - prevOver;
             const fromMakanHere = amt - overflowHere;
 
@@ -2651,7 +2991,7 @@
           }
         });
 
-        // Hitung sisa jatah Makan per hari yang sudah lewat (< todayStr WIB) -> otomatis pindah ke Umum
+        // Sisa jatah Makan per hari yang sudah lewat (< todayStr WIB) -> otomatis pindah ke Umum
         let makanUnusedToUmum = 0;
         let makanUnusedDaysCount = 0;
         if (startDate < todayStr) {
@@ -2660,8 +3000,8 @@
           let guard = 0;
           while (cursor <= lastClosedDate && guard < 40) {
             const spentOnDay = dailyMakanTotals[cursor] || 0;
-            if (spentOnDay < DAILY_MAKAN_LIMIT) {
-              makanUnusedToUmum += (DAILY_MAKAN_LIMIT - spentOnDay);
+            if (spentOnDay < dailyLimit) {
+              makanUnusedToUmum += (dailyLimit - spentOnDay);
               makanUnusedDaysCount++;
             }
             cursor = addDaysDateStr(cursor, 1);
@@ -2682,7 +3022,7 @@
         const isCurrentWibPeriod = monthKey === activeWibPeriodKey;
         const refToday = isCurrentWibPeriod ? todayStr : null;
         const todayMakanSpent = refToday ? (dailyMakanTotals[refToday] || 0) : 0;
-        const todayMakanOverflow = Math.max(0, todayMakanSpent - DAILY_MAKAN_LIMIT);
+        const todayMakanOverflow = Math.max(0, todayMakanSpent - dailyLimit);
 
         const daysLeft = isCurrentWibPeriod ? Math.max(1, diffDaysInclusive(todayStr, endDate)) : 0;
         const safeUmumDaily = daysLeft > 0 ? Math.max(0, umumRemaining / daysLeft) : 0;
@@ -2691,6 +3031,9 @@
           days,
           startDate,
           endDate,
+          dailyLimit,
+          makanCfg,
+          umumCfg,
           salary: Number(data.salary) || 0,
           carryOver,
           totalAvailable,
@@ -2744,7 +3087,7 @@
             setTxDateValue(todayStr);
             syncHistoryDateDefaults();
             renderAll();
-            showToast(`Periode baru! Pindah ke ${formatMonthLabel(currentMonthKey)}`);
+            showToast(`Bulan baru! Pindah ke ${formatMonthLabel(currentMonthKey)}`);
           } else {
             if (currentMonthKey === activeWibPeriodKey) {
               setTxDateValue(todayStr);
@@ -2774,6 +3117,27 @@
       }
       document.getElementById('btnCloseToast').addEventListener('click', hideToast);
 
+      // === MODAL HELPERS ===
+      function openModal(id) {
+        closeAllDropups();
+        document.getElementById(id).classList.add('open');
+      }
+
+      function closeModal(id) {
+        closeAllDropups();
+        document.getElementById(id).classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
       // === PINDAH TAB + FITUR SLIDE (SWIPE) ===
       function switchTab(nextTab, direction = null) {
         if (nextTab === activeTab) return;
@@ -2799,8 +3163,6 @@
       let touchStartY = 0;
       let touchStartTime = 0;
       let touchTracking = false;
-
-      const appShell = document.getElementById('appShell');
 
       appShell.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
@@ -2996,7 +3358,6 @@
             </div>
           `;
 
-          // Scroll ke angka yang aktif
           const activeH = menuEl.querySelector('[data-tcol="h"] .time-opt.selected');
           const activeM = menuEl.querySelector('[data-tcol="m"] .time-opt.selected');
           if (activeH) activeH.scrollIntoView({ block: 'center' });
@@ -3039,9 +3400,11 @@
       // === KATEGORI HELPERS ===
       function getCategoryListForMonth(monthKey = currentMonthKey) {
         const data = getMonthData(monthKey);
+        const makanCfg = getMakanConfig(monthKey);
+        const umumCfg = getUmumConfig(monthKey);
         return [
-          { id: 'makan', name: 'Makan', color: '#059669' },
-          { id: 'umum', name: 'Umum', color: '#0284C7' },
+          { id: 'makan', name: makanCfg.name, color: makanCfg.color },
+          { id: 'umum', name: umumCfg.name, color: umumCfg.color },
           ...data.customCategories.map((c) => ({
             id: c.id,
             name: c.name,
@@ -3108,6 +3471,10 @@
       function renderHome() {
         const data = getMonthData();
         const st = computeMonthStats();
+        const makanName = st.makanCfg.name;
+        const makanColor = st.makanCfg.color;
+        const umumName = st.umumCfg.name;
+        const umumColor = st.umumCfg.color;
 
         const heroRem = document.getElementById('heroRemaining');
         heroRem.textContent = formatRp(st.totalRemaining);
@@ -3119,7 +3486,7 @@
         if (st.carryOver > 0 && !isNoticeDismissed(carryNoticeId, carryNoticeSig)) {
           carryBadge.innerHTML = `
             <span class="notice-body">
-              <span>+ Sisa periode lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong></span>
+              <span>+ Sisa bulan lalu: <strong>${formatRp(st.carryOver)}</strong> &bull; Total dana: <strong>${formatRp(st.totalAvailable)}</strong></span>
             </span>
             <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(carryNoticeId)}" data-dismiss-sig="${escapeHtml(carryNoticeSig)}" aria-label="Tutup keterangan">&times;</button>
           `;
@@ -3135,19 +3502,19 @@
         const insightEl = document.getElementById('insightCard');
         const totalForBar = st.totalSpent > 0 ? st.totalSpent : 1;
         const segments = [
-          { color: '#059669', val: st.makanChargedToMakan + st.makanOverflowToUmum },
-          { color: '#0284C7', val: st.umumDirectSpent },
+          { color: makanColor, val: st.makanChargedToMakan + st.makanOverflowToUmum },
+          { color: umumColor, val: st.umumDirectSpent },
           ...data.customCategories.map((c) => ({ color: c.color || '#7C3AED', val: st.customSpent[c.id] || 0 }))
         ].filter((s) => s.val > 0);
 
         insightEl.innerHTML = `
           <div class="insight-grid">
             <div class="insight-box">
-              <span>${st.isCurrentWibPeriod ? 'Sisa Hari Periode Ini' : 'Total Hari Periode'}</span>
+              <span>${st.isCurrentWibPeriod ? 'Sisa Hari Bulan Ini' : 'Total Hari'}</span>
               <strong>${st.isCurrentWibPeriod ? `${st.daysLeft} hari` : `${st.days} hari`}</strong>
             </div>
             <div class="insight-box">
-              <span>Batas Aman Umum / Hari</span>
+              <span>Batas Aman ${escapeHtml(umumName)} / Hari</span>
               <strong class="${st.umumRemaining < 0 ? 'text-danger' : ''}">${st.isCurrentWibPeriod ? formatRp(st.safeUmumDaily) : '-'}</strong>
             </div>
           </div>
@@ -3156,13 +3523,14 @@
           </div>
         `;
 
-        // Kartu Kategori
+        // Kartu Kategori (PERBAIKAN: Makan tidak lagi ngestuck warna merah!)
         const listEl = document.getElementById('categoryList');
-        const makanPct = st.makanEffectiveAllocation > 0
-          ? Math.min(100, (st.makanChargedToMakan / st.makanEffectiveAllocation) * 100)
-          : (st.makanChargedToMakan > 0 ? 100 : 0);
-        const todayPct = Math.min(100, (st.todayMakanSpent / DAILY_MAKAN_LIMIT) * 100);
+        const makanPct = st.makanAllocation > 0
+          ? Math.min(100, (st.makanChargedToMakan / st.makanAllocation) * 100)
+          : 0;
+        const todayPct = st.dailyLimit > 0 ? Math.min(100, (st.todayMakanSpent / st.dailyLimit) * 100) : 0;
         const isTodayOver = st.todayMakanOverflow > 0;
+        const isMakanCardDanger = isTodayOver || st.makanRemaining < 0;
 
         const todayOverId = `makan_today_over_${todayStr}`;
         const todayOverSig = `${st.todayMakanOverflow}`;
@@ -3177,13 +3545,16 @@
         const showMakanTransferNote = st.makanUnusedToUmum > 0 && !isNoticeDismissed(makanTransferId, makanTransferSig);
 
         let html = `
-          <div class="cat-card ${isTodayOver || st.makanOverflowToUmum > 0 ? 'over-limit' : ''}">
+          <div class="cat-card ${isMakanCardDanger ? 'over-limit' : ''}">
             <div class="cat-header">
               <div class="cat-name-wrap">
-                <span class="cat-dot" style="background:#059669"></span>
+                <span class="cat-dot" style="background:${escapeHtml(makanColor)}"></span>
                 <div>
-                  <div class="cat-name">Makan</div>
-                  <div class="cat-meta">50rb &times; ${st.days} hari = ${formatRp(st.makanAllocation)}</div>
+                  <div class="cat-name-line">
+                    <span class="cat-name">${escapeHtml(makanName)}</span>
+                    <button type="button" class="btn-card-edit edit-only-inline" data-open-single-cat="makan">Edit</button>
+                  </div>
+                  <div class="cat-meta">${formatShortRb(st.dailyLimit)} &times; ${st.days} hari = ${formatRp(st.makanAllocation)}</div>
                 </div>
               </div>
               <div class="cat-remaining">
@@ -3192,22 +3563,22 @@
               </div>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" style="width:${makanPct}%; background:${makanPct >= 90 ? '#DC2626' : '#059669'}"></div>
+              <div class="progress-fill" style="width:${makanPct}%; background:${isMakanCardDanger ? '#DC2626' : escapeHtml(makanColor)}"></div>
             </div>
             ${st.refToday ? `
               <div class="daily-box ${isTodayOver ? 'danger' : ''}">
                 <div class="daily-row">
-                  <span>Batas Makan Hari Ini</span>
-                  <span>${formatRp(st.todayMakanSpent)} / ${formatRp(DAILY_MAKAN_LIMIT)}</span>
+                  <span>Batas ${escapeHtml(makanName)} Hari Ini</span>
+                  <span>${formatRp(st.todayMakanSpent)} / ${formatRp(st.dailyLimit)}</span>
                 </div>
                 <div class="progress-track" style="margin:4px 0 0; height:6px;">
-                  <div class="progress-fill" style="width:${todayPct}%; background:${isTodayOver ? '#DC2626' : '#10B981'}"></div>
+                  <div class="progress-fill" style="width:${todayPct}%; background:${isTodayOver ? '#DC2626' : escapeHtml(makanColor)}"></div>
                 </div>
                 ${showTodayOverNote ? `
                   <div class="alert-red-text">
                     <span class="notice-body">
                       <span>&#9888;</span>
-                      <span>Melewati batas harian Rp 50.000! Kelebihan ${formatRp(st.todayMakanOverflow)} dipotong dari saldo kategori Umum.</span>
+                      <span>Melewati batas harian ${formatRp(st.dailyLimit)}! Kelebihan ${formatRp(st.todayMakanOverflow)} dipotong dari saldo kategori ${escapeHtml(umumName)}.</span>
                     </span>
                     <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(todayOverId)}" data-dismiss-sig="${escapeHtml(todayOverSig)}" aria-label="Tutup keterangan">&times;</button>
                   </div>
@@ -3218,7 +3589,7 @@
               <div class="transfer-note">
                 <span class="notice-body">
                   <span>&#8618;</span>
-                  <span>Sisa jatah Makan (${st.makanUnusedDaysCount} hari lewat) sebesar <strong>${formatRp(st.makanUnusedToUmum)}</strong> otomatis masuk ke saldo Umum.</span>
+                  <span>Sisa jatah ${escapeHtml(makanName)} (${st.makanUnusedDaysCount} hari lewat) sebesar <strong>${formatRp(st.makanUnusedToUmum)}</strong> otomatis masuk ke saldo ${escapeHtml(umumName)}.</span>
                 </span>
                 <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(makanTransferId)}" data-dismiss-sig="${escapeHtml(makanTransferSig)}" aria-label="Tutup keterangan">&times;</button>
               </div>
@@ -3227,7 +3598,7 @@
               <div class="alert-red-text">
                 <span class="notice-body">
                   <span>&#9888;</span>
-                  <span>Total kelebihan makan periode ini: ${formatRp(st.makanOverflowToUmum)} (otomatis dipotong dari Umum).</span>
+                  <span>Total kelebihan ${escapeHtml(makanName)} bulan ini: ${formatRp(st.makanOverflowToUmum)} (otomatis dipotong dari ${escapeHtml(umumName)}).</span>
                 </span>
                 <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(monthOverId)}" data-dismiss-sig="${escapeHtml(monthOverSig)}" aria-label="Tutup keterangan">&times;</button>
               </div>
@@ -3251,10 +3622,13 @@
           <div class="cat-card ${st.umumRemaining < 0 ? 'over-limit' : ''}">
             <div class="cat-header">
               <div class="cat-name-wrap">
-                <span class="cat-dot" style="background:#0284C7"></span>
+                <span class="cat-dot" style="background:${escapeHtml(umumColor)}"></span>
                 <div>
-                  <div class="cat-name">Umum</div>
-                  <div class="cat-meta">Alokasi aktif: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa periode lalu)' : ''}</div>
+                  <div class="cat-name-line">
+                    <span class="cat-name">${escapeHtml(umumName)}</span>
+                    <button type="button" class="btn-card-edit edit-only-inline" data-open-single-cat="umum">Edit</button>
+                  </div>
+                  <div class="cat-meta">Alokasi aktif: ${formatRp(st.umumAllocation)}${st.carryOver > 0 ? ' (termasuk sisa bulan lalu)' : ''}</div>
                 </div>
               </div>
               <div class="cat-remaining">
@@ -3263,13 +3637,13 @@
               </div>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" style="width:${umumPct}%; background:${st.umumRemaining < 0 ? '#DC2626' : '#0284C7'}"></div>
+              <div class="progress-fill" style="width:${umumPct}%; background:${st.umumRemaining < 0 ? '#DC2626' : escapeHtml(umumColor)}"></div>
             </div>
             ${showUmumGainNote ? `
               <div class="transfer-note">
                 <span class="notice-body">
                   <span>+</span>
-                  <span>Tambahan dari sisa jatah Makan hari sebelumnya: <strong>+${formatRp(st.makanUnusedToUmum)}</strong></span>
+                  <span>Tambahan dari sisa jatah ${escapeHtml(makanName)} hari sebelumnya: <strong>+${formatRp(st.makanUnusedToUmum)}</strong></span>
                 </span>
                 <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(umumGainId)}" data-dismiss-sig="${escapeHtml(umumGainSig)}" aria-label="Tutup keterangan">&times;</button>
               </div>
@@ -3278,7 +3652,7 @@
               <div class="overflow-note">
                 <span class="notice-body">
                   <span>&#9888;</span>
-                  <span>Termasuk potongan lebih batas Makan: <strong>-${formatRp(st.makanOverflowToUmum)}</strong></span>
+                  <span>Termasuk potongan lebih batas ${escapeHtml(makanName)}: <strong>-${formatRp(st.makanOverflowToUmum)}</strong></span>
                 </span>
                 <button type="button" class="btn-dismiss-x" data-dismiss-id="${escapeHtml(umumCutId)}" data-dismiss-sig="${escapeHtml(umumCutSig)}" aria-label="Tutup keterangan">&times;</button>
               </div>
@@ -3296,7 +3670,10 @@
                 <div class="cat-name-wrap">
                   <span class="cat-dot" style="background:${escapeHtml(cat.color || '#7C3AED')}"></span>
                   <div>
-                    <div class="cat-name">${escapeHtml(cat.name)}</div>
+                    <div class="cat-name-line">
+                      <span class="cat-name">${escapeHtml(cat.name)}</span>
+                      <button type="button" class="btn-card-edit edit-only-inline" data-open-single-cat="${escapeHtml(cat.id)}">Edit</button>
+                    </div>
                     <div class="cat-meta">Saldo kategori: ${formatRp(cat.budget)}</div>
                   </div>
                 </div>
@@ -3347,19 +3724,19 @@
         const existingOnDate = st.dailyMakanTotals[dateVal] || 0;
         const projectedTotal = existingOnDate + amount;
 
-        if (projectedTotal > DAILY_MAKAN_LIMIT) {
-          const sig = `${dateVal}_${amount}_${existingOnDate}`;
+        if (projectedTotal > st.dailyLimit) {
+          const sig = `${dateVal}_${amount}_${existingOnDate}_${st.dailyLimit}`;
           if (liveWarnDismissedSig === sig) {
             warnEl.classList.remove('show');
             return;
           }
-          const prevOver = Math.max(0, existingOnDate - DAILY_MAKAN_LIMIT);
-          const newOver = projectedTotal - DAILY_MAKAN_LIMIT;
+          const prevOver = Math.max(0, existingOnDate - st.dailyLimit);
+          const newOver = projectedTotal - st.dailyLimit;
           const cutFromUmum = newOver - prevOver;
           warnEl.innerHTML = `
             <span class="notice-body">
               <span>&#9888;</span>
-              <span>Melewati batas harian Makan (${formatRp(DAILY_MAKAN_LIMIT)})! Total makan tanggal ini menjadi ${formatRp(projectedTotal)}. Sebesar <u>${formatRp(cutFromUmum)}</u> akan dipotong dari saldo kategori Umum.</span>
+              <span>Melewati batas harian ${escapeHtml(st.makanCfg.name)} (${formatRp(st.dailyLimit)})! Total tanggal ini menjadi ${formatRp(projectedTotal)}. Sebesar <u>${formatRp(cutFromUmum)}</u> akan dipotong dari saldo kategori ${escapeHtml(st.umumCfg.name)}.</span>
             </span>
             <button type="button" class="btn-dismiss-x" data-dismiss-id="live_makan_warn" data-dismiss-sig="${escapeHtml(sig)}" aria-label="Tutup peringatan">&times;</button>
           `;
@@ -3407,11 +3784,13 @@
         renderHistorySortControls();
 
         const data = getMonthData();
+        const makanCfg = getMakanConfig();
+        const umumCfg = getUmumConfig();
         const filterWrap = document.getElementById('historyFilters');
         const filterItems = [
           { id: 'all', name: 'Semua' },
-          { id: 'makan', name: 'Makan' },
-          { id: 'umum', name: 'Umum' },
+          { id: 'makan', name: makanCfg.name },
+          { id: 'umum', name: umumCfg.name },
           ...data.customCategories.map((c) => ({ id: c.id, name: c.name }))
         ];
         if (!filterItems.some((f) => f.id === historyFilter)) historyFilter = 'all';
@@ -3446,9 +3825,11 @@
           const mData = appData.months[mk];
           if (!mData) return;
           statsByMonth[mk] = computeMonthStats(mk);
+          const mCfg = getMakanConfig(mk);
+          const uCfg = getUmumConfig(mk);
           const cmap = {
-            makan: { name: 'Makan', color: '#059669' },
-            umum: { name: 'Umum', color: '#0284C7' }
+            makan: { name: mCfg.name, color: mCfg.color },
+            umum: { name: uCfg.name, color: uCfg.color }
           };
           (mData.customCategories || []).forEach((c) => {
             cmap[c.id] = { name: c.name, color: c.color || '#7C3AED' };
@@ -3532,12 +3913,12 @@
           const mk = getPeriodKeyForDate(dateStr);
           const st = statsByMonth[mk];
           const dayMakan = st ? (st.dailyMakanTotals[dateStr] || 0) : 0;
-          const overDay = dayMakan > DAILY_MAKAN_LIMIT;
+          const overDay = st && dayMakan > st.dailyLimit;
 
           html += `
             <div class="history-group">
               <div class="history-date-head">
-                <span>${formatFullDateId(dateStr)} ${overDay ? '<span class="text-danger">&bull; Makan &gt; 50rb</span>' : ''}</span>
+                <span>${formatFullDateId(dateStr)} ${overDay ? `<span class="text-danger">&bull; ${escapeHtml(st.makanCfg.name)} &gt; ${formatShortRb(st.dailyLimit)}</span>` : ''}</span>
                 <span>-${formatRp(daySum)}</span>
               </div>
               <div class="history-items">
@@ -3569,7 +3950,7 @@
               ${metaLine ? `<div class="tx-time-meta">${CLOCK_SMALL_SVG}<span>${escapeHtml(metaLine)}</span></div>` : ''}
               ${detail.overflowToUmum > 0 ? `
                 <div class="tx-overflow-warn">
-                  &#9888; Lewat batas 50rb/hari &bull; ${formatRp(detail.overflowToUmum)} dipotong dari Umum
+                  &#9888; Lewat batas ${formatShortRb(st ? st.dailyLimit : DEFAULT_DAILY_MAKAN_LIMIT)}/hari &bull; ${formatRp(detail.overflowToUmum)} dipotong dari ${escapeHtml(st ? st.umumCfg.name : 'Umum')}
                 </div>
               ` : ''}
             </div>
@@ -3594,19 +3975,90 @@
         `;
       }
 
-      // === RENDER MODAL EDIT ===
-      function renderEditModal() {
+      // === RENDER MODALS (ATUR GAJI, TAMBAH GAJI, EDIT KATEGORI) ===
+      function renderSalaryModal() {
         const data = getMonthData();
-        document.getElementById('editMonthName').textContent = formatMonthLabel(currentMonthKey);
-        document.getElementById('editPeriodRange').textContent = `Rentang: ${formatPeriodRange(currentMonthKey)} (gajian akhir bulan)`;
+        document.getElementById('salaryMonthName').textContent = formatMonthLabel(currentMonthKey);
+        document.getElementById('salaryPeriodRange').textContent = `Rentang: ${formatPeriodRange(currentMonthKey)} (gajian akhir bulan)`;
         document.getElementById('inputSalary').value = data.salary ? formatInputDigits(data.salary) : '';
-        updateEditPreview(data.salary);
+        updateSalaryPreview(data.salary);
+      }
 
-        const managerEl = document.getElementById('customCatManager');
-        if (data.customCategories.length === 0) {
-          managerEl.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">Belum ada kategori tambahan. Tambahkan di form atas.</div>`;
-        } else {
-          managerEl.innerHTML = data.customCategories.map((c) => `
+      function updateSalaryPreview(salaryPreview) {
+        const data = getMonthData();
+        const st = computeMonthStats(currentMonthKey);
+        const days = st.days;
+        const carryOver = st.carryOver;
+        const totalAvail = salaryPreview + carryOver;
+        const makanAlloc = st.dailyLimit * days;
+        const customAlloc = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
+        const umumAlloc = totalAvail - makanAlloc - customAlloc + st.makanUnusedToUmum;
+
+        document.getElementById('editBudgetPreview').innerHTML = `
+          ${carryOver > 0 ? `<div class="summary-mini-row"><span>Sisa Bulan Lalu (+)</span><strong style="color:var(--primary)">${formatRp(carryOver)}</strong></div>` : ''}
+          <div class="summary-mini-row"><span>${escapeHtml(st.makanCfg.name)} (${formatShortRb(st.dailyLimit)} &times; ${days} hr)</span><strong>${formatRp(makanAlloc)}</strong></div>
+          ${st.makanUnusedToUmum > 0 ? `<div class="summary-mini-row"><span>Sisa ${escapeHtml(st.makanCfg.name)} Harian ke ${escapeHtml(st.umumCfg.name)} (+)</span><strong style="color:var(--primary)">+${formatRp(st.makanUnusedToUmum)}</strong></div>` : ''}
+          <div class="summary-mini-row"><span>Total Kategori Tambahan</span><strong>${formatRp(customAlloc)}</strong></div>
+          <div class="summary-mini-row">
+            <span>Alokasi Kategori ${escapeHtml(st.umumCfg.name)}</span>
+            <strong class="${umumAlloc < 0 ? 'text-danger' : ''}">${formatRp(umumAlloc)}</strong>
+          </div>
+        `;
+      }
+
+      function renderAddSalaryModal() {
+        document.getElementById('addSalaryMonthName').textContent = formatMonthLabel(currentMonthKey);
+        document.getElementById('inputAddSalary').value = '';
+        updateAddSalaryPreview();
+      }
+
+      function updateAddSalaryPreview() {
+        const curSalary = Number(getMonthData().salary) || 0;
+        const addAmt = parseInputDigits(document.getElementById('inputAddSalary').value);
+        const nextTotal = curSalary + addAmt;
+        document.getElementById('addSalaryPreview').innerHTML = `
+          <div class="summary-mini-row"><span>Gaji Bulan Ini Saat Ini</span><strong>${formatRp(curSalary)}</strong></div>
+          <div class="summary-mini-row"><span>Tambahan Uang Gaji</span><strong style="color:var(--primary)">+${formatRp(addAmt)}</strong></div>
+          <div class="summary-mini-row"><span>Total Gaji Setelah Ditambah</span><strong>${formatRp(nextTotal)}</strong></div>
+        `;
+      }
+
+      function renderCatManagerModal() {
+        const data = getMonthData();
+        const st = computeMonthStats();
+        document.getElementById('catManagerMonthName').textContent = formatMonthLabel(currentMonthKey);
+
+        const managerEl = document.getElementById('allCatManager');
+        let html = `
+          <div class="custom-cat-row">
+            <div class="custom-cat-info">
+              <span class="cat-dot" style="margin-top:0; background:${escapeHtml(st.makanCfg.color)}"></span>
+              <div>
+                <strong>${escapeHtml(st.makanCfg.name)} <span class="cat-tag-default">Bawaan</span></strong>
+                <span>${formatShortRb(st.dailyLimit)}/hari &bull; Total ${formatRp(st.makanAllocation)}</span>
+              </div>
+            </div>
+            <div class="custom-cat-btns">
+              <button type="button" class="btn-mini" data-open-single-cat="makan">Edit</button>
+            </div>
+          </div>
+
+          <div class="custom-cat-row">
+            <div class="custom-cat-info">
+              <span class="cat-dot" style="margin-top:0; background:${escapeHtml(st.umumCfg.color)}"></span>
+              <div>
+                <strong>${escapeHtml(st.umumCfg.name)} <span class="cat-tag-default">Bawaan</span></strong>
+                <span>Otomatis sisa gaji: ${formatRp(st.umumAllocation)}</span>
+              </div>
+            </div>
+            <div class="custom-cat-btns">
+              <button type="button" class="btn-mini" data-open-single-cat="umum">Edit</button>
+            </div>
+          </div>
+        `;
+
+        data.customCategories.forEach((c) => {
+          html += `
             <div class="custom-cat-row">
               <div class="custom-cat-info">
                 <span class="cat-dot" style="margin-top:0; background:${escapeHtml(c.color || '#7C3AED')}"></span>
@@ -3616,34 +4068,82 @@
                 </div>
               </div>
               <div class="custom-cat-btns">
-                <button type="button" class="btn-mini" data-edit-cat="${escapeHtml(c.id)}">Ubah Saldo</button>
+                <button type="button" class="btn-mini" data-open-single-cat="${escapeHtml(c.id)}">Edit</button>
                 <button type="button" class="btn-mini del" data-del-cat="${escapeHtml(c.id)}">Hapus</button>
               </div>
             </div>
-          `).join('');
+          `;
+        });
+
+        managerEl.innerHTML = html;
+      }
+
+      function syncColorPickerUI(pickerId, customInputId, colorHex) {
+        const normalized = String(colorHex || '#059669').toUpperCase();
+        const picker = document.getElementById(pickerId);
+        let matched = false;
+        picker.querySelectorAll('.color-opt').forEach((opt) => {
+          const isMatch = opt.dataset.color.toUpperCase() === normalized;
+          opt.classList.toggle('selected', isMatch);
+          if (isMatch) matched = true;
+        });
+        const customInput = document.getElementById(customInputId);
+        if (customInput) {
+          customInput.value = /^#[0-9A-F]{6}$/i.test(normalized) ? normalized : '#059669';
+          customInput.parentElement.style.borderColor = matched ? 'var(--border)' : 'var(--primary)';
         }
       }
 
-      function updateEditPreview(salaryPreview) {
+      function openSingleCatEditModal(catId) {
         const data = getMonthData();
-        const st = computeMonthStats(currentMonthKey);
-        const days = st.days;
-        const carryOver = st.carryOver;
-        const totalAvail = salaryPreview + carryOver;
-        const makanAlloc = DAILY_MAKAN_LIMIT * days;
-        const customAlloc = data.customCategories.reduce((s, c) => s + (Number(c.budget) || 0), 0);
-        const umumAlloc = totalAvail - makanAlloc - customAlloc + st.makanUnusedToUmum;
+        const titleEl = document.getElementById('singleCatModalTitle');
+        const idInput = document.getElementById('editCatId');
+        const nameInput = document.getElementById('editCatName');
+        const budgetField = document.getElementById('editCatBudgetField');
+        const budgetLabel = document.getElementById('editCatBudgetLabel');
+        const budgetInput = document.getElementById('editCatBudget');
+        const budgetHint = document.getElementById('editCatBudgetHint');
+        const delBtn = document.getElementById('btnDeleteSingleCat');
 
-        document.getElementById('editBudgetPreview').innerHTML = `
-          ${carryOver > 0 ? `<div class="summary-mini-row"><span>Sisa Periode Sebelumnya (+)</span><strong style="color:var(--primary)">${formatRp(carryOver)}</strong></div>` : ''}
-          <div class="summary-mini-row"><span>Kategori Makan (50rb &times; ${days} hr)</span><strong>${formatRp(makanAlloc)}</strong></div>
-          ${st.makanUnusedToUmum > 0 ? `<div class="summary-mini-row"><span>Sisa Makan Harian ke Umum (+)</span><strong style="color:var(--primary)">+${formatRp(st.makanUnusedToUmum)}</strong></div>` : ''}
-          <div class="summary-mini-row"><span>Total Kategori Tambahan</span><strong>${formatRp(customAlloc)}</strong></div>
-          <div class="summary-mini-row">
-            <span>Alokasi Kategori Umum</span>
-            <strong class="${umumAlloc < 0 ? 'text-danger' : ''}">${formatRp(umumAlloc)}</strong>
-          </div>
-        `;
+        idInput.value = catId;
+
+        if (catId === 'makan') {
+          const cfg = getMakanConfig();
+          titleEl.textContent = `Edit Kategori ${cfg.name}`;
+          nameInput.value = cfg.name;
+          budgetField.style.display = 'block';
+          budgetLabel.textContent = 'Batas Nominal per Hari';
+          budgetInput.value = formatInputDigits(cfg.dailyLimit);
+          budgetInput.required = true;
+          budgetHint.textContent = `Total bulanan otomatis dihitung dari batas harian × jumlah hari (${getPeriodBounds(currentMonthKey).totalDays} hari).`;
+          editCatSelectedColor = cfg.color;
+          delBtn.style.display = 'none';
+        } else if (catId === 'umum') {
+          const cfg = getUmumConfig();
+          titleEl.textContent = `Edit Kategori ${cfg.name}`;
+          nameInput.value = cfg.name;
+          budgetField.style.display = 'none';
+          budgetInput.value = '';
+          budgetInput.required = false;
+          budgetHint.textContent = '';
+          editCatSelectedColor = cfg.color;
+          delBtn.style.display = 'none';
+        } else {
+          const cat = data.customCategories.find((c) => c.id === catId);
+          if (!cat) return;
+          titleEl.textContent = `Edit Kategori ${cat.name}`;
+          nameInput.value = cat.name;
+          budgetField.style.display = 'block';
+          budgetLabel.textContent = 'Nominal Saldo Kategori';
+          budgetInput.value = formatInputDigits(cat.budget);
+          budgetInput.required = true;
+          budgetHint.textContent = 'Saldo kategori ini dialokasikan dari Gaji Bulan Ini.';
+          editCatSelectedColor = cat.color || '#7C3AED';
+          delBtn.style.display = 'block';
+        }
+
+        syncColorPickerUI('editCatColorPicker', 'editCatCustomColor', editCatSelectedColor);
+        openModal('singleCatEditModal');
       }
 
       function renderAll() {
@@ -3678,6 +4178,36 @@
         currentMonthKey = activeWibPeriodKey;
         syncHistoryDateDefaults();
         renderAll();
+      });
+
+      // Buka modal dari Mode Edit
+      document.getElementById('btnQuickSalary').addEventListener('click', () => {
+        renderSalaryModal();
+        openModal('salaryModal');
+      });
+
+      document.getElementById('btnAddSalary').addEventListener('click', () => {
+        renderAddSalaryModal();
+        openModal('addSalaryModal');
+        setTimeout(() => document.getElementById('inputAddSalary').focus(), 120);
+      });
+
+      document.getElementById('btnOpenCatManager').addEventListener('click', () => {
+        renderCatManagerModal();
+        openModal('catManagerModal');
+      });
+
+      document.getElementById('btnOpenDataModal').addEventListener('click', () => {
+        openModal('dataModal');
+      });
+
+      // Delegasi tombol Edit Kategori pada kartu maupun daftar manager
+      document.addEventListener('click', (e) => {
+        const openSingleBtn = e.target.closest('[data-open-single-cat]');
+        if (openSingleBtn) {
+          e.stopPropagation();
+          openSingleCatEditModal(openSingleBtn.dataset.openSingleCat);
+        }
       });
 
       // Trigger Drop-Ups Form Pengeluaran
@@ -3778,17 +4308,18 @@
         });
       });
 
-      // Format angka otomatis
-      ['txAmount', 'inputSalary', 'newCatBudget', 'editTxAmount'].forEach((id) => {
+      // Format angka otomatis pada semua input nominal
+      ['txAmount', 'inputSalary', 'inputAddSalary', 'newCatBudget', 'editCatBudget', 'editTxAmount'].forEach((id) => {
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
           el.value = formatInputDigits(el.value);
           if (id === 'txAmount') updateLiveMakanWarning();
-          if (id === 'inputSalary') updateEditPreview(parseInputDigits(el.value));
+          if (id === 'inputSalary') updateSalaryPreview(parseInputDigits(el.value));
+          if (id === 'inputAddSalary') updateAddSalaryPreview();
         });
       });
 
-      // Nominal Cepat
+      // Nominal Cepat Pengeluaran
       document.getElementById('quickAmountRow').addEventListener('click', (e) => {
         const chip = e.target.closest('.quick-chip');
         if (!chip) return;
@@ -3801,6 +4332,21 @@
           inputEl.value = formatInputDigits(cur + addVal);
         }
         updateLiveMakanWarning();
+      });
+
+      // Nominal Cepat Tambah Uang Gaji
+      document.getElementById('quickAddSalaryRow').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-add-sal]');
+        if (!chip) return;
+        const addVal = Number(chip.dataset.addSal);
+        const inputEl = document.getElementById('inputAddSalary');
+        if (addVal === 0) {
+          inputEl.value = '';
+        } else {
+          const cur = parseInputDigits(inputEl.value);
+          inputEl.value = formatInputDigits(cur + addVal);
+        }
+        updateAddSalaryPreview();
       });
 
       // Submit Pengeluaran Baru
@@ -3821,13 +4367,14 @@
         const mData = getMonthData(targetPeriod);
         const catObj = mData.customCategories.find((c) => c.id === categoryId)
           || getMonthData(currentMonthKey).customCategories.find((c) => c.id === categoryId);
+        const defaultName = categoryId === 'makan' ? getMakanConfig(targetPeriod).name : getUmumConfig(targetPeriod).name;
 
         mData.transactions.push({
           id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
           date: dateVal,
           time: timeVal,
           categoryId,
-          categoryName: catObj ? catObj.name : (categoryId === 'makan' ? 'Makan' : 'Umum'),
+          categoryName: catObj ? catObj.name : defaultName,
           amount,
           note,
           createdAt: Date.now()
@@ -3853,7 +4400,6 @@
 
       document.getElementById('historySearch').addEventListener('input', renderHistory);
 
-      const txEditModal = document.getElementById('txEditModal');
       document.getElementById('historyContainer').addEventListener('click', (e) => {
         const delBtn = e.target.closest('[data-del-tx]');
         const editBtn = e.target.closest('[data-edit-tx]');
@@ -3890,7 +4436,7 @@
 
           document.getElementById('editTxAmount').value = formatInputDigits(tx.amount);
           document.getElementById('editTxNote').value = tx.note;
-          txEditModal.classList.add('open');
+          openModal('txEditModal');
         }
       });
 
@@ -3924,17 +4470,6 @@
         });
       });
 
-      document.getElementById('btnCloseTxEdit').addEventListener('click', () => {
-        closeAllDropups();
-        txEditModal.classList.remove('open');
-      });
-      txEditModal.addEventListener('click', (e) => {
-        if (e.target === txEditModal) {
-          closeAllDropups();
-          txEditModal.classList.remove('open');
-        }
-      });
-
       document.getElementById('txEditForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('editTxId').value;
@@ -3958,13 +4493,14 @@
         const targetData = getMonthData(targetPeriod);
         const catObj = targetData.customCategories.find((c) => c.id === newCatId)
           || oldMonthData.customCategories.find((c) => c.id === newCatId);
+        const defaultName = newCatId === 'makan' ? getMakanConfig(targetPeriod).name : getUmumConfig(targetPeriod).name;
 
         const updatedTx = {
           ...oldMonthData.transactions[idx],
           date: newDate,
           time: newTime,
           categoryId: newCatId,
-          categoryName: catObj ? catObj.name : (newCatId === 'makan' ? 'Makan' : 'Umum'),
+          categoryName: catObj ? catObj.name : defaultName,
           amount: newAmt,
           note: newNote
         };
@@ -3978,8 +4514,7 @@
         }
 
         saveData();
-        closeAllDropups();
-        txEditModal.classList.remove('open');
+        closeModal('txEditModal');
         renderAll();
         showToast('Catatan diperbarui');
       });
@@ -3987,47 +4522,46 @@
       document.getElementById('btnClearMonth').addEventListener('click', () => {
         const data = getMonthData();
         if (data.transactions.length === 0) {
-          showToast('Histori periode ini sudah kosong');
+          showToast('Histori bulan ini sudah kosong');
           return;
         }
-        if (confirm(`Hapus semua histori pengeluaran di periode ${formatMonthLabel(currentMonthKey)}?`)) {
+        if (confirm(`Hapus semua histori pengeluaran di bulan ${formatMonthLabel(currentMonthKey)}?`)) {
           data.transactions = [];
           saveData();
           renderAll();
-          showToast('Semua histori periode ini dihapus');
+          showToast('Semua histori bulan ini dihapus');
         }
       });
 
-      // Modal Edit Open/Close
-      const editModal = document.getElementById('editModal');
-      function openEditModal() {
-        closeAllDropups();
-        renderEditModal();
-        editModal.classList.add('open');
-      }
-      function closeEditModal() {
-        editModal.classList.remove('open');
-      }
-
-      document.getElementById('btnOpenEdit').addEventListener('click', openEditModal);
-      document.getElementById('btnQuickSalary').addEventListener('click', openEditModal);
-      document.getElementById('btnCloseEdit').addEventListener('click', closeEditModal);
-      editModal.addEventListener('click', (e) => {
-        if (e.target === editModal) closeEditModal();
-      });
-
-      // Simpan Gaji
+      // === SIMPAN ATUR GAJI ===
       document.getElementById('btnSaveSalary').addEventListener('click', () => {
         const val = parseInputDigits(document.getElementById('inputSalary').value);
         const data = getMonthData();
         data.salary = val;
         saveData();
         renderAll();
-        renderEditModal();
-        showToast('Gaji periode ini diperbarui');
+        renderSalaryModal();
+        closeModal('salaryModal');
+        showToast('Gaji Bulan Ini diperbarui');
       });
 
-      // Salin Gaji & Kategori Periode Lalu
+      // === SUBMIT TAMBAH UANG GAJI ===
+      document.getElementById('addSalaryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const addVal = parseInputDigits(document.getElementById('inputAddSalary').value);
+        if (addVal <= 0) {
+          showToast('Masukkan nominal tambahan lebih dari Rp 0');
+          return;
+        }
+        const data = getMonthData();
+        data.salary = (Number(data.salary) || 0) + addVal;
+        saveData();
+        renderAll();
+        closeModal('addSalaryModal');
+        showToast(`Gaji ditambah +${formatRp(addVal)}`);
+      });
+
+      // Salin Gaji & Kategori Bulan Lalu
       document.getElementById('btnCopyPrevMonth').addEventListener('click', () => {
         const prevKey = prevMonthKey(currentMonthKey);
         const prevData = appData.months[prevKey];
@@ -4039,6 +4573,9 @@
 
         const curData = getMonthData();
         curData.salary = prevData.salary || 0;
+        if (prevData.makanConfig) curData.makanConfig = { ...prevData.makanConfig };
+        if (prevData.umumConfig) curData.umumConfig = { ...prevData.umumConfig };
+
         const existingNames = new Set(curData.customCategories.map((c) => c.name.toLowerCase()));
         (prevData.customCategories || []).forEach((c) => {
           if (!existingNames.has(c.name.toLowerCase())) {
@@ -4052,16 +4589,33 @@
         });
         saveData();
         renderAll();
-        renderEditModal();
+        renderSalaryModal();
         showToast(`Disalin dari ${formatMonthLabel(prevKey)}`);
       });
 
-      // Color Picker
-      document.getElementById('colorPicker').addEventListener('click', (e) => {
+      // === COLOR PICKERS ===
+      document.getElementById('newCatColorPicker').addEventListener('click', (e) => {
         const opt = e.target.closest('.color-opt');
         if (!opt) return;
-        selectedColor = opt.dataset.color;
-        document.querySelectorAll('.color-opt').forEach((o) => o.classList.toggle('selected', o === opt));
+        newCatSelectedColor = opt.dataset.color;
+        syncColorPickerUI('newCatColorPicker', 'newCatCustomColor', newCatSelectedColor);
+      });
+
+      document.getElementById('newCatCustomColor').addEventListener('input', (e) => {
+        newCatSelectedColor = e.target.value;
+        syncColorPickerUI('newCatColorPicker', 'newCatCustomColor', newCatSelectedColor);
+      });
+
+      document.getElementById('editCatColorPicker').addEventListener('click', (e) => {
+        const opt = e.target.closest('.color-opt');
+        if (!opt) return;
+        editCatSelectedColor = opt.dataset.color;
+        syncColorPickerUI('editCatColorPicker', 'editCatCustomColor', editCatSelectedColor);
+      });
+
+      document.getElementById('editCatCustomColor').addEventListener('input', (e) => {
+        editCatSelectedColor = e.target.value;
+        syncColorPickerUI('editCatColorPicker', 'editCatCustomColor', editCatSelectedColor);
       });
 
       // Tambah Kategori Baru
@@ -4078,44 +4632,94 @@
           id: 'cat_' + Date.now(),
           name,
           budget,
-          color: selectedColor
+          color: newCatSelectedColor
         });
         saveData();
         document.getElementById('newCatName').value = '';
         document.getElementById('newCatBudget').value = '';
         renderAll();
-        renderEditModal();
+        renderCatManagerModal();
         showToast(`Kategori "${name}" ditambahkan`);
       });
 
-      // Edit / Hapus Kategori Tambahan
-      document.getElementById('customCatManager').addEventListener('click', (e) => {
-        const editBtn = e.target.closest('[data-edit-cat]');
+      // Hapus Kategori dari Daftar Manager
+      document.getElementById('allCatManager').addEventListener('click', (e) => {
         const delBtn = e.target.closest('[data-del-cat]');
+        if (!delBtn) return;
         const data = getMonthData();
-
-        if (editBtn) {
-          const cat = data.customCategories.find((c) => c.id === editBtn.dataset.editCat);
-          if (!cat) return;
-          const input = prompt(`Ubah saldo untuk kategori "${cat.name}" (angka saja):`, String(cat.budget));
-          if (input === null) return;
-          cat.budget = parseInputDigits(input);
+        const cat = data.customCategories.find((c) => c.id === delBtn.dataset.delCat);
+        if (!cat) return;
+        const umumName = getUmumConfig().name;
+        if (confirm(`Hapus kategori "${cat.name}"? Saldo akan kembali ke kategori ${umumName}.`)) {
+          data.customCategories = data.customCategories.filter((c) => c.id !== cat.id);
           saveData();
           renderAll();
-          renderEditModal();
-          showToast(`Saldo "${cat.name}" diperbarui`);
+          renderCatManagerModal();
+          showToast(`Kategori "${cat.name}" dihapus`);
+        }
+      });
+
+      // Simpan Edit Satu Kategori (Nama, Nominal, Warna)
+      document.getElementById('singleCatEditForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const catId = document.getElementById('editCatId').value;
+        const newName = document.getElementById('editCatName').value.trim();
+        const newBudget = parseInputDigits(document.getElementById('editCatBudget').value);
+
+        if (!newName) {
+          showToast('Nama kategori tidak boleh kosong');
+          return;
         }
 
-        if (delBtn) {
-          const cat = data.customCategories.find((c) => c.id === delBtn.dataset.delCat);
-          if (!cat) return;
-          if (confirm(`Hapus kategori "${cat.name}"? Saldo akan kembali ke kategori Umum.`)) {
-            data.customCategories = data.customCategories.filter((c) => c.id !== cat.id);
-            saveData();
-            renderAll();
-            renderEditModal();
-            showToast(`Kategori "${cat.name}" dihapus`);
+        const data = getMonthData();
+        if (catId === 'makan') {
+          if (newBudget <= 0) {
+            showToast('Batas harian harus lebih dari Rp 0');
+            return;
           }
+          data.makanConfig = {
+            name: newName,
+            color: editCatSelectedColor,
+            dailyLimit: newBudget
+          };
+        } else if (catId === 'umum') {
+          data.umumConfig = {
+            name: newName,
+            color: editCatSelectedColor
+          };
+        } else {
+          const cat = data.customCategories.find((c) => c.id === catId);
+          if (!cat) return;
+          cat.name = newName;
+          cat.budget = newBudget;
+          cat.color = editCatSelectedColor;
+        }
+
+        saveData();
+        closeModal('singleCatEditModal');
+        renderAll();
+        if (document.getElementById('catManagerModal').classList.contains('open')) {
+          renderCatManagerModal();
+        }
+        showToast(`Kategori "${newName}" diperbarui`);
+      });
+
+      // Hapus Kategori dari Modal Edit Satu Kategori
+      document.getElementById('btnDeleteSingleCat').addEventListener('click', () => {
+        const catId = document.getElementById('editCatId').value;
+        const data = getMonthData();
+        const cat = data.customCategories.find((c) => c.id === catId);
+        if (!cat) return;
+        const umumName = getUmumConfig().name;
+        if (confirm(`Hapus kategori "${cat.name}"? Saldo akan kembali ke kategori ${umumName}.`)) {
+          data.customCategories = data.customCategories.filter((c) => c.id !== cat.id);
+          saveData();
+          closeModal('singleCatEditModal');
+          renderAll();
+          if (document.getElementById('catManagerModal').classList.contains('open')) {
+            renderCatManagerModal();
+          }
+          showToast(`Kategori "${cat.name}" dihapus`);
         }
       });
 
@@ -4154,7 +4758,7 @@
               migrateTransactionsToPaydayPeriods();
               saveData();
               renderAll();
-              renderEditModal();
+              closeModal('dataModal');
               showToast('Data berhasil dipulihkan');
             }
           } catch (err) {
@@ -4169,7 +4773,7 @@
         const data = getMonthData();
         const st = computeMonthStats();
         if (data.transactions.length === 0) {
-          showToast('Belum ada transaksi di periode ini');
+          showToast('Belum ada transaksi di bulan ini');
           return;
         }
         const rows = [['Tanggal', 'Jam (WIB)', 'Kategori', 'Keterangan', 'Nominal', 'Potong Dari Umum (Lebih Batas Makan)']];
@@ -4180,7 +4784,10 @@
         sorted.forEach((tx) => {
           const detail = st.txDetails[tx.id] || { overflowToUmum: 0 };
           const safeNote = `"${String(tx.note).replace(/"/g, '""')}"`;
-          const safeCat = `"${String(tx.categoryName || tx.categoryId).replace(/"/g, '""')}"`;
+          const catName = tx.categoryId === 'makan'
+            ? st.makanCfg.name
+            : (tx.categoryId === 'umum' ? st.umumCfg.name : (tx.categoryName || tx.categoryId));
+          const safeCat = `"${String(catName).replace(/"/g, '""')}"`;
           rows.push([tx.date, getTxTime(tx), safeCat, safeNote, tx.amount, detail.overflowToUmum]);
         });
         const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
