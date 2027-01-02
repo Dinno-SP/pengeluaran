@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pengeluaran-offline-v8';
+const CACHE_NAME = 'pengeluaran-offline-v9';
 const ASSETS = [
   './',
   './index.html',

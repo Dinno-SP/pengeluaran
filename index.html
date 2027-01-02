@@ -509,10 +509,20 @@
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
+    .hero-pill.full-span {
+      grid-column: span 2;
+    }
+
     .hero-pill.solid {
       background: #FFFFFF;
       color: #047857;
       border-color: #FFFFFF;
+    }
+
+    .hero-pill.danger-pill {
+      background: rgba(254, 226, 226, 0.95);
+      color: #B91C1C;
+      border-color: rgba(254, 202, 202, 0.95);
     }
 
     .hero-pill:active {
@@ -1269,6 +1279,25 @@
       cursor: pointer;
     }
 
+    .btn-danger-primary {
+      width: 100%;
+      background: #DC2626;
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.24);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-danger-primary:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
     .btn-danger-outline {
       background: var(--danger-bg);
       color: var(--danger);
@@ -1502,6 +1531,42 @@
       color: var(--text);
       font-variant-numeric: tabular-nums;
       margin-right: 2px;
+    }
+
+    .tx-item.salary-log {
+      border-left: 3.5px solid var(--primary);
+    }
+
+    .tx-item.salary-log.sal-sub {
+      border-left-color: var(--danger);
+    }
+
+    .tx-item.salary-log.sal-set {
+      border-left-color: #2563EB;
+    }
+
+    .tx-amount.sal-add {
+      color: var(--primary);
+    }
+
+    .tx-amount.sal-sub {
+      color: var(--danger);
+    }
+
+    .tx-amount.sal-set {
+      color: #2563EB;
+    }
+
+    :root[data-theme="dark"] .tx-amount.sal-set {
+      color: #60A5FA;
+    }
+
+    .tx-sal-diff {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     .btn-tx-act {
@@ -1989,7 +2054,7 @@
       <section class="tab-view active" id="tab-home">
         <!-- Banner Mode Edit -->
         <div class="edit-mode-banner edit-only">
-          <div class="edit-mode-banner-text">Mode Edit aktif &bull; Atur gaji, tambah uang gaji, atau edit kategori.</div>
+          <div class="edit-mode-banner-text">Mode Edit aktif &bull; Atur, tambah, kurangi uang gaji, atau edit kategori.</div>
           <button type="button" class="btn-banner-data" id="btnOpenDataModal">Backup &amp; Data</button>
         </div>
 
@@ -2003,13 +2068,17 @@
 
           <!-- Tombol Gaji (hanya muncul saat Mode Edit) -->
           <div class="hero-edit-actions edit-only-grid">
-            <button class="hero-pill" id="btnQuickSalary" type="button">
+            <button class="hero-pill full-span" id="btnQuickSalary" type="button">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
               Atur Gaji
             </button>
             <button class="hero-pill solid" id="btnAddSalary" type="button">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
               Tambah Uang Gaji
+            </button>
+            <button class="hero-pill danger-pill" id="btnSubSalary" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              Kurangi Uang Gaji
             </button>
           </div>
 
@@ -2304,6 +2373,10 @@
               <input type="text" id="inputSalary" inputmode="numeric" placeholder="0" autocomplete="off" />
             </div>
           </div>
+          <div class="field">
+            <label for="inputSetSalaryNote">Keterangan (Opsional)</label>
+            <input type="text" id="inputSetSalaryNote" placeholder="Contoh: Gaji bulanan, penyesuaian..." autocomplete="off" />
+          </div>
           <button type="button" class="btn-primary" id="btnSaveSalary">Simpan Gaji Bulan Ini</button>
           <button type="button" class="btn-secondary" id="btnCopyPrevMonth">Salin Gaji &amp; Kategori dari Bulan Lalu</button>
         </div>
@@ -2338,8 +2411,49 @@
               <button type="button" class="quick-chip reset" data-add-sal="0">Reset</button>
             </div>
           </div>
+          <div class="field">
+            <label for="inputAddSalaryNote">Keterangan (Opsional)</label>
+            <input type="text" id="inputAddSalaryNote" placeholder="Contoh: Bonus, lembur, uang tambahan..." autocomplete="off" />
+          </div>
           <div class="summary-mini" id="addSalaryPreview"></div>
           <button type="submit" class="btn-primary">+ Tambahkan ke Gaji Bulan Ini</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2B: KURANGI UANG GAJI -->
+  <div class="modal-backdrop" id="subSalaryModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Kurangi Uang Gaji</h3>
+        <button type="button" class="btn-close" data-close-modal="subSalaryModal">&times;</button>
+      </div>
+      <div class="edit-section">
+        <h4>Kurangi dari Gaji Bulan <span id="subSalaryMonthName"></span></h4>
+        <div class="edit-period-sub">Nominal akan langsung mengurangi Gaji Bulan Ini tanpa mengatur ulang.</div>
+        <form class="form-grid" id="subSalaryForm">
+          <div class="field">
+            <label for="inputSubSalary">Nominal Pengurangan Uang Gaji</label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="inputSubSalary" inputmode="numeric" placeholder="0" autocomplete="off" required />
+            </div>
+            <div class="quick-chips" id="quickSubSalaryRow">
+              <button type="button" class="quick-chip" data-sub-sal="50000">-50rb</button>
+              <button type="button" class="quick-chip" data-sub-sal="100000">-100rb</button>
+              <button type="button" class="quick-chip" data-sub-sal="250000">-250rb</button>
+              <button type="button" class="quick-chip" data-sub-sal="500000">-500rb</button>
+              <button type="button" class="quick-chip" data-sub-sal="1000000">-1jt</button>
+              <button type="button" class="quick-chip reset" data-sub-sal="0">Reset</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inputSubSalaryNote">Keterangan (Opsional)</label>
+            <input type="text" id="inputSubSalaryNote" placeholder="Contoh: Salah input, potongan, dipindahkan..." autocomplete="off" />
+          </div>
+          <div class="summary-mini" id="subSalaryPreview"></div>
+          <button type="submit" class="btn-danger-primary">- Kurangi dari Gaji Bulan Ini</button>
         </form>
       </div>
     </div>
@@ -2824,10 +2938,36 @@
           appData.months[monthKey] = {
             salary: 0,
             customCategories: [],
-            transactions: []
+            transactions: [],
+            salaryHistory: []
           };
         }
+        if (!Array.isArray(appData.months[monthKey].salaryHistory)) {
+          appData.months[monthKey].salaryHistory = [];
+        }
         return appData.months[monthKey];
+      }
+
+      function recordSalaryHistory(monthKey, type, amount, prevSalary, newSalary, customNote = '') {
+        const mData = getMonthData(monthKey);
+        const wib = getWibParts();
+        const defaultNotes = {
+          add: 'Tambah uang gaji',
+          sub: 'Kurangi uang gaji',
+          set: 'Atur gaji bulan ini'
+        };
+        const cleanNote = String(customNote || '').trim() || defaultNotes[type] || 'Perubahan gaji';
+        mData.salaryHistory.push({
+          id: 'sal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type,
+          date: wib.dateStr,
+          time: wib.hhmm,
+          amount: Math.round(Number(amount) || 0),
+          prevSalary: Math.round(Number(prevSalary) || 0),
+          newSalary: Math.round(Number(newSalary) || 0),
+          note: cleanNote,
+          createdAt: Date.now()
+        });
       }
 
       function getMakanConfig(monthKey = currentMonthKey) {
@@ -3780,6 +3920,45 @@
         document.getElementById('histRangeEndLabel').textContent = formatShortDateId(histRangeEnd);
       }
 
+      const SALARY_LOG_META = {
+        add: { label: 'Tambah Gaji', color: '#059669', cls: 'sal-add', prefix: '+' },
+        sub: { label: 'Kurangi Gaji', color: '#DC2626', cls: 'sal-sub', prefix: '-' },
+        set: { label: 'Atur Gaji', color: '#2563EB', cls: 'sal-set', prefix: '' }
+      };
+
+      function renderSalaryRowHtml(item, showDateSub) {
+        const meta = SALARY_LOG_META[item.type] || SALARY_LOG_META.set;
+        const itemTime = getTxTime(item);
+        const timeText = itemTime ? `${itemTime} WIB` : '';
+        const metaLine = showDateSub
+          ? (timeText ? `${formatFullDateId(item.date)} • ${timeText}` : formatFullDateId(item.date))
+          : timeText;
+
+        return `
+          <div class="tx-item salary-log ${meta.cls}">
+            <div class="tx-left">
+              <div class="tx-top">
+                <span class="tx-badge" style="background:${meta.color}">${meta.label}</span>
+                <span class="tx-note">${escapeHtml(item.note)}</span>
+              </div>
+              <div class="tx-sal-diff">${formatRp(item.prevSalary)} &rarr; ${formatRp(item.newSalary)}</div>
+              ${metaLine ? `<div class="tx-time-meta">${CLOCK_SMALL_SVG}<span>${escapeHtml(metaLine)}</span></div>` : ''}
+            </div>
+            <div class="tx-right">
+              <span class="tx-amount ${meta.cls}">${meta.prefix}${formatRp(item.amount)}</span>
+              <button type="button" class="btn-tx-act del" data-del-sal="${escapeHtml(item.id)}" data-sal-month="${escapeHtml(item._monthKey)}" title="Hapus Riwayat Gaji">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
       function renderHistory() {
         renderHistorySortControls();
 
@@ -3789,6 +3968,7 @@
         const filterWrap = document.getElementById('historyFilters');
         const filterItems = [
           { id: 'all', name: 'Semua' },
+          { id: 'salary', name: 'Gaji' },
           { id: 'makan', name: makanCfg.name },
           { id: 'umum', name: umumCfg.name },
           ...data.customCategories.map((c) => ({ id: c.id, name: c.name }))
@@ -3804,6 +3984,7 @@
         let sourceMonths = [currentMonthKey];
         if (histDateMode === 'single' && histSingleDate) {
           sourceMonths = [getPeriodKeyForDate(histSingleDate)];
+          if (!sourceMonths.includes(currentMonthKey)) sourceMonths.push(currentMonthKey);
         } else if (histDateMode === 'range' && histRangeStart && histRangeEnd) {
           const sKey = getPeriodKeyForDate(histRangeStart);
           const eKey = getPeriodKeyForDate(histRangeEnd);
@@ -3815,6 +3996,7 @@
             cur = nextMonthKey(cur);
             guard++;
           }
+          if (!sourceMonths.includes(currentMonthKey)) sourceMonths.push(currentMonthKey);
         }
 
         const statsByMonth = {};
@@ -3837,17 +4019,37 @@
           catMapByMonth[mk] = cmap;
 
           (mData.transactions || []).forEach((tx) => {
-            pool.push({ ...tx, _monthKey: mk });
+            pool.push({ ...tx, _kind: 'tx', _monthKey: mk });
+          });
+
+          (mData.salaryHistory || []).forEach((sal) => {
+            pool.push({ ...sal, _kind: 'salary', categoryId: 'salary', _monthKey: mk });
           });
         });
 
-        const filtered = pool.filter((tx) => {
-          if (historyFilter !== 'all' && tx.categoryId !== historyFilter) return false;
-          if (searchQ && !tx.note.toLowerCase().includes(searchQ)) return false;
-          if (histDateMode === 'single' && histSingleDate && tx.date !== histSingleDate) return false;
+        const filtered = pool.filter((item) => {
+          if (historyFilter === 'salary') {
+            if (item._kind !== 'salary') return false;
+          } else if (historyFilter !== 'all') {
+            if (item._kind !== 'tx' || item.categoryId !== historyFilter) return false;
+          }
+
+          if (searchQ) {
+            if (item._kind === 'salary') {
+              const meta = SALARY_LOG_META[item.type] || SALARY_LOG_META.set;
+              const hay = `${meta.label} ${item.note || ''}`.toLowerCase();
+              if (!hay.includes(searchQ)) return false;
+            } else {
+              const catInfo = catMapByMonth[item._monthKey] && catMapByMonth[item._monthKey][item.categoryId];
+              const hay = `${item.note || ''} ${catInfo ? catInfo.name : ''}`.toLowerCase();
+              if (!hay.includes(searchQ)) return false;
+            }
+          }
+
+          if (histDateMode === 'single' && histSingleDate && item.date !== histSingleDate) return false;
           if (histDateMode === 'range') {
-            if (histRangeStart && tx.date < histRangeStart) return false;
-            if (histRangeEnd && tx.date > histRangeEnd) return false;
+            if (histRangeStart && item.date < histRangeStart) return false;
+            if (histRangeEnd && item.date > histRangeEnd) return false;
           }
           return true;
         });
@@ -3875,31 +4077,47 @@
           return (b.createdAt || 0) - (a.createdAt || 0);
         });
 
-        const filteredSum = filtered.reduce((s, t) => s + (Number(t.amount) || 0), 0);
-        document.getElementById('histSummaryBar').innerHTML = `
-          <span>Menampilkan ${filtered.length} transaksi</span>
-          <strong>Total: ${formatRp(filteredSum)}</strong>
-        `;
+        if (historyFilter === 'salary') {
+          const curSalary = Number(getMonthData().salary) || 0;
+          document.getElementById('histSummaryBar').innerHTML = `
+            <span>Menampilkan ${filtered.length} riwayat gaji</span>
+            <strong>Gaji: ${formatRp(curSalary)}</strong>
+          `;
+        } else {
+          const expenseSum = filtered
+            .filter((t) => t._kind === 'tx')
+            .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          document.getElementById('histSummaryBar').innerHTML = `
+            <span>Menampilkan ${filtered.length} catatan</span>
+            <strong>Pengeluaran: ${formatRp(expenseSum)}</strong>
+          `;
+        }
 
         const container = document.getElementById('historyContainer');
         if (filtered.length === 0) {
-          container.innerHTML = `<div class="empty-state">Belum ada catatan pengeluaran untuk filter ini.</div>`;
+          const emptyMsg = historyFilter === 'salary'
+            ? 'Belum ada riwayat tambah, atur, atau kurangi gaji.'
+            : 'Belum ada catatan histori untuk filter ini.';
+          container.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
           return;
         }
 
         if (histSortOrder === 'amt_desc' || histSortOrder === 'amt_asc') {
           container.innerHTML = `
             <div class="history-items">
-              ${filtered.map((tx) => renderTxRowHtml(tx, statsByMonth[tx._monthKey], catMapByMonth[tx._monthKey], true)).join('')}
+              ${filtered.map((item) => item._kind === 'salary'
+                ? renderSalaryRowHtml(item, true)
+                : renderTxRowHtml(item, statsByMonth[item._monthKey], catMapByMonth[item._monthKey], true)
+              ).join('')}
             </div>
           `;
           return;
         }
 
         const groups = {};
-        filtered.forEach((tx) => {
-          if (!groups[tx.date]) groups[tx.date] = [];
-          groups[tx.date].push(tx);
+        filtered.forEach((item) => {
+          if (!groups[item.date]) groups[item.date] = [];
+          groups[item.date].push(item);
         });
 
         const sortedDates = Object.keys(groups).sort((a, b) =>
@@ -3909,20 +4127,26 @@
         let html = '';
         sortedDates.forEach((dateStr) => {
           const items = groups[dateStr];
-          const daySum = items.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const dayExpenseSum = items
+            .filter((t) => t._kind === 'tx')
+            .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+          const hasTx = items.some((t) => t._kind === 'tx');
           const mk = getPeriodKeyForDate(dateStr);
           const st = statsByMonth[mk];
           const dayMakan = st ? (st.dailyMakanTotals[dateStr] || 0) : 0;
-          const overDay = st && dayMakan > st.dailyLimit;
+          const overDay = hasTx && st && dayMakan > st.dailyLimit;
 
           html += `
             <div class="history-group">
               <div class="history-date-head">
                 <span>${formatFullDateId(dateStr)} ${overDay ? `<span class="text-danger">&bull; ${escapeHtml(st.makanCfg.name)} &gt; ${formatShortRb(st.dailyLimit)}</span>` : ''}</span>
-                <span>-${formatRp(daySum)}</span>
+                <span>${hasTx ? `-${formatRp(dayExpenseSum)}` : 'Riwayat Gaji'}</span>
               </div>
               <div class="history-items">
-                ${items.map((tx) => renderTxRowHtml(tx, st, catMapByMonth[mk], false)).join('')}
+                ${items.map((item) => item._kind === 'salary'
+                  ? renderSalaryRowHtml(item, false)
+                  : renderTxRowHtml(item, statsByMonth[item._monthKey], catMapByMonth[item._monthKey], false)
+                ).join('')}
               </div>
             </div>
           `;
@@ -3981,6 +4205,7 @@
         document.getElementById('salaryMonthName').textContent = formatMonthLabel(currentMonthKey);
         document.getElementById('salaryPeriodRange').textContent = `Rentang: ${formatPeriodRange(currentMonthKey)} (gajian akhir bulan)`;
         document.getElementById('inputSalary').value = data.salary ? formatInputDigits(data.salary) : '';
+        document.getElementById('inputSetSalaryNote').value = '';
         updateSalaryPreview(data.salary);
       }
 
@@ -4009,6 +4234,7 @@
       function renderAddSalaryModal() {
         document.getElementById('addSalaryMonthName').textContent = formatMonthLabel(currentMonthKey);
         document.getElementById('inputAddSalary').value = '';
+        document.getElementById('inputAddSalaryNote').value = '';
         updateAddSalaryPreview();
       }
 
@@ -4020,6 +4246,24 @@
           <div class="summary-mini-row"><span>Gaji Bulan Ini Saat Ini</span><strong>${formatRp(curSalary)}</strong></div>
           <div class="summary-mini-row"><span>Tambahan Uang Gaji</span><strong style="color:var(--primary)">+${formatRp(addAmt)}</strong></div>
           <div class="summary-mini-row"><span>Total Gaji Setelah Ditambah</span><strong>${formatRp(nextTotal)}</strong></div>
+        `;
+      }
+
+      function renderSubSalaryModal() {
+        document.getElementById('subSalaryMonthName').textContent = formatMonthLabel(currentMonthKey);
+        document.getElementById('inputSubSalary').value = '';
+        document.getElementById('inputSubSalaryNote').value = '';
+        updateSubSalaryPreview();
+      }
+
+      function updateSubSalaryPreview() {
+        const curSalary = Number(getMonthData().salary) || 0;
+        const subAmt = parseInputDigits(document.getElementById('inputSubSalary').value);
+        const nextTotal = curSalary - subAmt;
+        document.getElementById('subSalaryPreview').innerHTML = `
+          <div class="summary-mini-row"><span>Gaji Bulan Ini Saat Ini</span><strong>${formatRp(curSalary)}</strong></div>
+          <div class="summary-mini-row"><span>Pengurangan Uang Gaji</span><strong class="text-danger">-${formatRp(subAmt)}</strong></div>
+          <div class="summary-mini-row"><span>Total Gaji Setelah Dikurangi</span><strong class="${nextTotal < 0 ? 'text-danger' : ''}">${formatRp(nextTotal)}</strong></div>
         `;
       }
 
@@ -4192,6 +4436,12 @@
         setTimeout(() => document.getElementById('inputAddSalary').focus(), 120);
       });
 
+      document.getElementById('btnSubSalary').addEventListener('click', () => {
+        renderSubSalaryModal();
+        openModal('subSalaryModal');
+        setTimeout(() => document.getElementById('inputSubSalary').focus(), 120);
+      });
+
       document.getElementById('btnOpenCatManager').addEventListener('click', () => {
         renderCatManagerModal();
         openModal('catManagerModal');
@@ -4309,13 +4559,14 @@
       });
 
       // Format angka otomatis pada semua input nominal
-      ['txAmount', 'inputSalary', 'inputAddSalary', 'newCatBudget', 'editCatBudget', 'editTxAmount'].forEach((id) => {
+      ['txAmount', 'inputSalary', 'inputAddSalary', 'inputSubSalary', 'newCatBudget', 'editCatBudget', 'editTxAmount'].forEach((id) => {
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
           el.value = formatInputDigits(el.value);
           if (id === 'txAmount') updateLiveMakanWarning();
           if (id === 'inputSalary') updateSalaryPreview(parseInputDigits(el.value));
           if (id === 'inputAddSalary') updateAddSalaryPreview();
+          if (id === 'inputSubSalary') updateSubSalaryPreview();
         });
       });
 
@@ -4347,6 +4598,21 @@
           inputEl.value = formatInputDigits(cur + addVal);
         }
         updateAddSalaryPreview();
+      });
+
+      // Nominal Cepat Kurangi Uang Gaji
+      document.getElementById('quickSubSalaryRow').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-sub-sal]');
+        if (!chip) return;
+        const subVal = Number(chip.dataset.subSal);
+        const inputEl = document.getElementById('inputSubSalary');
+        if (subVal === 0) {
+          inputEl.value = '';
+        } else {
+          const cur = parseInputDigits(inputEl.value);
+          inputEl.value = formatInputDigits(cur + subVal);
+        }
+        updateSubSalaryPreview();
       });
 
       // Submit Pengeluaran Baru
@@ -4401,8 +4667,20 @@
       document.getElementById('historySearch').addEventListener('input', renderHistory);
 
       document.getElementById('historyContainer').addEventListener('click', (e) => {
+        const delSalBtn = e.target.closest('[data-del-sal]');
         const delBtn = e.target.closest('[data-del-tx]');
         const editBtn = e.target.closest('[data-edit-tx]');
+
+        if (delSalBtn) {
+          const id = delSalBtn.dataset.delSal;
+          const mk = delSalBtn.dataset.salMonth || currentMonthKey;
+          const mData = getMonthData(mk);
+          mData.salaryHistory = (mData.salaryHistory || []).filter((s) => s.id !== id);
+          saveData();
+          renderHistory();
+          showToast('Riwayat gaji dihapus');
+          return;
+        }
 
         if (delBtn) {
           const id = delBtn.dataset.delTx;
@@ -4521,12 +4799,27 @@
 
       document.getElementById('btnClearMonth').addEventListener('click', () => {
         const data = getMonthData();
-        if (data.transactions.length === 0) {
+        if (historyFilter === 'salary') {
+          if ((data.salaryHistory || []).length === 0) {
+            showToast('Riwayat gaji bulan ini sudah kosong');
+            return;
+          }
+          if (confirm(`Hapus semua riwayat gaji di bulan ${formatMonthLabel(currentMonthKey)}? (Nominal gaji saat ini tidak berubah)`)) {
+            data.salaryHistory = [];
+            saveData();
+            renderHistory();
+            showToast('Semua riwayat gaji bulan ini dihapus');
+          }
+          return;
+        }
+
+        if (data.transactions.length === 0 && (data.salaryHistory || []).length === 0) {
           showToast('Histori bulan ini sudah kosong');
           return;
         }
-        if (confirm(`Hapus semua histori pengeluaran di bulan ${formatMonthLabel(currentMonthKey)}?`)) {
+        if (confirm(`Hapus semua histori pengeluaran & riwayat gaji di bulan ${formatMonthLabel(currentMonthKey)}?`)) {
           data.transactions = [];
+          data.salaryHistory = [];
           saveData();
           renderAll();
           showToast('Semua histori bulan ini dihapus');
@@ -4536,8 +4829,11 @@
       // === SIMPAN ATUR GAJI ===
       document.getElementById('btnSaveSalary').addEventListener('click', () => {
         const val = parseInputDigits(document.getElementById('inputSalary').value);
+        const note = document.getElementById('inputSetSalaryNote').value.trim();
         const data = getMonthData();
+        const prevSalary = Number(data.salary) || 0;
         data.salary = val;
+        recordSalaryHistory(currentMonthKey, 'set', val, prevSalary, val, note);
         saveData();
         renderAll();
         renderSalaryModal();
@@ -4549,16 +4845,44 @@
       document.getElementById('addSalaryForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const addVal = parseInputDigits(document.getElementById('inputAddSalary').value);
+        const note = document.getElementById('inputAddSalaryNote').value.trim();
         if (addVal <= 0) {
           showToast('Masukkan nominal tambahan lebih dari Rp 0');
           return;
         }
         const data = getMonthData();
-        data.salary = (Number(data.salary) || 0) + addVal;
+        const prevSalary = Number(data.salary) || 0;
+        const newSalary = prevSalary + addVal;
+        data.salary = newSalary;
+        recordSalaryHistory(currentMonthKey, 'add', addVal, prevSalary, newSalary, note);
         saveData();
         renderAll();
         closeModal('addSalaryModal');
         showToast(`Gaji ditambah +${formatRp(addVal)}`);
+      });
+
+      // === SUBMIT KURANGI UANG GAJI ===
+      document.getElementById('subSalaryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subVal = parseInputDigits(document.getElementById('inputSubSalary').value);
+        const note = document.getElementById('inputSubSalaryNote').value.trim();
+        if (subVal <= 0) {
+          showToast('Masukkan nominal pengurangan lebih dari Rp 0');
+          return;
+        }
+        const data = getMonthData();
+        const prevSalary = Number(data.salary) || 0;
+        if (subVal > prevSalary) {
+          showToast(`Pengurangan melebihi Gaji Bulan Ini (${formatRp(prevSalary)})`);
+          return;
+        }
+        const newSalary = prevSalary - subVal;
+        data.salary = newSalary;
+        recordSalaryHistory(currentMonthKey, 'sub', subVal, prevSalary, newSalary, note);
+        saveData();
+        renderAll();
+        closeModal('subSalaryModal');
+        showToast(`Gaji dikurangi -${formatRp(subVal)}`);
       });
 
       // Salin Gaji & Kategori Bulan Lalu
@@ -4572,7 +4896,12 @@
         }
 
         const curData = getMonthData();
-        curData.salary = prevData.salary || 0;
+        const prevCurSal = Number(curData.salary) || 0;
+        const copiedSal = Number(prevData.salary) || 0;
+        curData.salary = copiedSal;
+        if (copiedSal > 0 || prevCurSal !== copiedSal) {
+          recordSalaryHistory(currentMonthKey, 'set', copiedSal, prevCurSal, copiedSal, `Disalin dari ${formatMonthLabel(prevKey)}`);
+        }
         if (prevData.makanConfig) curData.makanConfig = { ...prevData.makanConfig };
         if (prevData.umumConfig) curData.umumConfig = { ...prevData.umumConfig };
 
@@ -4772,23 +5101,34 @@
       document.getElementById('btnExportCsv').addEventListener('click', () => {
         const data = getMonthData();
         const st = computeMonthStats();
-        if (data.transactions.length === 0) {
-          showToast('Belum ada transaksi di bulan ini');
+        const salHist = data.salaryHistory || [];
+        if (data.transactions.length === 0 && salHist.length === 0) {
+          showToast('Belum ada catatan di bulan ini');
           return;
         }
-        const rows = [['Tanggal', 'Jam (WIB)', 'Kategori', 'Keterangan', 'Nominal', 'Potong Dari Umum (Lebih Batas Makan)']];
-        const sorted = [...data.transactions].sort((a, b) => {
+        const rows = [['Tanggal', 'Jam (WIB)', 'Jenis', 'Kategori', 'Keterangan', 'Nominal', 'Potong Dari Umum (Lebih Batas Makan)']];
+        const combined = [
+          ...data.transactions.map((tx) => ({ ...tx, _kind: 'tx' })),
+          ...salHist.map((s) => ({ ...s, _kind: 'salary' }))
+        ].sort((a, b) => {
           if (a.date !== b.date) return a.date.localeCompare(b.date);
           return getTxTime(a).localeCompare(getTxTime(b));
         });
-        sorted.forEach((tx) => {
-          const detail = st.txDetails[tx.id] || { overflowToUmum: 0 };
-          const safeNote = `"${String(tx.note).replace(/"/g, '""')}"`;
-          const catName = tx.categoryId === 'makan'
-            ? st.makanCfg.name
-            : (tx.categoryId === 'umum' ? st.umumCfg.name : (tx.categoryName || tx.categoryId));
-          const safeCat = `"${String(catName).replace(/"/g, '""')}"`;
-          rows.push([tx.date, getTxTime(tx), safeCat, safeNote, tx.amount, detail.overflowToUmum]);
+        combined.forEach((item) => {
+          if (item._kind === 'salary') {
+            const meta = SALARY_LOG_META[item.type] || SALARY_LOG_META.set;
+            const noteText = `${item.note} (${formatRp(item.prevSalary)} -> ${formatRp(item.newSalary)})`;
+            const safeNote = `"${String(noteText).replace(/"/g, '""')}"`;
+            rows.push([item.date, getTxTime(item), `"${meta.label}"`, '"Gaji"', safeNote, item.amount, 0]);
+          } else {
+            const detail = st.txDetails[item.id] || { overflowToUmum: 0 };
+            const safeNote = `"${String(item.note).replace(/"/g, '""')}"`;
+            const catName = item.categoryId === 'makan'
+              ? st.makanCfg.name
+              : (item.categoryId === 'umum' ? st.umumCfg.name : (item.categoryName || item.categoryId));
+            const safeCat = `"${String(catName).replace(/"/g, '""')}"`;
+            rows.push([item.date, getTxTime(item), '"Pengeluaran"', safeCat, safeNote, item.amount, detail.overflowToUmum]);
+          }
         });
         const csvContent = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
         const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
